@@ -9,13 +9,24 @@ Official website for the **Advanced Software Security, Engineering, and Reliabil
 Make sure you have **Git** and **Hugo (extended edition)** installed.
 * If you don't have Hugo installed, follow the [official Hugo installation guide](https://gohugo.io/installation/).
 
-### 2. Clone the Repository
-``` bash
-git clone https://github.com/UoA-ASSERT-Lab/uoa-assert-lab.github.io.git
+### 2. Clone the Repository (`new-site` branch)
+The `main` branch currently serves the temporary *Coming Soon* page. The full Hugo website is located in the `new-site` branch.
+
+To clone the new website directly:
+
+```bash
+git clone -b new-site https://github.com/UoA-ASSERT-Lab/uoa-assert-lab.github.io.git
+```
+
+If you have already cloned the repository, switch to the `new-site` branch:
+
+```bash
+git fetch origin
+git checkout new-site
 ```
 
 ### 3. Fetch the theme
-``` bash
+```bash
 git submodule update --init --recursive
 ```
 
