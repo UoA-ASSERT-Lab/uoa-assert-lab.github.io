@@ -1,0 +1,958 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="white"
+  data-auto-appearance="false"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    <title> &middot; ASSERT Lab</title>
+    <meta name="title" content=" &middot; ASSERT Lab">
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Programming correctness in modern software systems is hard to maintain as applications scale across dependencies, languages, and distributed environments. We build systems that automatically enforce, validate, and preserve correctness properties while remaining practical for real workloads.">
+  
+  
+  
+  
+  <link rel="canonical" href="http://localhost:1313/research3/">
+  
+  
+  
+
+  
+  
+  
+
+  
+  <meta property="og:url" content="http://localhost:1313/research3/">
+	<meta property="og:site_name" content="ASSERT Lab">
+	<meta property="og:title" content="ASSERT Lab">
+	<meta property="og:description" content="Programming correctness in modern software systems is hard to maintain as applications scale across dependencies, languages, and distributed environments. We build systems that automatically enforce, validate, and preserve correctness properties while remaining practical for real workloads.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:published_time" content="2026-02-11T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-02-11T00:00:00+00:00">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="ASSERT Lab">
+	<meta name="twitter:description" content="Programming correctness in modern software systems is hard to maintain as applications scale across dependencies, languages, and distributed environments. We build systems that automatically enforce, validate, and preserve correctness properties while remaining practical for real workloads.">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="../css/main.bundle.min.d69ab9f3742b9ee2a2896d2c8951a5a6c17a4b86894ee79b15820e010cb5435272b55ac61f88b48162105a01246e0c06f177c73a6f9605537904e7078b7fe208.css"
+    integrity="sha512-1pq583QrnuKiiW0siVGlpsF6S4aJTuebFYIOAQy1Q1JytVrGH4i0gWIQWgEkbgwG8XfHOm&#43;WBVN5BOcHi3/iCA==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="../js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+
+  
+  
+  
+  
+  
+  
+    
+    <script defer src="../lib/zoom/zoom.min.umd.a527109b68c082a70f3697716dd72a9d5aa8b545cf800cecbbc7399f2ca6f6e0ce3e431f2062b48bbfa47c9ea42822714060bef309be073f49b9c0e30d318d7b.js" integrity="sha512-pScQm2jAgqcPNpdxbdcqnVqotUXPgAzsu8c5nyym9uDOPkMfIGK0i7&#43;kfJ6kKCJxQGC&#43;8wm&#43;Bz9JucDjDTGNew=="></script>
+    
+    <script defer src="../js/medium-zoom.67b71ecf7eecce38673a92244d1ffd93edb5f1aeedd12e725d0f67fe901828fa3562f6a6d64ad290b36b7d7034b8ea16e63486d75d957bcf6a2732923e5d46e6.js" integrity="sha512-Z7cez37szjhnOpIkTR/9k&#43;218a7t0S5yXQ9n/pAYKPo1Yvam1krSkLNrfXA0uOoW5jSG112Ve89qJzKSPl1G5g=="></script>
+  
+  
+  
+  
+
+  
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="../js/main.bundle.min.da58b1304bfacd9b855ab9f384e3868df56e6f644411b2ffe3c5ece0f44326654771b87246f3c1134fe55c51e85919c93349077fee0ad8cfce067fb6205b9fc9.js"
+      integrity="sha512-2lixMEv6zZuFWrnzhOOGjfVub2REEbL/48Xs4PRDJmVHcbhyRvPBE0/lXFHoWRnJM0kHf&#43;4K2M/OBn&#43;2IFufyQ=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="manifest" href="../site.webmanifest">
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "",
+    "name": "",
+    "headline": "",
+    "description": "Programming correctness in modern software systems is hard to maintain as applications scale across dependencies, languages, and distributed environments. We build systems that automatically enforce, validate, and preserve correctness properties while remaining practical for real workloads.",
+    "inLanguage": "en",
+    "url" : "http://localhost:1313/research3/",
+    "author" : {
+      "@type": "Person",
+      "name": ""
+    },
+    "copyrightYear": "2026",
+    "dateCreated": "2026-02-11T00:00:00\u002b00:00",
+    "datePublished": "2026-02-11T00:00:00\u002b00:00",
+    
+    "dateModified": "2026-02-11T00:00:00\u002b00:00",
+    
+    
+    
+    "mainEntityOfPage": "http://localhost:1313/research3/",
+    "wordCount":  213 
+  }]
+  </script>
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="../" class="flex">
+          <span class="sr-only">ASSERT Lab</span>
+          
+            <img
+              src="../img/lab-logo.jpeg"
+              width="371"
+              height="264"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="../" class="text-base font-medium truncate min-w-0 shrink">
+      ASSERT Lab
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    <a
+      href="../news/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="News"
+      title="News">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          News
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    <div class="nested-menu">
+      <div class="cursor-pointer flex items-center">
+        <a
+          
+            tabindex="0"
+          
+          aria-label="Research"
+          aria-haspopup="true"
+          aria-expanded="false"
+          class="flex items-center text-sm font-medium bf-icon-color-hover"
+          title="">
+          
+          <span class="text-sm font-medium break-normal" title="">
+            Research
+          </span>
+          <span>
+            <span class="relative block icon"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 20 20"
+  fill="currentColor"
+  aria-hidden="true"
+>
+  <path
+    fill-rule="evenodd"
+    d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+    clip-rule="evenodd"
+  />
+</svg>
+</span>
+          </span>
+        </a>
+      </div>
+      <div class="menuhide">
+        <div class="p-5 mt-2 rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95">
+          <div class="flex flex-col space-y-3">
+            
+              <a
+                href="../research1/"
+                
+                aria-label="Software Supply-Chain Security"
+                class="flex items-center bf-icon-color-hover">
+                
+                <span class="text-sm font-sm" title="">
+                  Software Supply-Chain Security
+                </span>
+              </a>
+            
+              <a
+                href="../research2/"
+                
+                aria-label="Acceleration and Scale-Out of Software Systems"
+                class="flex items-center bf-icon-color-hover">
+                
+                <span class="text-sm font-sm" title="">
+                  Acceleration and Scale-Out of Software Systems
+                </span>
+              </a>
+            
+              <a
+                href="../research3/"
+                
+                aria-label="Automating Software Correctness"
+                class="flex items-center bf-icon-color-hover">
+                
+                <span class="text-sm font-sm" title="">
+                  Automating Software Correctness
+                </span>
+              </a>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  
+
+    
+      
+  
+    <a
+      href="../team/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Team"
+      title="Team">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Team
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    <a
+      href="../publications/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Publications"
+      title="Publications">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Publications
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    <a
+      href="../software/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Software"
+      title="Software">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Software
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    <a
+      href="../contact/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Contact"
+      title="Contact">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Contact
+        </span>
+      
+    </a>
+  
+
+    
+  
+
+  
+
+  
+
+  
+
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+
+  
+
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        fixed inset-0 px-6 py-20 bg-neutral-50/97 dark:bg-neutral-900/99
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="fixed end-8 top-5 z-50 h-12 w-12 rounded-full flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mx-auto max-w-md space-y-6">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href="../news/"
+          aria-label="News"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="News" class="text-2xl font-bold tracking-tight">
+            News
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href=""
+          aria-label="Research"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            Research
+          </span>
+        </a>
+        
+          <label
+            for="fullscreen-submenu-research"
+            tabindex="0"
+            role="button"
+            aria-expanded="true"
+            aria-label="Toggle submenu"
+            class="ms-auto flex items-center justify-center h-10 w-10 cursor-pointer rounded-lg bf-icon-color-hover border bf-border-color bf-border-color-hover">
+            <span class="relative block icon"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 20 20"
+  fill="currentColor"
+  aria-hidden="true"
+>
+  <path
+    fill-rule="evenodd"
+    d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+    clip-rule="evenodd"
+  />
+</svg>
+</span>
+          </label>
+        
+      </div>
+
+      
+        <input checked type="checkbox" id="fullscreen-submenu-research" autocomplete="off" class="hidden peer/full">
+
+        <div
+          class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 peer-checked/full:grid-rows-[1fr]">
+          <div class="overflow-hidden">
+            <div class="ms-7 mt-4">
+              
+                <a
+                  href="../research1/"
+                  aria-label="Software Supply-Chain Security"
+                  
+                  class="flex items-center gap-3 p-2 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+                  
+                  <span title="" class="text-lg">
+                    Software Supply-Chain Security
+                  </span>
+                </a>
+              
+                <a
+                  href="../research2/"
+                  aria-label="Acceleration and Scale-Out of Software Systems"
+                  
+                  class="flex items-center gap-3 p-2 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+                  
+                  <span title="" class="text-lg">
+                    Acceleration and Scale-Out of Software Systems
+                  </span>
+                </a>
+              
+                <a
+                  href="../research3/"
+                  aria-label="Automating Software Correctness"
+                  
+                  class="flex items-center gap-3 p-2 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+                  
+                  <span title="" class="text-lg">
+                    Automating Software Correctness
+                  </span>
+                </a>
+              
+            </div>
+          </div>
+        </div>
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href="../team/"
+          aria-label="Team"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Team" class="text-2xl font-bold tracking-tight">
+            Team
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href="../publications/"
+          aria-label="Publications"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Publications" class="text-2xl font-bold tracking-tight">
+            Publications
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href="../software/"
+          aria-label="Software"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Software" class="text-2xl font-bold tracking-tight">
+            Software
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href="../contact/"
+          aria-label="Contact"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Contact" class="text-2xl font-bold tracking-tight">
+            Contact
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+  <article>
+    
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+
+    
+    
+  </div>
+
+  
+
+  
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">Improving the Robustness of Modern Software Systems
+    <div id="improving-the-robustness-of-modern-software-systems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#improving-the-robustness-of-modern-software-systems" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Modern software systems fail in a variety of ways.
+We are developing systems for improving the reliability and robustness of these systems—including checks and guarantees before, during, and after their execution.</p>
+<p><strong>Systems and papers:</strong> <a href="https://github.com/atlas-brown/rt"  target="_blank" rel="noreferrer">RT</a> (<a href="https://atlas.cs.brown.edu/pdf/rt:osdi:2026.pdf"  target="_blank" rel="noreferrer">OSDI'26</a>) is a new regular-language-based type system for inter-process communication.
+<a href="https://github.com/atlas-brown/sash"  target="_blank" rel="noreferrer">Sash</a> (<a href="https://atlas.cs.brown.edu/pdf/sash:sosp:2026.pdf"  target="_blank" rel="noreferrer">SOSP'26</a>) statically analyzes shell program effects to find bugs before they cause irreversible damage.
+Towards expanding the reach of these analyses, <a href="https://arxiv.org/abs/2510.14279"  target="_blank" rel="noreferrer">Caruca</a> mines specifications for the observable behavior of opaque components.
+During execution, the <a href="https://github.com/binpash/try"  target="_blank" rel="noreferrer">try</a> subsystem (<a href="https://atlas.cs.brown.edu/pdf/try:osdi:2026.pdf"  target="_blank" rel="noreferrer">OSDI'26</a>) controls the effects of opaque software components.</p>
+<p>Several of the group&rsquo;s projects deliver proofs of correctness for key properties. Our system, <a href="https://www.usenix.org/conference/osdi26/presentation/liargkovas"  target="_blank" rel="noreferrer">hS (OSDI'26)</a> brings speculative out-of-order shell execution with a verified speculator component; <a href="https://doi.org/10.1145/3538969.3538983"  target="_blank" rel="noreferrer">Themis (ARES'22)</a> analyzes the security properties of its decentralized service-interaction protocol suite; <a href="http://nikos.vasilak.is/p/harp:ccs:2021.pdf"  target="_blank" rel="noreferrer">Harp (CCS'21)</a> gives learning-and-regeneration guarantees aimed at preserving client-observable behavior while eliminating unwanted side-effects; and
+our <a href="https://doi.org/10.1145/3473570"  target="_blank" rel="noreferrer">PaSh ICFP'21 paper</a> gives the formal core of PaSh&rsquo;s parallelizing transformations and compiler.</p>
+<p><strong>Ongoing work:</strong> Our current work focuses on (1) correctness-preserving program and system transformations, (2) automated checking of key safety and behavioral invariants in production-like settings, (3) methods for reducing the gap between provable guarantees and practical deployment constraints, and (4) toolchains that combine formal reasoning with empirical validation.</p>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+
+        
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          <a href="https://en.uoa.gr/"  target="_blank" rel="noreferrer">National and Kapodistrian University of Athens</a>
+      </p>
+    
+
+    
+    
+  </div>
+  
+  
+</footer>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

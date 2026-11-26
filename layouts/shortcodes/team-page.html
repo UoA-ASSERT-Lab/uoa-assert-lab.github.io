@@ -1,0 +1,54 @@
+
+{{- $team := site.Data.team -}}
+{{- range $group := $team.group_order -}}
+  {{- $members := where $team.people "group" $group -}}
+  {{- if gt (len $members) 0 -}}
+    <h2 class="team-group-title">{{ $group }}</h2>
+
+    {{- if eq $group "Alumni" -}}
+      <div class="team-alumni-list">
+        {{- range $members -}}
+        <p>
+          {{- $link := .website | default .url -}}
+          {{- if $link -}}
+            <a href="{{ $link }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+          {{- else -}}
+            <strong>{{ .name }}</strong>
+          {{- end -}}
+          {{- with .alumni_note }} <span style="color: var(--color-neutral-500);">– {{ . }}</span>{{ end -}}
+        </p>
+        {{- end -}}
+      </div>
+    {{- else -}}
+      <div class="team-grid">
+        {{- range $members -}}
+        <article class="team-card">
+          <img class="team-photo" src="{{ (printf "profile_pictures/%s" .photo) | relURL }}" alt="{{ .name }}">
+          <div class="team-card-body">
+            <h3>
+              {{- if .website -}}
+              <a href="{{ .website }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+              {{- else -}}
+              {{ .name }}
+              {{- end -}}
+            </h3>
+
+            {{- if .blurb }}
+            <div class="team-blurb">{{ .blurb | markdownify }}</div>
+            {{- end -}}
+
+            {{- if .links }}
+            <p class="team-links">
+              {{- range $idx, $link := .links -}}
+                {{- if gt $idx 0 }} | {{ end -}}
+                <a href="{{ $link.url }}" target="_blank" rel="noopener noreferrer">{{ $link.label }}</a>
+              {{- end -}}
+            </p>
+            {{- end -}}
+          </div>
+        </article>
+        {{- end -}}
+      </div>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

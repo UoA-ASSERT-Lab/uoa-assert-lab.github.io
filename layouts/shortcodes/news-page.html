@@ -1,0 +1,11 @@
+<div class="news-list" style="margin-top: 2rem;">
+  <ul style="padding-left: 1.5rem; list-style-type: disc;">
+    
+    {{- range site.Data.news.items -}}
+      <li style="margin-bottom: 1.5rem; line-height: 1.6; font-size: 1.05rem;">
+        {{ . | markdownify }}
+      </li>
+    {{- end -}}
+    
+  </ul>
+</div>

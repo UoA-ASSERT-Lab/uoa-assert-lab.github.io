@@ -1,0 +1,967 @@
+<!doctype html>
+<html
+  lang="en"
+  dir="ltr"
+  class="scroll-smooth"
+  data-default-appearance="white"
+  data-auto-appearance="false"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8">
+  
+    <meta http-equiv="content-language" content="en">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <meta name="theme-color">
+
+  
+  
+    <title> &middot; ASSERT Lab</title>
+    <meta name="title" content=" &middot; ASSERT Lab">
+  
+
+  
+  
+  
+  
+  
+    
+  
+    
+  
+    
+  
+  
+    <meta name="description" content="Language-agnostic programming environments hinder automated parallelization and distribution, often forcing developers that deal with large datasets to manually rewrite programs and their components in languages that support these features. We have built a series of systems that accelerate, parallelize, distribute, and scale out computations fully automatically — while maintaining key correctness and security guarantees. Our systems target widely used environments — e.g., JavaScript, Python, the Shell — and are offered by open-source consortia such as the Linux Foundation. Examples: NSDI&#39;23, OSDI&#39;22, EuroSys&#39;21.">
+  
+  
+  
+  
+  <link rel="canonical" href="http://localhost:1313/research2/">
+  
+  
+  
+
+  
+  
+  
+
+  
+  <meta property="og:url" content="http://localhost:1313/research2/">
+	<meta property="og:site_name" content="ASSERT Lab">
+	<meta property="og:title" content="ASSERT Lab">
+	<meta property="og:description" content="Language-agnostic programming environments hinder automated parallelization and distribution, often forcing developers that deal with large datasets to manually rewrite programs and their components in languages that support these features. We have built a series of systems that accelerate, parallelize, distribute, and scale out computations fully automatically — while maintaining key correctness and security guarantees. Our systems target widely used environments — e.g., JavaScript, Python, the Shell — and are offered by open-source consortia such as the Linux Foundation. Examples: NSDI&#39;23, OSDI&#39;22, EuroSys&#39;21.">
+	<meta property="og:locale" content="en">
+	<meta property="og:type" content="article">
+		<meta property="article:published_time" content="2021-03-06T00:00:00+00:00">
+		<meta property="article:modified_time" content="2021-03-06T00:00:00+00:00">
+
+  
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="ASSERT Lab">
+	<meta name="twitter:description" content="Language-agnostic programming environments hinder automated parallelization and distribution, often forcing developers that deal with large datasets to manually rewrite programs and their components in languages that support these features. We have built a series of systems that accelerate, parallelize, distribute, and scale out computations fully automatically — while maintaining key correctness and security guarantees. Our systems target widely used environments — e.g., JavaScript, Python, the Shell — and are offered by open-source consortia such as the Linux Foundation. Examples: NSDI&#39;23, OSDI&#39;22, EuroSys&#39;21.">
+
+  
+  
+  
+  
+    
+      
+    
+  
+    
+      
+    
+  
+    
+      
+    
+  
+  
+    
+  
+
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+    
+  
+  
+    
+  
+  
+  <link
+    type="text/css"
+    rel="stylesheet"
+    href="../css/main.bundle.min.d69ab9f3742b9ee2a2896d2c8951a5a6c17a4b86894ee79b15820e010cb5435272b55ac61f88b48162105a01246e0c06f177c73a6f9605537904e7078b7fe208.css"
+    integrity="sha512-1pq583QrnuKiiW0siVGlpsF6S4aJTuebFYIOAQy1Q1JytVrGH4i0gWIQWgEkbgwG8XfHOm&#43;WBVN5BOcHi3/iCA==">
+
+  
+  
+  <script
+    type="text/javascript"
+    src="../js/appearance.min.764f412f07ea715415e9123a5eb5f355429502d0b760146b9bcab854bc50829dee14488594acd935dfcdc6a0fe7e6d14d7bee914ebb9272b251aa238cb52c4dd.js"
+    integrity="sha512-dk9BLwfqcVQV6RI6XrXzVUKVAtC3YBRrm8q4VLxQgp3uFEiFlKzZNd/NxqD&#43;fm0U177pFOu5JyslGqI4y1LE3Q=="></script>
+  
+
+
+  
+  
+  
+  
+  
+  
+    
+    <script defer src="../lib/zoom/zoom.min.umd.a527109b68c082a70f3697716dd72a9d5aa8b545cf800cecbbc7399f2ca6f6e0ce3e431f2062b48bbfa47c9ea42822714060bef309be073f49b9c0e30d318d7b.js" integrity="sha512-pScQm2jAgqcPNpdxbdcqnVqotUXPgAzsu8c5nyym9uDOPkMfIGK0i7&#43;kfJ6kKCJxQGC&#43;8wm&#43;Bz9JucDjDTGNew=="></script>
+    
+    <script defer src="../js/medium-zoom.67b71ecf7eecce38673a92244d1ffd93edb5f1aeedd12e725d0f67fe901828fa3562f6a6d64ad290b36b7d7034b8ea16e63486d75d957bcf6a2732923e5d46e6.js" integrity="sha512-Z7cez37szjhnOpIkTR/9k&#43;218a7t0S5yXQ9n/pAYKPo1Yvam1krSkLNrfXA0uOoW5jSG112Ve89qJzKSPl1G5g=="></script>
+  
+  
+  
+  
+
+  
+  
+  
+    
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    
+    <script
+      defer
+      type="text/javascript"
+      id="script-bundle"
+      src="../js/main.bundle.min.da58b1304bfacd9b855ab9f384e3868df56e6f644411b2ffe3c5ece0f44326654771b87246f3c1134fe55c51e85919c93349077fee0ad8cfce067fb6205b9fc9.js"
+      integrity="sha512-2lixMEv6zZuFWrnzhOOGjfVub2REEbL/48Xs4PRDJmVHcbhyRvPBE0/lXFHoWRnJM0kHf&#43;4K2M/OBn&#43;2IFufyQ=="
+      data-copy="Copy"
+      data-copied="Copied"></script>
+  
+
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+    <link rel="manifest" href="../site.webmanifest">
+  
+
+  
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "articleSection": "",
+    "name": "",
+    "headline": "",
+    "description": "Language-agnostic programming environments hinder automated parallelization and distribution, often forcing developers that deal with large datasets to manually rewrite programs and their components in languages that support these features. We have built a series of systems that accelerate, parallelize, distribute, and scale out computations fully automatically — while maintaining key correctness and security guarantees. Our systems target widely used environments — e.g., JavaScript, Python, the Shell — and are offered by open-source consortia such as the Linux Foundation. Examples: NSDI\u002723, OSDI\u002722, EuroSys\u002721.",
+    "inLanguage": "en",
+    "url" : "http://localhost:1313/research2/",
+    "author" : {
+      "@type": "Person",
+      "name": ""
+    },
+    "copyrightYear": "2021",
+    "dateCreated": "2021-03-06T00:00:00\u002b00:00",
+    "datePublished": "2021-03-06T00:00:00\u002b00:00",
+    
+    "dateModified": "2021-03-06T00:00:00\u002b00:00",
+    
+    
+    
+    "mainEntityOfPage": "http://localhost:1313/research2/",
+    "wordCount":  401 
+  }]
+  </script>
+
+
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+</head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <body class="flex flex-col h-screen m-auto leading-7 max-w-7xl px-6 sm:px-14 md:px-24 lg:px-32 text-lg bg-neutral text-neutral-900 dark:bg-neutral-800 dark:text-neutral bf-scrollbar">
+    <div id="the-top" class="absolute flex self-center">
+      <a
+        class="px-3 py-1 text-sm -translate-y-8 rounded-b-lg bg-primary-200 focus:translate-y-0 dark:bg-neutral-600"
+        href="#main-content">
+        <span class="font-bold text-primary-600 pe-2 dark:text-primary-400">&darr;</span>
+        Skip to main content
+      </a>
+    </div>
+    <header>
+      
+      
+        <div class="main-menu flex items-center w-full gap-2 p-1 pl-0">
+  
+    
+    
+      <div>
+        <a href="../" class="flex">
+          <span class="sr-only">ASSERT Lab</span>
+          
+            <img
+              src="../img/lab-logo.jpeg"
+              width="371"
+              height="264"
+              class="logo max-h-20 max-w-20 object-scale-down object-left nozoom"
+              alt="">
+          
+        </a>
+      </div>
+    
+  
+  
+    <a href="../" class="text-base font-medium truncate min-w-0 shrink">
+      ASSERT Lab
+    </a>
+  
+  <div class="flex items-center ms-auto">
+    <div class="hidden md:flex">
+      <nav aria-label="Main menu" class="flex items-center gap-x-5 h-12">
+  
+    
+      
+  
+    <a
+      href="../news/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="News"
+      title="News">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          News
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    <div class="nested-menu">
+      <div class="cursor-pointer flex items-center">
+        <a
+          
+            tabindex="0"
+          
+          aria-label="Research"
+          aria-haspopup="true"
+          aria-expanded="false"
+          class="flex items-center text-sm font-medium bf-icon-color-hover"
+          title="">
+          
+          <span class="text-sm font-medium break-normal" title="">
+            Research
+          </span>
+          <span>
+            <span class="relative block icon"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 20 20"
+  fill="currentColor"
+  aria-hidden="true"
+>
+  <path
+    fill-rule="evenodd"
+    d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+    clip-rule="evenodd"
+  />
+</svg>
+</span>
+          </span>
+        </a>
+      </div>
+      <div class="menuhide">
+        <div class="p-5 mt-2 rounded-xl border border-neutral-200/80 bg-neutral/95 shadow-2xl shadow-neutral-900/20 dark:border-neutral-700/80 dark:bg-neutral-800/95">
+          <div class="flex flex-col space-y-3">
+            
+              <a
+                href="../research1/"
+                
+                aria-label="Software Supply-Chain Security"
+                class="flex items-center bf-icon-color-hover">
+                
+                <span class="text-sm font-sm" title="">
+                  Software Supply-Chain Security
+                </span>
+              </a>
+            
+              <a
+                href="../research2/"
+                
+                aria-label="Acceleration and Scale-Out of Software Systems"
+                class="flex items-center bf-icon-color-hover">
+                
+                <span class="text-sm font-sm" title="">
+                  Acceleration and Scale-Out of Software Systems
+                </span>
+              </a>
+            
+              <a
+                href="../research3/"
+                
+                aria-label="Automating Software Correctness"
+                class="flex items-center bf-icon-color-hover">
+                
+                <span class="text-sm font-sm" title="">
+                  Automating Software Correctness
+                </span>
+              </a>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  
+
+    
+      
+  
+    <a
+      href="../team/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Team"
+      title="Team">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Team
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    <a
+      href="../publications/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Publications"
+      title="Publications">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Publications
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    <a
+      href="../software/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Software"
+      title="Software">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Software
+        </span>
+      
+    </a>
+  
+
+    
+      
+  
+    <a
+      href="../contact/"
+      
+      class="flex items-center bf-icon-color-hover"
+      aria-label="Contact"
+      title="Contact">
+      
+      
+        <span class="text-sm font-medium break-normal">
+          Contact
+        </span>
+      
+    </a>
+  
+
+    
+  
+
+  
+
+  
+
+  
+
+  
+</nav>
+
+
+
+    </div>
+    <div class="flex md:hidden">
+      
+<div class="mobile-header-row relative flex items-center h-14 gap-4">
+  
+
+  
+
+  
+
+  
+    <input type="checkbox" id="mobile-menu-toggle" autocomplete="off" class="hidden peer">
+    <label
+      for="mobile-menu-toggle"
+      tabindex="0"
+      role="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu-dialog"
+      aria-label="Main menu"
+      class="flex items-center justify-center cursor-pointer bf-icon-color-hover">
+      <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></svg>
+</span>
+    </label>
+
+    <div
+      id="mobile-menu-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Main menu"
+      style="scrollbar-gutter: stable;"
+      class="z-50 invisible overflow-y-auto opacity-0 transition-[opacity,visibility] duration-300 peer-checked:visible peer-checked:opacity-100
+      
+        fixed inset-0 px-6 py-20 bg-neutral-50/97 dark:bg-neutral-900/99
+      
+      bf-scrollbar">
+      <label
+        for="mobile-menu-toggle"
+        tabindex="0"
+        role="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-dialog"
+        class="fixed end-8 top-5 z-50 h-12 w-12 rounded-full flex items-center justify-center cursor-pointer select-none bf-icon-color-hover border bf-border-color bf-border-color-hover bg-neutral-50 dark:bg-neutral-900">
+        <span class="sr-only">Close menu</span>
+        <span class="relative block icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></svg>
+</span>
+      </label>
+      <nav
+        aria-label="Mobile menu"
+        class="mx-auto max-w-md space-y-6">
+        
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href="../news/"
+          aria-label="News"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="News" class="text-2xl font-bold tracking-tight">
+            News
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href=""
+          aria-label="Research"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="" class="text-2xl font-bold tracking-tight">
+            Research
+          </span>
+        </a>
+        
+          <label
+            for="fullscreen-submenu-research"
+            tabindex="0"
+            role="button"
+            aria-expanded="true"
+            aria-label="Toggle submenu"
+            class="ms-auto flex items-center justify-center h-10 w-10 cursor-pointer rounded-lg bf-icon-color-hover border bf-border-color bf-border-color-hover">
+            <span class="relative block icon"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 20 20"
+  fill="currentColor"
+  aria-hidden="true"
+>
+  <path
+    fill-rule="evenodd"
+    d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+    clip-rule="evenodd"
+  />
+</svg>
+</span>
+          </label>
+        
+      </div>
+
+      
+        <input checked type="checkbox" id="fullscreen-submenu-research" autocomplete="off" class="hidden peer/full">
+
+        <div
+          class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 peer-checked/full:grid-rows-[1fr]">
+          <div class="overflow-hidden">
+            <div class="ms-7 mt-4">
+              
+                <a
+                  href="../research1/"
+                  aria-label="Software Supply-Chain Security"
+                  
+                  class="flex items-center gap-3 p-2 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+                  
+                  <span title="" class="text-lg">
+                    Software Supply-Chain Security
+                  </span>
+                </a>
+              
+                <a
+                  href="../research2/"
+                  aria-label="Acceleration and Scale-Out of Software Systems"
+                  
+                  class="flex items-center gap-3 p-2 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+                  
+                  <span title="" class="text-lg">
+                    Acceleration and Scale-Out of Software Systems
+                  </span>
+                </a>
+              
+                <a
+                  href="../research3/"
+                  aria-label="Automating Software Correctness"
+                  
+                  class="flex items-center gap-3 p-2 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+                  
+                  <span title="" class="text-lg">
+                    Automating Software Correctness
+                  </span>
+                </a>
+              
+            </div>
+          </div>
+        </div>
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href="../team/"
+          aria-label="Team"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Team" class="text-2xl font-bold tracking-tight">
+            Team
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href="../publications/"
+          aria-label="Publications"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Publications" class="text-2xl font-bold tracking-tight">
+            Publications
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href="../software/"
+          aria-label="Software"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Software" class="text-2xl font-bold tracking-tight">
+            Software
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+    
+    <div class="px-2">
+      <div class="flex items-center gap-4">
+        <a
+          href="../contact/"
+          aria-label="Contact"
+          
+          class="flex grow items-center gap-4 group bf-icon-color-hover text-neutral-700 dark:text-neutral-200">
+          
+          <span title="Contact" class="text-2xl font-bold tracking-tight">
+            Contact
+          </span>
+        </a>
+        
+      </div>
+
+      
+    </div>
+  
+
+        
+  
+
+        
+  
+
+      </nav>
+    </div>
+  
+</div>
+
+
+
+
+
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+      
+    </header>
+    <div class="relative flex flex-col grow">
+      <main id="main-content" class="grow">
+        
+  
+  
+  
+  
+  <article>
+    
+    
+
+    
+    <header id="single_header" class="mt-5 max-w-prose">
+      
+      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+        
+      </h1>
+      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
+        
+
+
+
+
+
+  
+  
+
+
+
+  
+
+  
+  
+  
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <div class="flex flex-row flex-wrap items-center">
+    
+    
+
+    
+    
+  </div>
+
+  
+
+  
+  
+
+
+      </div>
+      
+        
+  
+  
+  
+  
+  
+  
+
+  
+
+  
+    
+  
+
+  
+
+      
+    </header>
+
+    
+    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
+      
+      
+      
+      
+      
+
+
+      <div class="min-w-0 min-h-0 max-w-fit">
+        
+
+        <div class="article-content max-w-prose mb-20">
+          
+<h2 class="relative group">Acceleration and Scale-Out of Software Systems
+    <div id="acceleration-and-scale-out-of-software-systems" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#acceleration-and-scale-out-of-software-systems" aria-label="Anchor">#</a>
+    </span>
+    
+</h2>
+<p>Shell scripting is used pervasively, partly due to its simplicity in combining components (commands) written in multiple languages. Unfortunately, this language-agnostic composition hinders automated parallelization and distribution, often forcing developers to manually rewrite shell programs (and their components) in other languages that support these features. We have built several systems that, combined, offer automated parallelization of Unix/Linux shell scripts—along with serious correctness and compatibility guarantees.</p>
+<p><strong>Papers:</strong> Our <a href="http://nikos.vasilak.is/p/m31:hotos:2015.pdf"  target="_blank" rel="noreferrer">HotOS15 paper</a> identifies the composition problem with today&rsquo;s distributed computing software — that there&rsquo;s no equivalent of an elegant and simple composition in modern distributed environments— and offers a vision for the future. Our <a href="http://nikos.vasilak.is/p/pash:eurosys:2021.pdf"  target="_blank" rel="noreferrer">EuroSys21 paper</a> describes our PaSh system for parallelizing shell pipelines, and the corresponding <a href="http://nikos.vasilak.is/p/pash:icfp:2021.pdf"  target="_blank" rel="noreferrer">ICFP21 paper</a> formalizes the model at the core of PaSh and proves its parallelizing transformations correct. Our <a href="http://nikos.vasilak.is/p/pash:hotos:2021.pdf"  target="_blank" rel="noreferrer">HotOS21 paper</a> outlines a vision for the future of the shell, and our <a href="http://nikos.vasilak.is/p/shellpanel:hotos:2021.pdf"  target="_blank" rel="noreferrer">HotOS21 panel</a> discusses future avenues for <a href="https://arxiv.org/abs/2109.11016"  target="_blank" rel="noreferrer">cross-discipline shell-related research</a>.</p>
+<p>Our recent <a href="http://nikos.vasilak.is/p/pash:osdi:2022.pdf"  target="_blank" rel="noreferrer">OSDI22 paper</a> tackles POSIX-compliant parallelization in the presence of fully dynamic behavior pervasive in the shell—via just-in-time compilation, intermixing evaluation and optimization of individual expressions. Our <a href="http://nikos.vasilak.is/p/pash:nsdi:2023.pdf"  target="_blank" rel="noreferrer">NSDI23 paper</a> takes this to the distributed level, by offering automated POSIX-compliant scale-out across multiple computers. And our <a href="http://nikos.vasilak.is/p/hs:hotos:2023.pdf"  target="_blank" rel="noreferrer">HotOS23 paper</a> identifies speculative out-of-order shell-script execution as a key challenge — and sketches appropriate containment mechanisms that can be used to delay and reorder side effects.</p>
+<p><strong>Ongoing work:</strong> Ongoing research (1) develops an out-of-order execution engine for shell scripts, (2) tackles automated generation of critical runtime components through a combination of <a href="http://nikos.vasilak.is/p/kumquat:arxiv:2021.pdf"  target="_blank" rel="noreferrer">active learning and program synthesis</a>, (3) proposes appropriate fault-tolerance support for distributed shell-script execution, and (4) develops appropriate type systems, formal models, and mathematical proofs targeting environments that support the composition of black-box software components.</p>
+<p><strong>Software:</strong></p>
+<ul>
+<li><a href="https://github.com/binpash"  target="_blank" rel="noreferrer">PaSh</a> is an award-winning just-in-time parallelization system that forms the basis for all our shell-related research.</li>
+<li><a href="https://github.com/binpash/dish"  target="_blank" rel="noreferrer">DiSh</a> is a system for automatically scaling out shell scripts to multiple computers.</li>
+<li>The <a href="https://github.com/binpash/try"  target="_blank" rel="noreferrer">try</a> tool allows users to run a command and inspect its effects ahead of time.</li>
+</ul>
+<p><strong>Technology transition:</strong></p>
+<p>Our PaSh open-source work has joined and is hosted by <a href="https://www.linuxfoundation.org/"  target="_blank" rel="noreferrer">the Linux Foundation</a>, and our Try open-source primitive has received significant attention, including over <a href="https://github.com/binpash/try"  target="_blank" rel="noreferrer">5K GitHub stars</a>.</p>
+<p><strong>Press:</strong></p>
+<ul>
+<li><a href="https://news.mit.edu/2022/faster-unix-computing-program-0607"  target="_blank" rel="noreferrer">MIT News article</a> on faster computing results without fear of errors</li>
+<li><a href="https://www.linuxfoundation.org/press/press-release/linux-foundation-to-host-the-pash-project-accelerating-shell-scripting-with-automated-parallelization-for-industrial-use-cases"  target="_blank" rel="noreferrer">Press release</a> from the Linux Foundation</li>
+<li>Many discussions and third-party tutorials on PaSh and Try — e.g., <a href="https://news.ycombinator.com/item?id=36461102"  target="_blank" rel="noreferrer">ycombinator</a>, <a href="https://www.i-programmer.info/news/90-tools/14990-the-pash-project-advancing-the-unix-philosophy-one-step-further.html"  target="_blank" rel="noreferrer">i-programmer</a>, <a href="https://sarvsav.medium.com/shell-dry-run-for-your-commands-f5dba65d20b1"  target="_blank" rel="noreferrer">medium</a>, etc.</li>
+</ul>
+
+          
+          
+          
+        </div>
+        
+        
+
+        
+
+        
+
+      </div>
+    </section>
+
+    
+    <footer class="pt-8 max-w-prose print:hidden">
+      
+
+      
+
+    </footer>
+  </article>
+
+        
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<div
+  id="scroll-to-top"
+  class="fixed bottom-6 end-6 z-50 transform translate-y-4 opacity-0 duration-200">
+  <a
+    href="#the-top"
+    class="pointer-events-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral/50 text-xl text-neutral-700 hover:text-primary-600 dark:bg-neutral-800/50 dark:text-neutral dark:hover:text-primary-400"
+    aria-label="Scroll to top"
+    title="Scroll to top">
+    &uarr;
+  </a>
+</div>
+
+      </main><footer id="site-footer" class="py-10 print:hidden">
+  
+  
+    
+  
+  <div class="flex items-center justify-between">
+    
+    
+      <p class="text-sm text-neutral-500 dark:text-neutral-400">
+          <a href="https://en.uoa.gr/"  target="_blank" rel="noreferrer">National and Kapodistrian University of Athens</a>
+      </p>
+    
+
+    
+    
+  </div>
+  
+  
+</footer>
+
+    </div>
+    
+    
+  </body>
+  
+  
+</html>

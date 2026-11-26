@@ -1,0 +1,13 @@
+languageCode = "en"
+languageName = "English"
+weight = 1
+title = "ASSERT Lab"
+
+[params]
+  displayName = "EN"
+  isoCode = "en"
+  rtl = false
+  logo = "img/lab-logo.jpeg"
+  # secondaryLogo = "img/secondary-logo.png"
+  description = "Welcome to ASSERT Lab"
+  copyright = "© ATLAS Group 2025 "

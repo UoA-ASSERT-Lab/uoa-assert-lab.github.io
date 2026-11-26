@@ -1,0 +1,48 @@
+{{ define "main" }}
+  <article class="prose dark:prose-invert max-w-none" style="margin-top: 2rem;">
+    <h1>{{ .Title }}</h1>
+
+    {{ .Content }}
+
+    {{- $area := .Params.research_area -}}
+    {{- if $area -}}
+      {{- $papers := hugo.Data.publications.papers | default (slice) -}}
+      {{- $matched := slice -}}
+
+      {{- range $papers -}}
+        {{- if in (.research_areas | default (slice)) $area -}}
+          {{- $matched = $matched | append . -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- if gt (len $matched) 0 -}}
+        <hr>
+        <h2>Related Papers</h2>
+        <ul style="list-style-type: none; padding-left: 0;">
+          {{- range $paper := $matched -}}
+            <li style="margin-bottom: 0.9rem;">
+              {{- $link := $paper.paper_url | default $paper.url -}}
+              {{- if and (not $link) $paper.doi -}}
+                {{- $link = printf "https://doi.org/%s" $paper.doi -}}
+              {{- end -}}
+
+              {{- if $link -}}
+                <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" style="font-weight: 600; text-decoration: none; color: var(--lab-blue);">
+                  {{ $paper.title }}
+                </a>
+              {{- else -}}
+                <strong>{{ $paper.title }}</strong>
+              {{- end -}}
+              <br>
+              {{- with $paper.authors }}<span style="font-size: 0.9rem;">{{ . }}</span><br>{{ end -}}
+              {{- with $paper.venue }}<em style="font-size: 0.9rem; color: var(--color-neutral-600);">{{ . }}</em>{{ end -}}
+            </li>
+          {{- end -}}
+        </ul>
+      {{- end -}}
+    {{- end -}}
+
+    <hr>
+    
+  </article>
+{{ end }}

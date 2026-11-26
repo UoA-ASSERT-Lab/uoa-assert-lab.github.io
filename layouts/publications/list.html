@@ -1,0 +1,201 @@
+{{ define "main" }}
+<!-- publications.yaml -->
+{{ $entries := site.Data.publications.papers | default (slice) }}
+{{ $labAffiliates := dict }}
+
+<!-- team members from team.yaml -->
+{{ range site.Data.team.people }}
+  {{ $memberURL := .website | default "" }}
+  {{ $memberNames := slice .name }}
+  {{ range .aliases | default (slice) }}
+    {{ $memberNames = $memberNames | append . }}
+  {{ end }}
+  {{ range $memberNames }}
+    {{ $nameKey := replace (urlize .) "-" "" }}
+    {{ if $nameKey }}
+      {{ $labAffiliates = merge $labAffiliates (dict $nameKey $memberURL) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ range site.Data.team.alumni }}
+  {{ $alumniName := "" }}
+  {{ $alumniURL := "" }}
+  {{ if reflect.IsMap . }}
+    {{ $alumniName = printf "%v" (index . "name") }}
+    {{ $alumniURL = printf "%v" (index . "url") }}
+  {{ else }}
+    {{ $alumniName = printf "%v" . }}
+  {{ end }}
+  {{ $alumniKey := replace (urlize $alumniName) "-" "" }}
+  {{ if $alumniKey }}
+    {{ $labAffiliates = merge $labAffiliates (dict $alumniKey $alumniURL) }}
+  {{ end }}
+{{ end }}
+
+{{ range site.Data.team.group_affiliates | default (slice) }}
+  {{ $affiliateName := printf "%v" .name }}
+  {{ $affiliateURL := printf "%v" (.url | default "") }}
+  {{ $affiliateKey := replace (urlize $affiliateName) "-" "" }}
+  {{ if $affiliateKey }}
+    {{ $labAffiliates = merge $labAffiliates (dict $affiliateKey $affiliateURL) }}
+  {{ end }}
+{{ end }}
+
+{{ $yearsDict := dict }}
+{{ range $entries }}
+  {{ $y := printf "%v" .year }}
+  {{ if $y }}
+    {{ $yearsDict = merge $yearsDict (dict $y true) }}
+  {{ end }}
+{{ end }}
+{{ $years := slice }}
+{{ range $k, $_ := $yearsDict }}
+  {{ $years = $years | append (int $k) }}
+{{ end }}
+{{ $years = sort $years "value" "desc" }}
+
+<header class="mt-5 max-w-prose">
+  <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
+    {{ .Title | default "Publications" }}
+  </h1>
+</header>
+
+<section class="mt-0 prose max-w-full flex flex-col dark:prose-invert">
+  <div class="min-w-0 min-h-0 max-w-prose">
+    <div id="publicationsApp" class="publications-container">
+      <div class="pub-layout not-prose">
+
+        <aside class="pub-filters">
+          <div class="filter-section">
+            <h3 class="filter-title">Types</h3>
+            <div id="typeFilters" class="filter-row"></div>
+          </div>
+
+          <div class="filter-section">
+            <h3 class="filter-title">Research Areas</h3>
+            <div id="tagFilters" class="filter-row"></div>
+          </div>
+
+          <div class="filter-section">
+            <h3 class="filter-title">Years</h3>
+            <div id="yearFilters" class="filter-row"></div>
+          </div>
+
+          <p class="pub-affiliation-note">
+            Author names <span class="pub-author-lab">in color</span> denote authors affiliated with the group when the research was conducted and point to their current web pages.
+          </p>
+        </aside>
+
+        <div class="pub-results">
+          <p id="pubNoResults" class="pub-status hidden">No publications match the current filters.</p>
+
+          <div id="publicationYears">
+            {{ range $year := $years }}
+            <div class="year-block" data-year="{{ $year }}">
+              <h2 class="year-heading">{{ $year }}</h2>
+              <hr class="year-divider">
+              <ul class="pub-list">
+
+                {{ range $i, $entry := $entries }}
+                {{ if eq (printf "%v" $entry.year) (printf "%v" $year) }}
+                  {{ $entryID := $entry.id | default (urlize $entry.title) }}
+                  {{ $absID := printf "abs-%s-%d" (replaceRE "[^A-Za-z0-9_-]" "-" $entryID) $i }}
+                  {{ $pdfPath := printf "pdf/%s.pdf" $entryID }}
+                  {{ $pdfStaticPath := printf "static/%s" $pdfPath }}
+                  {{ $pdfURL := relURL $pdfPath }}
+                  {{ $researchAreas := $entry.research_areas | default (slice) }}
+
+                  <li class="pub" data-type="{{ $entry.type }}" data-year="{{ $entry.year }}" data-tags="{{ delimit $researchAreas "||" }}">
+                    <span class="pub-title">{{ $entry.title }}</span><br>
+
+                    {{ if $entry.authors }}
+                      {{ $authorParts := slice }}
+                      {{ range split $entry.authors ", " }}
+                        {{ $author := trim . " " }}
+                        {{ $authorKey := replace (urlize $author) "-" "" }}
+                        {{ if isset $labAffiliates $authorKey }}
+                          {{ $authorURL := index $labAffiliates $authorKey }}
+                          {{ if $authorURL }}
+                            {{ $authorParts = $authorParts | append (printf `<a class="pub-author-lab" href="%s" target="_blank" rel="noopener noreferrer">%s</a>` ($authorURL | htmlEscape) ($author | htmlEscape)) }}
+                          {{ else }}
+                            {{ $authorParts = $authorParts | append (printf `<span class="pub-author-lab">%s</span>` ($author | htmlEscape)) }}
+                          {{ end }}
+                        {{ else }}
+                          {{ $authorParts = $authorParts | append ($author | htmlEscape) }}
+                        {{ end }}
+                      {{ end }}
+                      {{ delimit $authorParts ", " | safeHTML }}.<br>
+                    {{ end }}
+
+                    {{ if $entry.venue }}<em>{{ $entry.venue }}</em><br>{{ end }}
+
+                    {{ if $entry.awards }}
+                      {{ $awardParts := slice }}
+                      {{ range $entry.awards }}
+                        {{ $awardParts = $awardParts | append (printf `<strong>%s</strong>` (. | htmlEscape)) }}
+                      {{ end }}
+                      <span class="pub-awards">🏆 {{ delimit $awardParts ", " " and " | safeHTML }}</span><br>
+                    {{ else if $entry.award }}
+                      <span class="pub-awards">🏆 {{ $entry.award }}</span><br>
+                    {{ end }}
+
+                    <!-- available links -->
+                    {{ $links := slice }}
+
+                    {{ if $entry.abstract }}
+                      {{ $links = $links | append (printf `<button type="button" class="pub-action-link" data-abs-id="%s">Abstract</button>` $absID) }}
+                    {{ end }}
+
+                    {{ if $entry.slides }}
+                      {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">Slides</a>` $entry.slides) }}
+                    {{ end }}
+
+                    
+                    {{ if $entry.paper_url }}
+                      {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">Local PDF</a>` $entry.paper_url) }}
+                    {{ else if $entry.pdf }}
+                      {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">Local PDF</a>` $entry.pdf) }}
+                    {{ else if $entry.url }}
+                      {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">Publisher</a>` $entry.url) }}
+                    {{ else if $entry.doi }}
+                      {{ $links = $links | append (printf `<a href="https://doi.org/%s" target="_blank" rel="noopener noreferrer">Publisher</a>` $entry.doi) }}
+                    {{ end }}
+
+                    {{ range $toolId := ($entry.tools | default (slice)) }}
+                      {{ range (where (hugo.Data.software.tools | default (slice)) "id" $toolId) }}
+                        {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">Software (%s)</a>` .url .name) }}
+                      {{ end }}
+                    {{ end }}
+
+                    {{ if gt (len $links) 0 }}
+                      <span class="pub-links">[ {{ delimit $links " | " | safeHTML }} ]</span>
+                    {{ end }}
+
+                    {{ if $entry.abstract }}
+                      <div id="{{ $absID }}" class="hidden mt-2 text-sm italic">{{ $entry.abstract }}</div>
+                    {{ end }}
+
+                  </li>
+                {{ end }}
+                {{ end }}
+              </ul>
+            </div>
+            {{ end }}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ $css := resources.Get "css/publications.css" | minify }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+
+{{ $js := resources.Get "js/publications.js" | minify }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}
+
+
+

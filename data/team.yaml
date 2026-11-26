@@ -1,0 +1,161 @@
+# Team members configuration.
+# - 'group_order': Controls the display order of groups on the Team page.
+# - 'people': List of members ('id', 'name', 'group', plus optional: 'home', 'home_role', 'photo', 'website', 'blurb', 'links').
+# - 'group_affiliates': External collaborators/affiliates.
+#
+# To move a member to Alumni:
+# 1. Change 'group' to "Alumni".
+# 2. Add 'alumni_note' (e.g., "(Sc.B., 2020-2024, next: University of Cambridge)").
+
+group_order:
+  - Faculty
+  - Administrative Assistant
+  - Postdocs
+  - Ph.D. Students
+  - Master's Students
+  - Undergraduate Students
+  - Visiting Students
+  - Alumni
+
+people:
+  - id: dimitris-mitropoulos
+    name: Dimitris Mitropoulos
+    group: Faculty
+    home: true
+    home_role: Faculty
+    photo: profile.jpg
+    website: 
+    blurb: ...
+    links:
+      - label: E-mail
+        url: dimitro@uoa.gr
+      - label: GitHub
+        url: https://github.com/dimitrop
+
+  - id: thodoris-sotiropoulos
+    name: Thodoris Sotiropoulos
+    group: Postdocs
+    home: true
+    home_role: Postdoc
+    photo: profile.jpg
+    website: 
+    blurb: ...
+    links:
+      - label: E-mail
+        url: theosotr.uoa.gr
+      - label: GitHub
+        url: https://github.com/theosotr
+
+  - id: giorgos-alexopoulos
+    name: Giorgos Alexopoulos
+    group: Ph.D. Students
+    home: true
+    home_role: Ph.D. Student
+    photo: profile.jpg
+    website: 
+    blurb: ...
+    links:
+      - label: E-mail
+        url: grgalex@ba.uoa.gr
+      - label: GitHub
+        url: https://github.com/grgalex
+
+  - id: maria-kechagia
+    name: Maria Kechagia
+    group: Postdocs
+    home: true
+    home_role: Postdoc
+    photo: profile.jpg
+    website: 
+    blurb: ...
+    links:
+      - label: E-mail
+        url: makechag@ba.uoa.gr
+      - label: GitHub
+        url: #
+
+  - id: stefanos-chaliasos
+    name: Stefanos Chaliasos
+    group: Postdocs
+    home: true
+    home_role: Postdoc
+    photo: profile.jpg
+    website: 
+    blurb: ...
+    links:
+      - label: E-mail
+        url: schaliasos@ba.uoa.gr
+      - label: GitHub
+        url: #
+
+  - id: nikolaos-alexopoulos
+    name: Nikolaos Alexopoulos
+    group: Postdocs
+    home: true
+    home_role: Postdoc
+    photo: profile.jpg
+    website: 
+    blurb: ...
+    links:
+      - label: E-mail
+        url: #
+      - label: GitHub
+        url: #
+
+  - id: angeliki-aktypi
+    name: Angeliki Aktypi
+    group: Postdocs
+    home: true
+    home_role: Postdoc
+    photo: profile.jpg
+    website: 
+    blurb: ...
+    links:
+      - label: E-mail
+        url: angakt@ba.uoa.gr
+      - label: GitHub
+        url: #
+
+  - id: giorgos-drosos
+    name: Giorgos Drosos
+    group: Postdocs
+    home: true
+    home_role: Postdoc
+    photo: profile.jpg
+    website: 
+    blurb: ...
+    links:
+      - label: E-mail
+        url: gdrosos@ethz.ch
+      - label: GitHub
+        url: #
+
+  - id: charalambos-mitropoulos
+    name: Charalambos Mitropoulos
+    group: Postdocs
+    home: true
+    home_role: Postdoc
+    photo: profile.jpg
+    website: 
+    blurb: ...
+    links:
+      - label: E-mail
+        url: cmitropoulos@tuc.gr
+      - label: GitHub
+        url: #
+
+  - id: ioanna-moraiti
+    name: Ioanna Moraiti
+    group: Postdocs
+    home: true
+    home_role: Postdoc
+    photo: profile.jpg
+    website: 
+    blurb: ...
+    links:
+      - label: E-mail
+        url: ioannamoraiti@outlook.com
+      - label: GitHub
+        url: #
+
+group_affiliates:

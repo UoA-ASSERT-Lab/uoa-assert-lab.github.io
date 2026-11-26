@@ -1,0 +1,46 @@
+# To add a new publication, add a new entry under 'papers'
+# Each entry can include the following fields:
+# - 'id': A unique identifier for the publication (e.g., "author:venue:year").
+# - 'title': The title of the publication.
+# - 'authors': A string listing the authors of the publication.
+# - 'venue': The venue where the publication was presented or published.
+# - 'year': The year the publication was presented or published.
+# - 'type': The type of publication (e.g., "article", "inproceedings", "preprint", "mastersthesis").
+# - 'research_areas': A list of research areas ("security", "engineering", "reliability").
+# - 'tools': (Optional) A list of tool IDs from 'data/software.yaml' (e.g., "try", "pash").
+# - 'paper_url': (Optional) A URL to the publication's PDF.
+# - 'slides': (Optional) A URL to the presentation slides.
+# - 'url': (Optional) A URL to the publication's official page.
+# - 'doi': (Optional) The publication's DOI (e.g., "10.1145/3447786.3456228").
+# - 'abstract': (Optional) A short abstract of the publication.
+# - 'awards': (Optional) A list of awards received for the publication.
+
+papers:
+  - id: "pyxray:icse:2026"
+    title: "PyXray: Practical Cross-Language Call Graph Construction through Object Layout Analysis"
+    authors: "Giorgos Alexopoulos, Thodoris Sotiropoulos, Giorgos Gousios, Zhendong Su, Dimitris Mitropoulos"
+    venue: "Proceedings of the 48th IEEE/ACM International Conference on Software Engineering (ICSE '26)"
+    year: 2026
+    type: "inproceedings"
+    research_areas:
+      - "security"
+      - "engineering"
+    tools:
+      - "pyxray"
+    doi: "10.1145/3744916.3764555"
+    paper_url: "https://grgalex.gr/assets/pdf/pyxray_icse26.pdf"
+    abstract: "We present PyXray, a dynamic analysis technique that constructs cross-language call graphs for Python packages by analyzing the in-memory layout of callable Python objects to identify pointers to native functions, enabling cross-language vulnerability management and bloat analysis."
+    
+  - id: "gasket:sp:2026"
+    title: "Best of Both Worlds: Effective Foreign Bridge Identification in V8 Embedders for Security Analysis"
+    authors: "Georgios Alexopoulos, Thodoris Sotiropoulos, Zhendong Su, Dimitris Mitropoulos"
+    venue: "Proceedings of the 2026 IEEE Symposium on Security and Privacy (S&P '26)"
+    year: 2026
+    type: "inproceedings"
+    research_areas:
+      - "security"
+      - "reliability"
+    tools:
+      - "gasket"
+    paper_url: "https://grgalex.gr/assets/pdf/gasket_sp26.pdf"
+    abstract: "We present Gasket, a dynamic analysis tool that systematically inspects the in-memory layout of JavaScript function objects in V8 embedders (such as Node.js and Deno) to uncover bridges between JavaScript and low-level native code (C, Rust, or WebAssembly), enabling cross-language security analyses."

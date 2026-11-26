@@ -1,0 +1,17 @@
+# Software tools developed by the lab.
+# Each entry under 'tools' requires:
+# - 'id': Unique identifier (also used in 'data/publications.yaml' under 'tools').
+# - 'name': Display name of the tool.
+# - 'url': Repository or project website URL.
+# - 'description': Brief description of the tool.
+
+tools:
+  - id: "gasket"
+    name: "Gasket"
+    url: "https://github.com/gasket-tools/gasket"
+    description: "Dynamic analysis tool that identifies bridges from JS to Native or Wasm in V8 embedders."
+
+  - id: "pyxray"
+    name: "PyXray"
+    url: "https://github.com/grgalex/pyxray"
+    description: "Builds cross-language call graphs for Python packages for vulnerability reachability analysis and bloat detection."

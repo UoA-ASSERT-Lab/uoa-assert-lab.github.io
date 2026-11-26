@@ -1,0 +1,145 @@
+.pub-layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 2.5rem;
+  margin-top: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .pub-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.filter-section {
+  margin-bottom: 1.5rem;
+}
+
+.filter-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 0.65rem 0;
+  color: #111827;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  color: #374151;
+  background-color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.pill:hover {
+  border-color: var(--lab-blue);
+  color: var(--lab-blue);
+}
+
+.pill.selected {
+  border-color: var(--lab-blue);
+  background-color: var(--lab-blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pill-x {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.pub-affiliation-note {
+  font-size: 0.8rem;
+  color: #6b7280;
+  line-height: 1.45;
+  margin-top: 1.5rem;
+}
+
+.year-block {
+  margin-bottom: 2.25rem;
+}
+
+.year-heading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4b5563;
+  margin: 0 0 0.4rem 0;
+}
+
+.year-divider {
+  border: 0;
+  border-top: 1px solid #e5e7eb;
+  margin: 0 0 1.25rem 0;
+}
+
+.pub-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.pub {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #1f2937;
+}
+
+.pub-title {
+  font-weight: 700;
+  color: #111827;
+}
+
+.pub-author-lab {
+  color: var(--lab-blue);
+}
+
+.pub-awards {
+  display: inline-block;
+  margin-top: 0.15rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.pub-links {
+  display: inline-block;
+  margin-top: 0.2rem;
+  font-size: 0.88rem;
+  color: #6b7280;
+}
+
+.pub-action-link {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--lab-blue);
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.pub-action-link:hover {
+  color: var(--lab-pink);
+  text-decoration: underline;
+}
+
+.pub-status {
+  color: #6b7280;
+  font-style: italic;
+}

@@ -1,0 +1,246 @@
+   /* Global Layout & Colors */
+:root {
+  --lab-blue: #1476a7;
+  --lab-pink: #b438b0;
+}
+
+body {
+  max-width: 1000px; 
+}
+
+.prose,
+.max-w-prose {
+  max-width: 900px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+main {
+  padding-top: 0.5rem;
+  padding-bottom: 1rem;
+}
+
+footer {
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+}
+
+   /* Links (Header & Main Content) */
+main a:not(.research-card) {
+  color: var(--lab-blue) !important;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+main a:not(.research-card):hover {
+  color: var(--lab-pink) !important;
+  text-decoration: underline;
+}
+
+header nav a,
+header nav a * {
+  color: var(--lab-blue) !important;
+  transition: color 0.2s ease;
+}
+
+header nav a:hover,
+header nav a:hover * {
+  color: var(--lab-pink) !important;
+}
+
+  /* Compact Typography (.prose) */
+.prose {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.prose p {
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.prose h1 {
+  margin-bottom: 0.8rem;
+}
+
+.prose h2 {
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose h3 {
+  margin-top: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.prose ul,
+.prose ol {
+  margin-top: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.prose li {
+  margin-top: 0.2rem;
+  margin-bottom: 0.2rem;
+}
+
+.prose hr {
+  margin-top: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+  /* Homepage Team Grid */
+.team-home-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.team-home-card {
+  text-align: center;
+  width: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease-in-out;
+}
+
+.team-home-card:hover {
+  transform: scale(1.08);
+}
+
+.team-home-card .team-photo {
+  width: 100px;
+  height: 100px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.team-photo {
+  pointer-events: none;
+}
+
+.team-home-meta strong {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  margin-bottom: 0.2rem;
+}
+
+.team-home-role {
+  font-size: 0.8rem;
+  color: var(--color-neutral-500);
+}
+
+/* Research Area Cards */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.research-card {
+  border: 1px solid var(--color-neutral-200);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.2s ease;
+}
+
+.research-card:hover {
+  border-color: var(--lab-blue);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.research-card:hover .card-icon,
+.research-card:hover .card-title {
+  color: var(--lab-pink);
+}
+
+.card-icon {
+  color: var(--lab-blue);
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0 !important;
+  line-height: 1.3;
+}
+
+/* Team Page */
+.team-group-title {
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-neutral-900);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.75rem 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.team-card {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.team-card .team-photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #e2e8f0;
+  margin: 0 !important;
+}
+
+.team-card-body {
+  flex: 1;
+}
+
+.team-card-body h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--lab-blue);
+}
+
+.team-blurb {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--color-neutral-700);
+  margin-bottom: 0.35rem;
+}
+
+.team-blurb p {
+  margin: 0;
+}
+
+.team-links {
+  font-size: 0.9rem;
+  margin: 0;
+  color: var(--color-neutral-400);
+}
+
+.team-alumni-list p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+}
