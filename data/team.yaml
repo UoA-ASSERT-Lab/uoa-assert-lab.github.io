@@ -12,6 +12,7 @@ group_order:
   - Administrative Assistant
   - Postdocs
   - Ph.D. Students
+  - Research Associates
   - Master's Students
   - Undergraduate Students
   - Visiting Students
@@ -23,84 +24,100 @@ people:
     group: Faculty
     home: true
     home_role: Faculty
-    photo: profile.jpg
-    website: 
-    blurb: ...
+    photo: dimitris-mitropoulos.jpg
+    website: https://dimitro.gr/
+    blurb: "Building software that is both reliable and secure."
     links:
       - label: E-mail
-        url: dimitro@uoa.gr
+        url: mailto:dimitro@uoa.gr
       - label: GitHub
         url: https://github.com/dimitrop
+
+  - id: maria-kechagia
+    name: Maria Kechagia
+    group: Faculty
+    home: true
+    home_role: Faculty
+    photo: maria-kechagia.png
+    website: https://mkechagia.github.io/
+    blurb: "Evaluating and improving AI systems that assist software developers."
+    links:
+      - label: E-mail
+        url: mailto:makechag@ba.uoa.gr
+      - label: GitHub
+        url: https://github.com/mkechagia
 
   - id: thodoris-sotiropoulos
     name: Thodoris Sotiropoulos
     group: Postdocs
     home: true
     home_role: Postdoc
-    photo: profile.jpg
-    website: 
-    blurb: ...
+    photo: thodoris-sotiropoulos.jpg
+    website: https://theosotr.github.io/
+    blurb: "Building practical tools for code analysis, test input generation, and fault detection."
     links:
       - label: E-mail
-        url: theosotr.uoa.gr
+        url: mailto:theosotir@ba.uoa.gr
       - label: GitHub
         url: https://github.com/theosotr
 
   - id: giorgos-alexopoulos
     name: Giorgos Alexopoulos
+    aliases:
+      - Georgios Alexopoulos
     group: Ph.D. Students
     home: true
     home_role: Ph.D. Student
-    photo: profile.jpg
-    website: 
-    blurb: ...
+    photo: giorgos-alexopoulos.jpg
+    website: https://grgalex.gr/
+    blurb: "Exploring how vulnerabilities and bloat cross language boundaries, and the security of LLMs."
     links:
       - label: E-mail
-        url: grgalex@ba.uoa.gr
+        url: mailto:grgalex@ba.uoa.gr
       - label: GitHub
         url: https://github.com/grgalex
 
-  - id: maria-kechagia
-    name: Maria Kechagia
-    group: Postdocs
+  - id: konstantinos-karakatsanis
+    name: Konstantinos Karakatsanis
+    group: Ph.D. Students
     home: true
-    home_role: Postdoc
-    photo: profile.jpg
-    website: 
-    blurb: ...
+    home_role: Ph.D. Student
+    photo: konstantinos-karakatsanis.jpg
+    website: https://k-karakatsanis.github.io/
+    blurb: "Interested in program analysis, reverse engineering, and vulnerability detection."
     links:
       - label: E-mail
-        url: makechag@ba.uoa.gr
+        url: mailto:k_karakatsanis@outlook.com
       - label: GitHub
-        url: #
+        url: https://github.com/k-karakatsanis
 
   - id: stefanos-chaliasos
     name: Stefanos Chaliasos
     group: Postdocs
     home: true
     home_role: Postdoc
-    photo: profile.jpg
-    website: 
-    blurb: ...
+    photo: stefanos-chaliasos.jpg
+    website: https://chaliasos.com/
+    blurb: "Making zero-knowledge proofs and other advanced cryptographic systems secure in practice."
     links:
       - label: E-mail
-        url: schaliasos@ba.uoa.gr
+        url: mailto:schaliasos@ba.uoa.gr
       - label: GitHub
-        url: #
+        url: https://github.com/StefanosChaliasos
 
   - id: nikolaos-alexopoulos
     name: Nikolaos Alexopoulos
     group: Postdocs
     home: true
     home_role: Postdoc
-    photo: profile.jpg
-    website: 
-    blurb: ...
+    photo: nikolaos-alexopoulos.jpg
+    website: https://www.alexopoulos.ch/
+    blurb: "Interested in software security, transparency for mobile devices, and decentralized computing."
     links:
       - label: E-mail
-        url: #
+        url: mailto:alexopoulos@aueb.gr
       - label: GitHub
-        url: #
+        url: https://github.com/nikalexo
 
   - id: angeliki-aktypi
     name: Angeliki Aktypi
@@ -112,50 +129,31 @@ people:
     blurb: ...
     links:
       - label: E-mail
-        url: angakt@ba.uoa.gr
-      - label: GitHub
-        url: #
-
-  - id: giorgos-drosos
-    name: Giorgos Drosos
-    group: Postdocs
-    home: true
-    home_role: Postdoc
-    photo: profile.jpg
-    website: 
-    blurb: ...
-    links:
-      - label: E-mail
-        url: gdrosos@ethz.ch
-      - label: GitHub
-        url: #
-
-  - id: charalambos-mitropoulos
-    name: Charalambos Mitropoulos
-    group: Postdocs
-    home: true
-    home_role: Postdoc
-    photo: profile.jpg
-    website: 
-    blurb: ...
-    links:
-      - label: E-mail
-        url: cmitropoulos@tuc.gr
+        url: mailto:angakt@ba.uoa.gr
       - label: GitHub
         url: #
 
   - id: ioanna-moraiti
     name: Ioanna Moraiti
-    group: Postdocs
+    group: Research Associates
     home: true
-    home_role: Postdoc
+    home_role: Research Associate
     photo: profile.jpg
     website: 
-    blurb: ...
+    blurb: "Software Engineer at GRNET. Holds a BSc from the Department of Management Science and Technology, Athens University of Economics and Business."
     links:
       - label: E-mail
-        url: ioannamoraiti@outlook.com
+        url: mailto:ioannamoraiti@outlook.com
       - label: GitHub
         url: #
+
+  - id: eva-violeti
+    name: Eva Violeti
+    group: Master's Students
+    home: true
+    home_role: Master's Student
+    photo: profile.jpg
+    website: 
+    blurb: "M.Sc. student at the Department of Informatics and Telecommunications, NKUA, and intern at Ernst & Young. Holds a degree from the Department of Business Administration, NKUA."
 
 group_affiliates:

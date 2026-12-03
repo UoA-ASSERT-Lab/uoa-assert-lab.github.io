@@ -15,3 +15,33 @@ tools:
     name: "PyXray"
     url: "https://github.com/grgalex/pyxray"
     description: "Builds cross-language call graphs for Python packages for vulnerability reachability analysis and bloat detection."
+
+  - id: "dgred"
+    name: "DGRed"
+    url: "https://github.com/chamitro/DGRed"
+    description: "Source-level optimizer that reduces the deployment gas cost of Solidity smart contracts by reordering state variables."
+
+  - id: "pytrim"
+    name: "PyTrim"
+    url: "https://github.com/TrimTeam/PyTrim"
+    description: "Removes unused imports and dependencies from Python projects."
+
+  - id: "nvshare"
+    name: "nvshare"
+    url: "https://github.com/grgalex/nvshare"
+    description: "GPU sharing mechanism that lets multiple processes use the same GPU, each with the whole GPU memory available."
+
+  - id: "fuzzol"
+    name: "Fuzzol"
+    url: "https://github.com/chamitro/Fuzzol"
+    description: "Syntax-aware mutation fuzzer for testing the Solidity compiler."
+
+  - id: "hephaestus"
+    name: "Hephaestus"
+    url: "https://github.com/hephaestus-compiler-project/hephaestus"
+    description: "Testing framework that uncovers bugs in compilers' type checkers."
+
+  - id: "pycg"
+    name: "PyCG"
+    url: "https://github.com/vitsalis/PyCG"
+    description: "Static call graph generator for Python."

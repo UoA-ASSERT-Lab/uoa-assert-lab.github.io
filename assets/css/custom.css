@@ -5,12 +5,19 @@
 }
 
 body {
-  max-width: 1000px; 
+  max-width: 1020px;
+}
+
+@media (min-width: 640px) {
+  body {
+    padding-left: 3rem !important;
+    padding-right: 3rem !important;
+  }
 }
 
 .prose,
 .max-w-prose {
-  max-width: 900px !important;
+  max-width: 924px !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }
@@ -122,6 +129,7 @@ header nav a:hover * {
 
 .team-photo {
   pointer-events: none;
+  object-position: top;
 }
 
 .team-home-meta strong {
@@ -182,8 +190,8 @@ header nav a:hover * {
 
 /* Team Page */
 .team-group-title {
-  margin-top: 2.5rem;
-  margin-bottom: 1.25rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.9rem;
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--color-neutral-900);
@@ -192,8 +200,8 @@ header nav a:hover * {
 .team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 1.75rem 2.5rem;
-  margin-bottom: 2.5rem;
+  gap: 1.25rem 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .team-card {

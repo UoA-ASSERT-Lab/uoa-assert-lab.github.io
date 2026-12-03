@@ -2,7 +2,7 @@
 title: "Courses"
 ---
 
-Members of the ASSERT Lab teach undergraduate and postgraduate courses at the Department of Business Administration and Organizations, National and Kapodistrian University of Athens.
+Members of the ASSERT Lab teach undergraduate and postgraduate courses at the Department of Business Administration, National and Kapodistrian University of Athens.
 
 ---
 

@@ -20,7 +20,7 @@
         <h2>Related Papers</h2>
         <ul style="list-style-type: none; padding-left: 0;">
           {{- range $paper := $matched -}}
-            <li style="margin-bottom: 0.9rem;">
+            <li style="margin-bottom: 0.6rem;">
               {{- $link := $paper.paper_url | default $paper.url -}}
               {{- if and (not $link) $paper.doi -}}
                 {{- $link = printf "https://doi.org/%s" $paper.doi -}}

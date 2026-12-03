@@ -6,6 +6,20 @@ items:
   - |
       **Nov'26:** Launched the new website for the ASSERT Lab!
   - |
-      **May'26:** [Gasket](https://github.com/gasket-tools/gasket), our dynamic analysis tool for uncovering foreign bridges in V8 embedders, presented at **IEEE S&P'26** (_Best of Both Worlds: Effective Foreign Bridge Identification in V8 Embedders for Security Analysis_).
+      **Oct'26:** Our paper [_When AI Agrees Too Much: Manipulating Automated Code Review via Bias Injection_](https://dimitro.gr/assets/pdf/AASM27.pdf) has been accepted at **ICSE'27**.
   - |
-      **Apr'26:** [PyXray](https://github.com/grgalex/pyxray), our cross-language call graph construction tool for Python packages ([paper](https://grgalex.gr/assets/pdf/pyxray_icse26.pdf)), presented at **ICSE'26**.
+      **Jul'26:** Stefanos Chaliasos and Dimitris Mitropoulos started work on [SPHINX](https://cordis.europa.eu/project/id/101282756), an EU-funded Marie Skłodowska-Curie project on strengthening the security and privacy of production zero-knowledge systems.
+  - |
+      **Jul'26:** Our paper [_Tetris for Gas: State Variable Mutation for Reducing Smart Contract Deployment Costs_](https://dimitro.gr/assets/pdf/MVSIM26.pdf) has been accepted in **ACM Distributed Ledger Technologies: Research and Practice**.
+  - |
+      **Feb'26:** Giorgos Alexopoulos received the **Outstanding Doctoral Research Award** for 2026 from the Department of Business Administration, NKUA.
+  - |
+      **Jan'26:** Our paper [_Evaluating Compiler Optimization Impacts on zkVM Performance_](https://arxiv.org/pdf/2508.17518) has been accepted at **ASPLOS'26**.
+  - |
+      **Dec'25:** Our paper [_Unfulfilled Promises: LLM-Based Detection of OS Compatibility Issues in Infrastructure as Code_](https://grgalex.gr/assets/pdf/fse_2026.pdf) has been accepted at **FSE'26**.
+  - |
+      **Sep'25:** Our paper [_Best of Both Worlds: Effective Foreign Bridge Identification in V8 Embedders for Security Analysis_](https://grgalex.gr/assets/pdf/gasket_sp26.pdf) has been accepted at **IEEE S&P'26**.
+  - |
+      **Sep'25:** Our paper [_PyTrim: A Practical Tool for Reducing Python Dependency Bloat_](https://grgalex.gr/assets/pdf/pytrim_ase25.pdf) has been accepted at **ASE'25 (Tool Demonstrations)**.
+  - |
+      **Jun'25:** Our paper [_PyXray: Practical Cross-Language Call Graph Construction through Object Layout Analysis_](https://grgalex.gr/assets/pdf/pyxray_icse26.pdf) has been accepted at **ICSE'26**.

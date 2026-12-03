@@ -26,9 +26,11 @@ To reach out, send an email to **[assert-lab@ba.uoa.gr](mailto:assert-lab@ba.uoa
 **Address:**  
 
 Department of Business Administration <br>
-National and Kapodistrian University of Athens  
+National and Kapodistrian University of Athens <br>
+5th floor, Room 5.3 <br>
+Agiou Konstantinou 14, 104 31 Athens
 
-<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3144.855595087552!2d23.729805000000002!3d37.980499200000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a1bd3b033611e1%3A0x9894ba3274233845!2zzqTOvM6uzrzOsSDOn865zrrOv869zr_OvM65zrrPjs69IM6Vz4DOuc-Dz4TOt868z47OvSDOlc6azqDOkQ!5e0!3m2!1sel!2sgr!4v1795091653506!5m2!1sel!2sgr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3144.677845858292!2d23.723606612249103!3d37.984646871816416!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a1bd2ff297f361%3A0x184fb27af13ec253!2sAgiou%20Konstantinou%2014%2C%20Athina%20104%2031!5e0!3m2!1sen!2sgr!4v1796338731526!5m2!1sen!2sgr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
 
 ---
 
@@ -37,4 +39,4 @@ National and Kapodistrian University of Athens
 - **[GitHub](https://github.com/UoA-ASSERT-Lab)** — Open-source tools, artifacts, and research software.
 - **[Google Scholar](#)** — Publications by lab members.
 - **[LinkedIn](#)** — Lab news and announcements.
-- **[Department of Business Administration and Organizations](https://ba.uoa.gr)** — Host department at NKUA.
+- **[Department of Business Administration](https://ba.uoa.gr)** — Host department at NKUA.

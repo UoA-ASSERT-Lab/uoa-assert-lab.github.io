@@ -16,6 +16,17 @@
 # - 'awards': (Optional) A list of awards received for the publication.
 
 papers:
+  - id: "bias-injection:icse:2027"
+    title: "When AI Agrees Too Much: Manipulating Automated Code Review via Bias Injection"
+    authors: "Georgios Alexopoulos, Nikolaos Alexopoulos, Diomidis Spinellis, Dimitris Mitropoulos"
+    venue: "Proceedings of the 49th International Conference on Software Engineering (ICSE '27), to appear"
+    year: 2027
+    type: "inproceedings"
+    research_areas:
+      - "security"
+      - "engineering"
+    paper_url: "https://dimitro.gr/assets/pdf/AASM27.pdf"
+
   - id: "pyxray:icse:2026"
     title: "PyXray: Practical Cross-Language Call Graph Construction through Object Layout Analysis"
     authors: "Giorgos Alexopoulos, Thodoris Sotiropoulos, Giorgos Gousios, Zhendong Su, Dimitris Mitropoulos"
@@ -44,3 +55,239 @@ papers:
       - "gasket"
     paper_url: "https://grgalex.gr/assets/pdf/gasket_sp26.pdf"
     abstract: "We present Gasket, a dynamic analysis tool that systematically inspects the in-memory layout of JavaScript function objects in V8 embedders (such as Node.js and Deno) to uncover bridges between JavaScript and low-level native code (C, Rust, or WebAssembly), enabling cross-language security analyses."
+
+  - id: "dgred:dlt:2026"
+    title: "Tetris for Gas: State Variable Mutation for Reducing Smart Contract Deployment Costs"
+    authors: "Charalambos Mitropoulos, Dimitris Vlachos, Vaggelis Saroukos, Sotiris Ioannidis, Dimitris Mitropoulos"
+    venue: "ACM Distributed Ledger Technologies: Research and Practice"
+    year: 2026
+    type: "article"
+    research_areas:
+      - "engineering"
+    tools:
+      - "dgred"
+    doi: "10.1145/3840292"
+    paper_url: "https://dimitro.gr/assets/pdf/MVSIM26.pdf"
+
+  - id: "iac-compat:fse:2026"
+    title: "Unfulfilled Promises: LLM-Based Detection of OS Compatibility Issues in Infrastructure as Code"
+    authors: "Georgios-Petros Drosos, Georgios Alexopoulos, Thodoris Sotiropoulos, Dimitris Mitropoulos, Zhendong Su"
+    venue: "Proceedings of the ACM on Software Engineering (FSE '26)"
+    year: 2026
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+      - "reliability"
+    paper_url: "https://grgalex.gr/assets/pdf/fse_2026.pdf"
+
+  - id: "zkvm:asplos:2026"
+    title: "Evaluating Compiler Optimization Impacts on zkVM Performance"
+    authors: "Thomas Gassmann, Stefanos Chaliasos, Thodoris Sotiropoulos, Zhendong Su"
+    venue: "Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '26)"
+    year: 2026
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+    doi: "10.1145/3779212.3790159"
+    paper_url: "https://arxiv.org/pdf/2508.17518"
+
+  - id: "pyxtrim:arxiv:2026"
+    title: "Reducing Cold-Start Latency in Serverless Applications via Dynamic Slicing"
+    authors: "Georgios Alexopoulos, Konstantinos Karakatsanis, Nikolaos Alexopoulos, Dimitris Mitropoulos, Thodoris Sotiropoulos"
+    venue: "arXiv preprint arXiv:2609.14040"
+    year: 2026
+    type: "preprint"
+    research_areas:
+      - "engineering"
+    paper_url: "https://arxiv.org/abs/2609.14040"
+    abstract: "We present PyXtrim, a system that reduces the cold-start latency of serverless Python applications through debloating, framed as a dynamic slicing problem across Python and native code. Across 31 applications on AWS Lambda, PyXtrim reduces cold-start latency by 21.7% and peak memory usage by 17.1% at the median."
+
+  - id: "cross-ecosystem:arxiv:2026"
+    title: "Cross-Ecosystem Vulnerability Analysis for Python Applications"
+    authors: "Georgios Alexopoulos, Nikolaos Alexopoulos, Thodoris Sotiropoulos, Charalambos Mitropoulos, Zhendong Su, Dimitris Mitropoulos"
+    venue: "arXiv preprint arXiv:2603.18693"
+    year: 2026
+    type: "preprint"
+    research_areas:
+      - "security"
+      - "engineering"
+    paper_url: "https://arxiv.org/abs/2603.18693"
+    abstract: "Python packages often bundle third-party native libraries. We recover the exact provenance of these libraries to determine whether they are affected by known vulnerabilities, and perform a cross-ecosystem reachability analysis of vulnerabilities in libraries vendored in Python packages."
+
+  - id: "pytrim:ase:2025"
+    title: "PyTrim: A Practical Tool for Reducing Python Dependency Bloat"
+    authors: "Konstantinos Karakatsanis, Georgios Alexopoulos, Ioannis Karyotakis, Foivos Timotheos Proestakis, Evangelos Talos, Panos Louridas, Dimitris Mitropoulos"
+    venue: "Proceedings of the 40th IEEE/ACM International Conference on Automated Software Engineering: Tool Demonstrations Track (ASE Demo '25)"
+    year: 2025
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+    tools:
+      - "pytrim"
+    paper_url: "https://grgalex.gr/assets/pdf/pytrim_ase25.pdf"
+
+  - id: "solidity-errors:esem:2024"
+    title: "Broken Agreement: The Evolution of Solidity Error Handling"
+    authors: "Charalambos Mitropoulos, Maria Kechagia, Chrysostomos Maschas, Sotiris Ioannidis, Federica Sarro, Dimitris Mitropoulos"
+    venue: "Proceedings of the 18th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM '24)"
+    year: 2024
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+      - "reliability"
+    paper_url: "https://dimitro.gr/assets/pdf/MKMISM24.pdf"
+
+  - id: "iac-bugs:oopsla:2024"
+    title: "When Your Infrastructure is a Buggy Program: Understanding Faults in Infrastructure as Code Ecosystems"
+    authors: "Georgios-Petros Drosos, Thodoris Sotiropoulos, Georgios Alexopoulos, Dimitris Mitropoulos, Zhendong Su"
+    venue: "Proceedings of the ACM on Programming Languages (OOPSLA '24)"
+    year: 2024
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+      - "reliability"
+    paper_url: "https://theosotr.github.io/assets/pdf/oopsla24.pdf"
+
+  - id: "qkd:ecoc:2024"
+    title: "Field Demonstration of a Fully Managed, L1 Encrypted 3-node Network with Hybrid Relayed-QKD and Centralized Symmetric Classical Key Management"
+    authors: "Nikolaos Makris, Konstantinos Tsimvrakidis, Alkinoos Papageorgopoulos, Persefoni Konteli, Yannick Gautier, Marco Terenziani, Eric Daudin, Dimosthenis Ntoulias, Thanasis Fragkioudakis, Ian Meletios, Michele Mosca, Dale Hobbs, Tony Rosati, Ilias Papastamatiou, Ognjen Prnjat, Kostas Koumantaros, Dimitris Mitropoulos, Jean-Robert Morax, Bruno Huttner, Kostas Christodoulopoulos, George T. Kanellos, Dimitris Syvridis"
+    venue: "Proceedings of the 50th European Conference on Optical Communications (ECOC '24)"
+    year: 2024
+    type: "inproceedings"
+    research_areas:
+      - "security"
+    paper_url: "https://arxiv.org/pdf/2403.08526"
+
+  - id: "bloat:fse:2024"
+    title: "Bloat beneath Python's Scales: A Fine-Grained Inter-Project Dependency Analysis"
+    authors: "Georgios-Petros Drosos, Thodoris Sotiropoulos, Diomidis Spinellis, Dimitris Mitropoulos"
+    venue: "Proceedings of the ACM on Software Engineering (FSE '24)"
+    year: 2024
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+      - "security"
+    paper_url: "https://dimitro.gr/assets/pdf/DSSM24.pdf"
+
+  - id: "nvshare:icse:2024"
+    title: "nvshare: Practical GPU Sharing without Memory Size Constraints"
+    authors: "Georgios Alexopoulos, Dimitris Mitropoulos"
+    venue: "Proceedings of the 46th IEEE/ACM International Conference on Software Engineering: Demonstrations Track (ICSE Demo '24)"
+    year: 2024
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+    tools:
+      - "nvshare"
+    paper_url: "https://grgalex.gr/assets/pdf/nvshare_icse24.pdf"
+
+  - id: "defi-tools:icse:2024"
+    title: "Smart Contract and DeFi Security Tools: Do They Meet the Needs of Practitioners?"
+    authors: "Stefanos Chaliasos, Marcos Antonios Charalambous, Liyi Zhou, Rafaila Galanopoulou, Arthur Gervais, Dimitris Mitropoulos, Ben Livshits"
+    venue: "Proceedings of the 46th IEEE/ACM International Conference on Software Engineering (ICSE '24)"
+    year: 2024
+    type: "inproceedings"
+    research_areas:
+      - "security"
+      - "engineering"
+    paper_url: "https://arxiv.org/pdf/2304.02981v2"
+
+  - id: "thalia:popl:2024"
+    title: "API-Driven Program Synthesis for Testing Static Typing Implementations"
+    authors: "Thodoris Sotiropoulos, Stefanos Chaliasos, Zhendong Su"
+    venue: "Proceedings of the ACM on Programming Languages (POPL '24)"
+    year: 2024
+    type: "inproceedings"
+    research_areas:
+      - "reliability"
+      - "engineering"
+    paper_url: "https://theosotr.github.io/assets/pdf/popl24.pdf"
+
+  - id: "secopera:camad:2023"
+    title: "Providing Security Assurance & Hardening for Open Source Software / Hardware: The SecOPERA approach"
+    authors: "Apostolos P. Fournaris, Christos Tselios, Evangelos Haleplidis, Elias Athanasopoulos, Antreas Dionysiou, Dimitris Mitropoulos, Panos Louridas, Georgios Christou, Manos Athanatos, George Hatzivasilis, Konstantinos Georgopoulos, Costas Kalogeros, Christos Kotselidis, Simon Vogl, Francois Hamon, Sotiris Ioannidis"
+    venue: "Proceedings of the 28th IEEE International Workshop on Computer Aided Modeling and Design of Communication Links and Networks (CAMAD '23)"
+    year: 2023
+    type: "inproceedings"
+    research_areas:
+      - "security"
+    doi: "10.1109/CAMAD59638.2023.10478410"
+
+  - id: "fuzzol:esorics:2023"
+    title: "Syntax-Aware Mutation for Testing the Solidity Compiler"
+    authors: "Charalampos Mitropoulos, Thodoris Sotiropoulos, Sotiris Ioannidis, Dimitris Mitropoulos"
+    venue: "Proceedings of the 28th European Symposium on Research in Computer Security (ESORICS '23)"
+    year: 2023
+    type: "inproceedings"
+    research_areas:
+      - "security"
+      - "reliability"
+    tools:
+      - "fuzzol"
+    paper_url: "https://dimitro.gr/assets/pdf/MSIM23.pdf"
+
+  - id: "hephaestus:pldi:2022"
+    title: "Finding Typing Compiler Bugs"
+    authors: "Stefanos Chaliasos, Thodoris Sotiropoulos, Diomidis Spinellis, Arthur Gervais, Benjamin Livshits, Dimitris Mitropoulos"
+    venue: "Proceedings of the 43rd ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI '22)"
+    year: 2022
+    type: "inproceedings"
+    research_areas:
+      - "reliability"
+      - "engineering"
+    tools:
+      - "hephaestus"
+    doi: "10.1145/3519939.3523427"
+    paper_url: "https://theosotr.github.io/assets/pdf/pldi22.pdf"
+    awards:
+      - "Distinguished Paper Award"
+      - "Best Artifact Award"
+
+  - id: "typing-bugs:oopsla:2021"
+    title: "Well-Typed Programs Can Go Wrong: A Study of Typing-Related Bugs in JVM Compilers"
+    authors: "Stefanos Chaliasos, Thodoris Sotiropoulos, Georgios-Petros Drosos, Charalambos Mitropoulos, Dimitris Mitropoulos, Diomidis Spinellis"
+    venue: "Proceedings of the ACM on Programming Languages (OOPSLA '21)"
+    year: 2021
+    type: "inproceedings"
+    research_areas:
+      - "reliability"
+      - "engineering"
+    doi: "10.1145/3485500"
+    paper_url: "https://dl.acm.org/doi/pdf/10.1145/3485500"
+
+  - id: "crossvul:fse:2021"
+    title: "CrossVul: A Cross-Language Vulnerability Dataset with Commit Data"
+    authors: "Georgios Nikitopoulos, Konstantina Dritsa, Panos Louridas, Dimitris Mitropoulos"
+    venue: "29th ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering: Demonstrations Track (ESEC/FSE Demo '21)"
+    year: 2021
+    type: "inproceedings"
+    research_areas:
+      - "security"
+      - "engineering"
+    paper_url: "https://dimitro.gr/assets/pdf/NDLM21.pdf"
+
+  - id: "orm:icse:2021"
+    title: "Data-Oriented Differential Testing of Object-Relational Mapping Systems"
+    authors: "Thodoris Sotiropoulos, Stefanos Chaliasos, Vaggelis Atlidakis, Dimitris Mitropoulos, Diomidis Spinellis"
+    venue: "Proceedings of the 43rd International Conference on Software Engineering (ICSE '21)"
+    year: 2021
+    type: "inproceedings"
+    research_areas:
+      - "reliability"
+      - "engineering"
+    paper_url: "https://dimitro.gr/assets/pdf/SCAMS21.pdf"
+    awards:
+      - "Distinguished Artifact Award"
+
+  - id: "pycg:icse:2021"
+    title: "PyCG: Practical Call Graph Construction in Python"
+    authors: "Vitalis Salis, Thodoris Sotiropoulos, Panos Louridas, Diomidis Spinellis, Dimitris Mitropoulos"
+    venue: "Proceedings of the 43rd International Conference on Software Engineering (ICSE '21)"
+    year: 2021
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+      - "security"
+    tools:
+      - "pycg"
+    paper_url: "https://arxiv.org/pdf/2103.00587"
