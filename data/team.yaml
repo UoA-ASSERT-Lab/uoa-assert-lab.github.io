@@ -12,8 +12,8 @@ group_order:
   - Administrative Assistant
   - Postdocs
   - Ph.D. Students
-  - Research Associates
   - Master's Students
+  - Research Associates
   - Undergraduate Students
   - Visiting Students
   - Alumni
@@ -46,6 +46,48 @@ people:
         url: mailto:makechag@ba.uoa.gr
       - label: GitHub
         url: https://github.com/mkechagia
+
+  - id: angeliki-aktypi
+    name: Angeliki Aktypi
+    group: Postdocs
+    home: true
+    home_role: Postdoc
+    photo: profile.jpg
+    website: 
+    blurb: ...
+    links:
+      - label: E-mail
+        url: mailto:angakt@ba.uoa.gr
+      - label: GitHub
+        url: #
+
+  - id: nikolaos-alexopoulos
+    name: Nikolaos Alexopoulos
+    group: Postdocs
+    home: true
+    home_role: Postdoc
+    photo: nikolaos-alexopoulos.jpg
+    website: https://www.alexopoulos.ch/
+    blurb: "Interested in software security, transparency for mobile devices, and decentralized computing."
+    links:
+      - label: E-mail
+        url: mailto:alexopoulos@aueb.gr
+      - label: GitHub
+        url: https://github.com/nikalexo
+
+  - id: stefanos-chaliasos
+    name: Stefanos Chaliasos
+    group: Postdocs
+    home: true
+    home_role: Postdoc
+    photo: stefanos-chaliasos.jpg
+    website: https://chaliasos.com/
+    blurb: "Making zero-knowledge proofs and other advanced cryptographic systems secure in practice."
+    links:
+      - label: E-mail
+        url: mailto:schaliasos@ba.uoa.gr
+      - label: GitHub
+        url: https://github.com/StefanosChaliasos
 
   - id: thodoris-sotiropoulos
     name: Thodoris Sotiropoulos
@@ -91,47 +133,23 @@ people:
       - label: GitHub
         url: https://github.com/k-karakatsanis
 
-  - id: stefanos-chaliasos
-    name: Stefanos Chaliasos
-    group: Postdocs
+  - id: vaggelis-saroukos
+    name: Vaggelis Saroukos
+    group: Master's Students
     home: true
-    home_role: Postdoc
-    photo: stefanos-chaliasos.jpg
-    website: https://chaliasos.com/
-    blurb: "Making zero-knowledge proofs and other advanced cryptographic systems secure in practice."
-    links:
-      - label: E-mail
-        url: mailto:schaliasos@ba.uoa.gr
-      - label: GitHub
-        url: https://github.com/StefanosChaliasos
-
-  - id: nikolaos-alexopoulos
-    name: Nikolaos Alexopoulos
-    group: Postdocs
-    home: true
-    home_role: Postdoc
-    photo: nikolaos-alexopoulos.jpg
-    website: https://www.alexopoulos.ch/
-    blurb: "Interested in software security, transparency for mobile devices, and decentralized computing."
-    links:
-      - label: E-mail
-        url: mailto:alexopoulos@aueb.gr
-      - label: GitHub
-        url: https://github.com/nikalexo
-
-  - id: angeliki-aktypi
-    name: Angeliki Aktypi
-    group: Postdocs
-    home: true
-    home_role: Postdoc
+    home_role: Master's Student
     photo: profile.jpg
     website: 
-    blurb: ...
-    links:
-      - label: E-mail
-        url: mailto:angakt@ba.uoa.gr
-      - label: GitHub
-        url: #
+    blurb: "M.Sc. student at the Department of Informatics and Telecommunications, NKUA, and intern at GRNET. Holds a degree from the Department of Business Administration, NKUA."
+
+  - id: eva-violeti
+    name: Eva Violeti
+    group: Master's Students
+    home: true
+    home_role: Master's Student
+    photo: profile.jpg
+    website: 
+    blurb: "M.Sc. student at the Department of Informatics and Telecommunications, NKUA, and intern at Ernst & Young. Holds a degree from the Department of Business Administration, NKUA."
 
   - id: ioanna-moraiti
     name: Ioanna Moraiti
@@ -146,14 +164,5 @@ people:
         url: mailto:ioannamoraiti@outlook.com
       - label: GitHub
         url: #
-
-  - id: eva-violeti
-    name: Eva Violeti
-    group: Master's Students
-    home: true
-    home_role: Master's Student
-    photo: profile.jpg
-    website: 
-    blurb: "M.Sc. student at the Department of Informatics and Telecommunications, NKUA, and intern at Ernst & Young. Holds a degree from the Department of Business Administration, NKUA."
 
 group_affiliates:

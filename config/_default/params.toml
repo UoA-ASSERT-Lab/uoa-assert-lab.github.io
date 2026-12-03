@@ -29,7 +29,7 @@ disableImageOptimization = true
 
 [footer]
   showMenu = true
-  showCopyright = true
+  showCopyright = false
   showThemeAttribution = false
   showAppearanceSwitcher = false
   showScrollToTop = true
