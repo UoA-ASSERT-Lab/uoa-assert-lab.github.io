@@ -1,11 +1,34 @@
    /* Global Layout & Colors */
 :root {
-  --lab-blue: #1476a7;
-  --lab-pink: #b438b0;
+  --lab-blue: #2389e6;
+  --lab-link: #1270c4;
+  --lab-pink: #dd5cda;
+  --lab-navy: #0b2545;
+  --lab-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+html {
+  border-top: 5px solid var(--lab-blue);
+  border-bottom: 5px solid var(--lab-blue);
 }
 
 body {
   max-width: 1020px;
+  height: auto !important;
+  min-height: calc(100vh - 10px);
+  font-family: var(--lab-font);
+}
+
+main h1,
+main h2 {
+  color: var(--lab-navy) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.015em;
+}
+
+main h2 {
+  border-left: 4px solid var(--lab-pink);
+  padding-left: 0.6rem;
 }
 
 @media (min-width: 640px) {
@@ -34,7 +57,7 @@ footer {
 
    /* Links (Header & Main Content) */
 main a:not(.research-card) {
-  color: var(--lab-blue) !important;
+  color: var(--lab-link) !important;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -46,7 +69,7 @@ main a:not(.research-card):hover {
 
 header nav a,
 header nav a * {
-  color: var(--lab-blue) !important;
+  color: var(--lab-link) !important;
   transition: color 0.2s ease;
 }
 
@@ -228,7 +251,7 @@ header nav a:hover * {
   margin: 0 0 0.25rem 0;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--lab-blue);
+  color: var(--lab-link);
 }
 
 .team-blurb {

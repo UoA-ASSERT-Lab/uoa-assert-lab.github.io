@@ -153,9 +153,9 @@
 
                     
                     {{ if $entry.paper_url }}
-                      {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">Local PDF</a>` $entry.paper_url) }}
+                      {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">PDF</a>` $entry.paper_url) }}
                     {{ else if $entry.pdf }}
-                      {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">Local PDF</a>` $entry.pdf) }}
+                      {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">PDF</a>` $entry.pdf) }}
                     {{ else if $entry.url }}
                       {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">Publisher</a>` $entry.url) }}
                     {{ else if $entry.doi }}
@@ -164,7 +164,7 @@
 
                     {{ range $toolId := ($entry.tools | default (slice)) }}
                       {{ range (where (hugo.Data.software.tools | default (slice)) "id" $toolId) }}
-                        {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">Software (%s)</a>` .url .name) }}
+                        {{ $links = $links | append (printf `<a href="%s" target="_blank" rel="noopener noreferrer">Software</a>` .url) }}
                       {{ end }}
                     {{ end }}
 

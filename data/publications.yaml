@@ -91,29 +91,6 @@ papers:
     doi: "10.1145/3779212.3790159"
     paper_url: "https://arxiv.org/pdf/2508.17518"
 
-  - id: "pyxtrim:arxiv:2026"
-    title: "Reducing Cold-Start Latency in Serverless Applications via Dynamic Slicing"
-    authors: "Georgios Alexopoulos, Konstantinos Karakatsanis, Nikolaos Alexopoulos, Dimitris Mitropoulos, Thodoris Sotiropoulos"
-    venue: "arXiv preprint arXiv:2609.14040"
-    year: 2026
-    type: "preprint"
-    research_areas:
-      - "engineering"
-    paper_url: "https://arxiv.org/abs/2609.14040"
-    abstract: "We present PyXtrim, a system that reduces the cold-start latency of serverless Python applications through debloating, framed as a dynamic slicing problem across Python and native code. Across 31 applications on AWS Lambda, PyXtrim reduces cold-start latency by 21.7% and peak memory usage by 17.1% at the median."
-
-  - id: "cross-ecosystem:arxiv:2026"
-    title: "Cross-Ecosystem Vulnerability Analysis for Python Applications"
-    authors: "Georgios Alexopoulos, Nikolaos Alexopoulos, Thodoris Sotiropoulos, Charalambos Mitropoulos, Zhendong Su, Dimitris Mitropoulos"
-    venue: "arXiv preprint arXiv:2603.18693"
-    year: 2026
-    type: "preprint"
-    research_areas:
-      - "security"
-      - "engineering"
-    paper_url: "https://arxiv.org/abs/2603.18693"
-    abstract: "Python packages often bundle third-party native libraries. We recover the exact provenance of these libraries to determine whether they are affected by known vulnerabilities, and perform a cross-ecosystem reachability analysis of vulnerabilities in libraries vendored in Python packages."
-
   - id: "pytrim:ase:2025"
     title: "PyTrim: A Practical Tool for Reducing Python Dependency Bloat"
     authors: "Konstantinos Karakatsanis, Georgios Alexopoulos, Ioannis Karyotakis, Foivos Timotheos Proestakis, Evangelos Talos, Panos Louridas, Dimitris Mitropoulos"

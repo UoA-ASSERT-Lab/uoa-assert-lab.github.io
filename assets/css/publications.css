@@ -47,12 +47,12 @@
 
 .pill:hover {
   border-color: var(--lab-blue);
-  color: var(--lab-blue);
+  color: var(--lab-link);
 }
 
 .pill.selected {
   border-color: var(--lab-blue);
-  background-color: var(--lab-blue);
+  background-color: var(--lab-link);
   color: #ffffff;
   font-weight: 600;
 }
@@ -107,7 +107,7 @@
 }
 
 .pub-author-lab {
-  color: var(--lab-blue);
+  color: var(--lab-link);
 }
 
 .pub-awards {
@@ -129,7 +129,7 @@
   border: none;
   padding: 0;
   cursor: pointer;
-  color: var(--lab-blue);
+  color: var(--lab-link);
   font-size: inherit;
   font-family: inherit;
 }
