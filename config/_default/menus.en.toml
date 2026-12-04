@@ -27,16 +27,21 @@
     weight = 21
 
 [[main]]
-    name = "Software Engineering"
+    name = "Systems Reliability"
     parent = "Research"
     pageRef = "research2"
     weight = 22
 
-
 [[main]]
-    name = "Software Reliability"
+    name = "Smart Contracts and Zero-Knowledge Systems"
     parent = "Research"
     pageRef = "research3"
+    weight = 23
+
+[[main]]
+    name = "AI and Software Engineering"
+    parent = "Research"
+    pageRef = "research4"
     weight = 24
 
 [[main]]

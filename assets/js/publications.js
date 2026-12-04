@@ -16,6 +16,17 @@ function typeLabel(type) {
   return TYPE_LABELS[type] || type;
 }
 
+const AREA_LABELS = {
+  security: 'Security',
+  reliability: 'Reliability',
+  blockchain: 'Smart Contracts & ZK',
+  ai: 'AI',
+};
+
+function areaLabel(tag) {
+  return AREA_LABELS[tag.toLowerCase()] || tag;
+}
+
 function renderFilters() {
   const app = q('#publicationsApp');
   const typeFilters = q('#typeFilters');
@@ -32,7 +43,7 @@ function renderFilters() {
       .filter(Boolean)
       .forEach((tag) => {
         const key = tag.toLowerCase();
-        if (!tagMap.has(key)) tagMap.set(key, tag);
+        if (!tagMap.has(key)) tagMap.set(key, areaLabel(tag));
       });
   });
   const tags = [...tagMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));

@@ -1,7 +1,9 @@
 <div class="news-list" style="margin-top: 0.5rem;">
   <ul style="padding-left: 1.5rem; list-style-type: disc;">
     
-    {{- range site.Data.news.items -}}
+    {{- $items := site.Data.news.items -}}
+    {{- with .Get "limit" }}{{ $items = first (int .) $items }}{{ end -}}
+    {{- range $items -}}
       <li style="margin-bottom: 0.35rem; line-height: 1.5; font-size: 0.95rem;">
         {{ . | markdownify }}
       </li>

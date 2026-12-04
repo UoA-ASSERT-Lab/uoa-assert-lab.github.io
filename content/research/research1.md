@@ -4,14 +4,13 @@ draft = false
 research_area = "security"
 +++
 
-Modern software systems operate in increasingly complex and adversarial environments, relying heavily on third-party components, distributed infrastructures, and interconnected ecosystems. Our research in Software Security focuses on identifying, mitigating, and preventing security vulnerabilities across the entire software lifecycle.
+Modern software is assembled from third-party packages and written in several languages at once, and both create room for attackers. Our research in Software Security develops program analyses that see across these boundaries, and uses them to find vulnerabilities, remove unnecessary code, and harden software supply chains.
 
 ## Key Research Directions
 
-* **Vulnerability Detection & Program Analysis:** Designing static, dynamic, and hybrid analysis techniques to automatically uncover security flaws in large-scale codebases and cross-language software ecosystems.
-* **Software Supply-Chain Security:** Investigating risks introduced by third-party libraries, package managers, and open-source dependencies, and building automated defenses against supply-chain attacks.
-* **Runtime Protection & Isolation:** Developing lightweight sandboxing, privilege separation, and isolation mechanisms to contain untrusted or opaque software components without sacrificing performance.
-* **Data Privacy & Decentralized Systems Security:** Exploring privacy-preserving computation, secure data management, and the security of Distributed Ledger Technologies (DLTs) and smart contracts.
-
+* **Call graphs and program analysis:** Building practical static analyses for dynamic languages, such as call graph construction for Python ([PyCG](https://github.com/vitsalis/PyCG)).
+* **Cross-language analysis:** Following code across language boundaries, from Python into native extensions ([PyXray](https://github.com/grgalex/pyxray)) and from JavaScript into the native bridges of V8 embedders such as Node.js.
+* **Software supply chains:** Measuring and removing software bloat in package ecosystems, and studying how vulnerabilities in third-party code reach applications.
+* **Vulnerability data:** Collecting datasets of real vulnerabilities and their fixes across languages to support research on detection and repair.
 
 <!-- Related papers are automatically populated from data/publications.yaml based on the research_area field above -->

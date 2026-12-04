@@ -7,7 +7,7 @@
 # - 'venue_short': (Optional) Short venue label shown next to the paper (e.g., "ICSE '27").
 # - 'year': The year the publication was presented or published.
 # - 'type': The type of publication (e.g., "article", "inproceedings", "preprint", "mastersthesis").
-# - 'research_areas': A list of research areas ("security", "engineering", "reliability").
+# - 'research_areas': A list of research areas ("security", "reliability", "blockchain", "ai").
 # - 'tools': (Optional) A list of tool IDs from 'data/software.yaml' (e.g., "try", "pash").
 # - 'paper_url': (Optional) A URL to the publication's PDF.
 # - 'slides': (Optional) A URL to the presentation slides.
@@ -25,8 +25,8 @@ papers:
     year: 2027
     type: "inproceedings"
     research_areas:
+      - "ai"
       - "security"
-      - "engineering"
     paper_url: "https://dimitro.gr/assets/pdf/AASM27.pdf"
 
   - id: "pyxray:icse:2026"
@@ -38,13 +38,13 @@ papers:
     type: "inproceedings"
     research_areas:
       - "security"
-      - "engineering"
     tools:
       - "pyxray"
     doi: "10.1145/3744916.3764555"
     paper_url: "https://grgalex.gr/assets/pdf/pyxray_icse26.pdf"
     abstract: "We present PyXray, a dynamic analysis technique that constructs cross-language call graphs for Python packages by analyzing the in-memory layout of callable Python objects to identify pointers to native functions, enabling cross-language vulnerability management and bloat analysis."
     
+
   - id: "gasket:sp:2026"
     title: "Best of Both Worlds: Effective Foreign Bridge Identification in V8 Embedders for Security Analysis"
     authors: "Georgios Alexopoulos, Thodoris Sotiropoulos, Zhendong Su, Dimitris Mitropoulos"
@@ -54,7 +54,6 @@ papers:
     type: "inproceedings"
     research_areas:
       - "security"
-      - "reliability"
     tools:
       - "gasket"
     paper_url: "https://grgalex.gr/assets/pdf/gasket_sp26.pdf"
@@ -68,7 +67,7 @@ papers:
     year: 2026
     type: "article"
     research_areas:
-      - "engineering"
+      - "blockchain"
     tools:
       - "dgred"
     doi: "10.1145/3840292"
@@ -82,8 +81,8 @@ papers:
     year: 2026
     type: "inproceedings"
     research_areas:
-      - "engineering"
       - "reliability"
+      - "ai"
     paper_url: "https://grgalex.gr/assets/pdf/fse_2026.pdf"
 
   - id: "zkvm:asplos:2026"
@@ -94,7 +93,7 @@ papers:
     year: 2026
     type: "inproceedings"
     research_areas:
-      - "engineering"
+      - "blockchain"
     doi: "10.1145/3779212.3790159"
     paper_url: "https://arxiv.org/pdf/2508.17518"
 
@@ -106,7 +105,7 @@ papers:
     year: 2026
     type: "inproceedings"
     research_areas:
-      - "engineering"
+      - "ai"
     doi: "10.1145/3786582.3786827"
     paper_url: "https://arxiv.org/pdf/2510.26538"
 
@@ -118,7 +117,7 @@ papers:
     year: 2025
     type: "inproceedings"
     research_areas:
-      - "engineering"
+      - "security"
     tools:
       - "pytrim"
     paper_url: "https://grgalex.gr/assets/pdf/pytrim_ase25.pdf"
@@ -131,8 +130,7 @@ papers:
     year: 2024
     type: "inproceedings"
     research_areas:
-      - "engineering"
-      - "reliability"
+      - "blockchain"
     paper_url: "https://dimitro.gr/assets/pdf/MKMISM24.pdf"
 
   - id: "iac-bugs:oopsla:2024"
@@ -143,7 +141,6 @@ papers:
     year: 2024
     type: "inproceedings"
     research_areas:
-      - "engineering"
       - "reliability"
     paper_url: "https://theosotr.github.io/assets/pdf/oopsla24.pdf"
 
@@ -166,7 +163,6 @@ papers:
     year: 2024
     type: "inproceedings"
     research_areas:
-      - "engineering"
       - "security"
     paper_url: "https://dimitro.gr/assets/pdf/DSSM24.pdf"
 
@@ -178,7 +174,7 @@ papers:
     year: 2024
     type: "inproceedings"
     research_areas:
-      - "engineering"
+      - "reliability"
     tools:
       - "nvshare"
     paper_url: "https://grgalex.gr/assets/pdf/nvshare_icse24.pdf"
@@ -191,8 +187,8 @@ papers:
     year: 2024
     type: "inproceedings"
     research_areas:
+      - "blockchain"
       - "security"
-      - "engineering"
     paper_url: "https://arxiv.org/pdf/2304.02981v2"
 
   - id: "thalia:popl:2024"
@@ -204,7 +200,6 @@ papers:
     type: "inproceedings"
     research_areas:
       - "reliability"
-      - "engineering"
     paper_url: "https://theosotr.github.io/assets/pdf/popl24.pdf"
 
   - id: "dl-energy:tosem:2024"
@@ -215,7 +210,7 @@ papers:
     year: 2024
     type: "article"
     research_areas:
-      - "engineering"
+      - "ai"
     doi: "10.1145/3680470"
     paper_url: "https://arxiv.org/pdf/2308.12264"
 
@@ -227,7 +222,6 @@ papers:
     year: 2024
     type: "article"
     research_areas:
-      - "engineering"
       - "reliability"
     doi: "10.1007/s10664-024-10503-2"
     paper_url: "https://arxiv.org/pdf/2207.11082"
@@ -240,7 +234,7 @@ papers:
     year: 2024
     type: "article"
     research_areas:
-      - "engineering"
+      - "ai"
     doi: "10.1016/j.jss.2023.111934"
 
   - id: "broken-windows:icsme:2024"
@@ -250,8 +244,6 @@ papers:
     venue_short: "ICSME '24"
     year: 2024
     type: "inproceedings"
-    research_areas:
-      - "engineering"
     doi: "10.1109/icsme58944.2024.00044"
     paper_url: "https://arxiv.org/pdf/2410.13480"
 
@@ -263,7 +255,6 @@ papers:
     year: 2024
     type: "inproceedings"
     research_areas:
-      - "engineering"
       - "reliability"
     doi: "10.1145/3663529.3663776"
     paper_url: "http://www0.cs.ucl.ac.uk/staff/J.Petke/papers/FSE-IVR_2024_extended.pdf"
@@ -276,7 +267,7 @@ papers:
     year: 2024
     type: "inproceedings"
     research_areas:
-      - "engineering"
+      - "ai"
     doi: "10.1145/3643991.3644894"
     paper_url: "https://tusharma.in/preprints/MSR2024_Greenlight.pdf"
 
@@ -299,11 +290,21 @@ papers:
     year: 2023
     type: "inproceedings"
     research_areas:
-      - "security"
+      - "blockchain"
       - "reliability"
     tools:
       - "fuzzol"
     paper_url: "https://dimitro.gr/assets/pdf/MSIM23.pdf"
+
+  - id: "testability:emse:2023"
+    title: "Investigating Developers' Perception on Software Testability and its Effects"
+    authors: "Tushar Sharma, Stefanos Georgiou, Maria Kechagia, Taher Ghaleb, Federica Sarro"
+    venue: "Empirical Software Engineering"
+    venue_short: "EMSE '23"
+    year: 2023
+    type: "article"
+    doi: "10.1007/s10664-023-10373-0"
+    paper_url: "https://link.springer.com/content/pdf/10.1007/s10664-023-10373-0.pdf"
 
   - id: "hephaestus:pldi:2022"
     title: "Finding Typing Compiler Bugs"
@@ -314,7 +315,6 @@ papers:
     type: "inproceedings"
     research_areas:
       - "reliability"
-      - "engineering"
     tools:
       - "hephaestus"
     doi: "10.1145/3519939.3523427"
@@ -322,6 +322,40 @@ papers:
     awards:
       - "Distinguished Paper Award"
       - "Best Artifact Award"
+
+  - id: "green-ai:icse:2022"
+    title: "Green AI: Do Deep Learning Frameworks Have Different Costs?"
+    authors: "Stefanos Georgiou, Maria Kechagia, Tushar Sharma, Federica Sarro, Ying Zou"
+    venue: "Proceedings of the 44th International Conference on Software Engineering"
+    venue_short: "ICSE '22"
+    year: 2022
+    type: "inproceedings"
+    research_areas:
+      - "ai"
+    doi: "10.1145/3510003.3510221"
+    paper_url: "https://discovery.ucl.ac.uk/id/eprint/10143851/1/ml_performance_study_preprint.pdf"
+
+  - id: "apr-api-misuse:tse:2022"
+    title: "Evaluating Automatic Program Repair Capabilities to Repair API Misuses"
+    authors: "Maria Kechagia, Sergey Mechtaev, Federica Sarro, Mark Harman"
+    venue: "IEEE Transactions on Software Engineering"
+    venue_short: "TSE '22"
+    year: 2022
+    type: "article"
+    research_areas:
+      - "reliability"
+    doi: "10.1109/TSE.2021.3067156"
+    paper_url: "https://discovery.ucl.ac.uk/id/eprint/10124292/1/api_repair_tools_study_camera_ready_submitted.pdf"
+
+  - id: "mobile-perf-survey:tse:2022"
+    title: "A Survey of Performance Optimization for Mobile Applications"
+    authors: "Max Hort, Maria Kechagia, Federica Sarro, Mark Harman"
+    venue: "IEEE Transactions on Software Engineering"
+    venue_short: "TSE '22"
+    year: 2022
+    type: "article"
+    doi: "10.1109/TSE.2021.3071193"
+    paper_url: "https://solar.cs.ucl.ac.uk/pdf/AppPerformanceOptimizationSurvey.pdf"
 
   - id: "typing-bugs:oopsla:2021"
     title: "Well-Typed Programs Can Go Wrong: A Study of Typing-Related Bugs in JVM Compilers"
@@ -332,7 +366,6 @@ papers:
     type: "inproceedings"
     research_areas:
       - "reliability"
-      - "engineering"
     doi: "10.1145/3485500"
     paper_url: "https://dl.acm.org/doi/pdf/10.1145/3485500"
 
@@ -345,7 +378,6 @@ papers:
     type: "inproceedings"
     research_areas:
       - "security"
-      - "engineering"
     paper_url: "https://dimitro.gr/assets/pdf/NDLM21.pdf"
 
   - id: "orm:icse:2021"
@@ -357,7 +389,6 @@ papers:
     type: "inproceedings"
     research_areas:
       - "reliability"
-      - "engineering"
     paper_url: "https://dimitro.gr/assets/pdf/SCAMS21.pdf"
     awards:
       - "Distinguished Artifact Award"
@@ -370,11 +401,20 @@ papers:
     year: 2021
     type: "inproceedings"
     research_areas:
-      - "engineering"
       - "security"
     tools:
       - "pycg"
     paper_url: "https://arxiv.org/pdf/2103.00587"
+
+  - id: "fine-grained-evolution:peerj:2021"
+    title: "Software Evolution: The Lifetime of Fine-Grained Elements"
+    authors: "Diomidis Spinellis, Panos Louridas, Maria Kechagia"
+    venue: "PeerJ Computer Science"
+    venue_short: "PeerJ CS '21"
+    year: 2021
+    type: "article"
+    doi: "10.7717/peerj-cs.372"
+    paper_url: "https://discovery.ucl.ac.uk/id/eprint/10122051/1/peerj-cs-372.pdf"
 
   - id: "buildfs:oopsla:2020"
     title: "A Model for Detecting Faults in Build Specifications"
@@ -385,7 +425,6 @@ papers:
     type: "inproceedings"
     research_areas:
       - "reliability"
-      - "engineering"
     doi: "10.1145/3428212"
     paper_url: "https://dl.acm.org/doi/pdf/10.1145/3428212"
 
@@ -398,6 +437,61 @@ papers:
     type: "inproceedings"
     research_areas:
       - "reliability"
-      - "engineering"
     doi: "10.1145/3377811.3380384"
     paper_url: "https://dimitro.gr/assets/pdf/SMS20.pdf"
+
+  - id: "mime-artist:esorics:2019"
+    title: "Mime Artist: Bypassing Whitelisting for the Web with JavaScript Mimicry Attacks"
+    authors: "Stefanos Chaliasos, George Metaxopoulos, George Argyros, Dimitris Mitropoulos"
+    venue: "Proceedings of the 24th European Symposium on Research in Computer Security"
+    venue_short: "ESORICS '19"
+    year: 2019
+    type: "inproceedings"
+    research_areas:
+      - "security"
+    doi: "10.1007/978-3-030-29962-0_27"
+    paper_url: "https://dimitro.gr/assets/pdf/CMAM19.pdf"
+
+  - id: "catcher:issta:2019"
+    title: "Effective and Efficient API Misuse Detection via Exception Propagation and Search-Based Testing"
+    authors: "Maria Kechagia, Xavier Devroey, Annibale Panichella, Georgios Gousios, Arie van Deursen"
+    venue: "Proceedings of the 28th ACM SIGSOFT International Symposium on Software Testing and Analysis"
+    venue_short: "ISSTA '19"
+    year: 2019
+    type: "inproceedings"
+    research_areas:
+      - "reliability"
+    doi: "10.1145/3293882.3330552"
+    paper_url: "https://discovery.ucl.ac.uk/id/eprint/10074719/1/catcher.pdf"
+
+  - id: "js-evolution:msr:2019"
+    title: "Time Present and Time Past: Analyzing the Evolution of JavaScript Code in the Wild"
+    authors: "Dimitris Mitropoulos, Panos Louridas, Vitalis Salis, Diomidis Spinellis"
+    venue: "Proceedings of the 16th International Conference on Mining Software Repositories"
+    venue_short: "MSR '19"
+    year: 2019
+    type: "inproceedings"
+    doi: "10.1109/MSR.2019.00029"
+    paper_url: "https://dimitro.gr/assets/pdf/MLSS19.pdf"
+
+  - id: "pythia:eurosec:2019"
+    title: "Pythia: Identifying Dangerous Data-flows in Django-based Applications"
+    authors: "Linos Giannopoulos, Eirini Degkleri, Panayiotis Tsanakas, Dimitris Mitropoulos"
+    venue: "Proceedings of the 12th European Workshop on Systems Security"
+    venue_short: "EuroSec '19"
+    year: 2019
+    type: "inproceedings"
+    research_areas:
+      - "security"
+    paper_url: "https://dimitro.gr/assets/pdf/GDTM19.pdf"
+
+  - id: "web-defenses:tdsc:2019"
+    title: "Defending Against Web Application Attacks: Approaches, Challenges and Implications"
+    authors: "Dimitris Mitropoulos, Panos Louridas, Michalis Polychronakis, Angelos D. Keromytis"
+    venue: "IEEE Transactions on Dependable and Secure Computing"
+    venue_short: "TDSC '19"
+    year: 2019
+    type: "article"
+    research_areas:
+      - "security"
+    paper_url: "https://dimitro.gr/assets/pdf/MLPK17.pdf"

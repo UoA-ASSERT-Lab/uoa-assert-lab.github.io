@@ -66,19 +66,27 @@ main {
   padding-bottom: 1rem;
 }
 
+/* Footer line: same style as the theme's section lines (hr), which draw
+   a 0.8px border on every side of a zero-height element */
+.footer-rule {
+  height: 0;
+  margin: 0 0 0.8rem 0;
+  border: 0.8px solid var(--lab-blue-light);
+}
+
 footer {
-  padding-top: 1rem !important;
+  padding-top: 0 !important;
   padding-bottom: 1rem !important;
 }
 
    /* Links (Header & Main Content) */
-main a:not(.research-card) {
+main a:not(.research-card):not(.area-icon) {
   color: var(--lab-link) !important;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-main a:not(.research-card):hover {
+main a:not(.research-card):not(.area-icon):hover {
   color: var(--lab-pink) !important;
   text-decoration: underline;
 }
@@ -187,7 +195,7 @@ header nav a:hover * {
 /* Research Area Cards */
 .research-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   gap: 1.5rem;
   margin-top: 1.5rem;
 }
@@ -219,6 +227,60 @@ header nav a:hover * {
 .card-icon {
   color: var(--lab-blue);
   flex-shrink: 0;
+}
+
+/* Home page research areas: icon tile + text */
+.area-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem 2rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .area-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.area-list .area-row {
+  margin: 0;
+}
+
+.area-row {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  margin: 0 0 1rem 0;
+}
+
+.area-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  margin-top: 0.2rem;
+  border-radius: 12px;
+  background-color: #e8f3fd;
+  color: var(--lab-navy) !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.area-row:hover .area-icon {
+  background-color: #fce8fb;
+  color: var(--lab-pink) !important;
+}
+
+.area-title {
+  font-weight: 600;
+}
+
+.area-text p {
+  margin: 0.15rem 0 0 0 !important;
 }
 
 .card-title {
@@ -295,6 +357,11 @@ header nav a:hover * {
   color: var(--color-neutral-400);
 }
 
+.team-grid,
+.team-alumni-list {
+  margin-top: 1rem;
+}
+
 .team-alumni-list p {
   margin: 0.3rem 0;
   font-size: 0.95rem;
@@ -319,7 +386,8 @@ header nav a:hover * {
 @media (min-width: 1024px) {
   article.prose > p,
   article.prose > section > p,
-  .article-content > p {
+  .article-content > p,
+  .area-text p {
     text-align: justify;
     hyphens: auto;
   }

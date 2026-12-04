@@ -4,8 +4,6 @@
 
 items:
   - |
-      **Nov \'26:** Launched the new website for the ASSERT Lab!
-  - |
       **Oct \'26:** Our paper [_When AI Agrees Too Much: Manipulating Automated Code Review via Bias Injection_](https://dimitro.gr/assets/pdf/AASM27.pdf) has been accepted at **ICSE \'27**.
   - |
       **Jul \'26:** Stefanos Chaliasos and Dimitris Mitropoulos started work on [SPHINX](https://cordis.europa.eu/project/id/101282756), an EU-funded Marie Skłodowska-Curie project on strengthening the security and privacy of production zero-knowledge systems.
@@ -23,3 +21,5 @@ items:
       **Sep \'25:** Our paper [_PyTrim: A Practical Tool for Reducing Python Dependency Bloat_](https://grgalex.gr/assets/pdf/pytrim_ase25.pdf) has been accepted at **ASE \'25 (Tool Demonstrations)**.
   - |
       **Jun \'25:** Our paper [_PyXray: Practical Cross-Language Call Graph Construction through Object Layout Analysis_](https://grgalex.gr/assets/pdf/pyxray_icse26.pdf) has been accepted at **ICSE \'26**.
+  - |
+      **Apr \'25:** Dimitris Mitropoulos received the **Research Excellence Award** from the National and Kapodistrian University of Athens (NKUA).
