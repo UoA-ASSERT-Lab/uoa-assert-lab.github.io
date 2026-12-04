@@ -47,6 +47,20 @@ people:
       - label: GitHub
         url: https://github.com/mkechagia
 
+  - id: thodoris-sotiropoulos
+    name: Thodoris Sotiropoulos
+    group: Faculty
+    home: true
+    home_role: Faculty
+    photo: thodoris-sotiropoulos.jpg
+    website: https://theosotr.github.io/
+    blurb: "Building practical tools for code analysis, test input generation, and fault detection."
+    links:
+      - label: E-mail
+        url: mailto:theosotir@ba.uoa.gr
+      - label: GitHub
+        url: https://github.com/theosotr
+
   - id: angeliki-aktypi
     name: Angeliki Aktypi
     group: Postdocs
@@ -89,20 +103,6 @@ people:
       - label: GitHub
         url: https://github.com/StefanosChaliasos
 
-  - id: thodoris-sotiropoulos
-    name: Thodoris Sotiropoulos
-    group: Postdocs
-    home: true
-    home_role: Postdoc
-    photo: thodoris-sotiropoulos.jpg
-    website: https://theosotr.github.io/
-    blurb: "Building practical tools for code analysis, test input generation, and fault detection."
-    links:
-      - label: E-mail
-        url: mailto:theosotir@ba.uoa.gr
-      - label: GitHub
-        url: https://github.com/theosotr
-
   - id: giorgos-alexopoulos
     name: Giorgos Alexopoulos
     aliases:
@@ -129,7 +129,7 @@ people:
     blurb: "Interested in program analysis, reverse engineering, and vulnerability detection."
     links:
       - label: E-mail
-        url: mailto:k_karakatsanis@outlook.com
+        url: mailto:konkara@ba.uoa.gr
       - label: GitHub
         url: https://github.com/k-karakatsanis
 

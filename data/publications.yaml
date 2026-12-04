@@ -4,6 +4,7 @@
 # - 'title': The title of the publication.
 # - 'authors': A string listing the authors of the publication.
 # - 'venue': The venue where the publication was presented or published.
+# - 'venue_short': (Optional) Short venue label shown next to the paper (e.g., "ICSE '27").
 # - 'year': The year the publication was presented or published.
 # - 'type': The type of publication (e.g., "article", "inproceedings", "preprint", "mastersthesis").
 # - 'research_areas': A list of research areas ("security", "engineering", "reliability").
@@ -20,6 +21,7 @@ papers:
     title: "When AI Agrees Too Much: Manipulating Automated Code Review via Bias Injection"
     authors: "Georgios Alexopoulos, Nikolaos Alexopoulos, Diomidis Spinellis, Dimitris Mitropoulos"
     venue: "Proceedings of the 49th International Conference on Software Engineering (ICSE '27), to appear"
+    venue_short: "ICSE '27"
     year: 2027
     type: "inproceedings"
     research_areas:
@@ -31,6 +33,7 @@ papers:
     title: "PyXray: Practical Cross-Language Call Graph Construction through Object Layout Analysis"
     authors: "Giorgos Alexopoulos, Thodoris Sotiropoulos, Giorgos Gousios, Zhendong Su, Dimitris Mitropoulos"
     venue: "Proceedings of the 48th IEEE/ACM International Conference on Software Engineering (ICSE '26)"
+    venue_short: "ICSE '26"
     year: 2026
     type: "inproceedings"
     research_areas:
@@ -46,6 +49,7 @@ papers:
     title: "Best of Both Worlds: Effective Foreign Bridge Identification in V8 Embedders for Security Analysis"
     authors: "Georgios Alexopoulos, Thodoris Sotiropoulos, Zhendong Su, Dimitris Mitropoulos"
     venue: "Proceedings of the 2026 IEEE Symposium on Security and Privacy (S&P '26)"
+    venue_short: "IEEE S&P '26"
     year: 2026
     type: "inproceedings"
     research_areas:
@@ -60,6 +64,7 @@ papers:
     title: "Tetris for Gas: State Variable Mutation for Reducing Smart Contract Deployment Costs"
     authors: "Charalambos Mitropoulos, Dimitris Vlachos, Vaggelis Saroukos, Sotiris Ioannidis, Dimitris Mitropoulos"
     venue: "ACM Distributed Ledger Technologies: Research and Practice"
+    venue_short: "DLT '26"
     year: 2026
     type: "article"
     research_areas:
@@ -73,6 +78,7 @@ papers:
     title: "Unfulfilled Promises: LLM-Based Detection of OS Compatibility Issues in Infrastructure as Code"
     authors: "Georgios-Petros Drosos, Georgios Alexopoulos, Thodoris Sotiropoulos, Dimitris Mitropoulos, Zhendong Su"
     venue: "Proceedings of the ACM on Software Engineering (FSE '26)"
+    venue_short: "FSE '26"
     year: 2026
     type: "inproceedings"
     research_areas:
@@ -84,6 +90,7 @@ papers:
     title: "Evaluating Compiler Optimization Impacts on zkVM Performance"
     authors: "Thomas Gassmann, Stefanos Chaliasos, Thodoris Sotiropoulos, Zhendong Su"
     venue: "Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '26)"
+    venue_short: "ASPLOS '26"
     year: 2026
     type: "inproceedings"
     research_areas:
@@ -91,10 +98,23 @@ papers:
     doi: "10.1145/3779212.3790159"
     paper_url: "https://arxiv.org/pdf/2508.17518"
 
+  - id: "se-llm-reflection:icse-nier:2026"
+    title: "Empirical and Sustainability Aspects of Software Engineering Research in the Era of Large Language Models: A Reflection"
+    authors: "David Williams, Maria Kechagia, Max Hort, Aldeida Aleti, Justyna Petke, Federica Sarro"
+    venue: "Proceedings of the IEEE/ACM 48th International Conference on Software Engineering: New Ideas and Emerging Results (ICSE-NIER '26)"
+    venue_short: "ICSE-NIER '26"
+    year: 2026
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+    doi: "10.1145/3786582.3786827"
+    paper_url: "https://arxiv.org/pdf/2510.26538"
+
   - id: "pytrim:ase:2025"
     title: "PyTrim: A Practical Tool for Reducing Python Dependency Bloat"
     authors: "Konstantinos Karakatsanis, Georgios Alexopoulos, Ioannis Karyotakis, Foivos Timotheos Proestakis, Evangelos Talos, Panos Louridas, Dimitris Mitropoulos"
     venue: "Proceedings of the 40th IEEE/ACM International Conference on Automated Software Engineering: Tool Demonstrations Track (ASE Demo '25)"
+    venue_short: "ASE Demo '25"
     year: 2025
     type: "inproceedings"
     research_areas:
@@ -107,6 +127,7 @@ papers:
     title: "Broken Agreement: The Evolution of Solidity Error Handling"
     authors: "Charalambos Mitropoulos, Maria Kechagia, Chrysostomos Maschas, Sotiris Ioannidis, Federica Sarro, Dimitris Mitropoulos"
     venue: "Proceedings of the 18th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM '24)"
+    venue_short: "ESEM '24"
     year: 2024
     type: "inproceedings"
     research_areas:
@@ -118,6 +139,7 @@ papers:
     title: "When Your Infrastructure is a Buggy Program: Understanding Faults in Infrastructure as Code Ecosystems"
     authors: "Georgios-Petros Drosos, Thodoris Sotiropoulos, Georgios Alexopoulos, Dimitris Mitropoulos, Zhendong Su"
     venue: "Proceedings of the ACM on Programming Languages (OOPSLA '24)"
+    venue_short: "OOPSLA '24"
     year: 2024
     type: "inproceedings"
     research_areas:
@@ -129,6 +151,7 @@ papers:
     title: "Field Demonstration of a Fully Managed, L1 Encrypted 3-node Network with Hybrid Relayed-QKD and Centralized Symmetric Classical Key Management"
     authors: "Nikolaos Makris, Konstantinos Tsimvrakidis, Alkinoos Papageorgopoulos, Persefoni Konteli, Yannick Gautier, Marco Terenziani, Eric Daudin, Dimosthenis Ntoulias, Thanasis Fragkioudakis, Ian Meletios, Michele Mosca, Dale Hobbs, Tony Rosati, Ilias Papastamatiou, Ognjen Prnjat, Kostas Koumantaros, Dimitris Mitropoulos, Jean-Robert Morax, Bruno Huttner, Kostas Christodoulopoulos, George T. Kanellos, Dimitris Syvridis"
     venue: "Proceedings of the 50th European Conference on Optical Communications (ECOC '24)"
+    venue_short: "ECOC '24"
     year: 2024
     type: "inproceedings"
     research_areas:
@@ -139,6 +162,7 @@ papers:
     title: "Bloat beneath Python's Scales: A Fine-Grained Inter-Project Dependency Analysis"
     authors: "Georgios-Petros Drosos, Thodoris Sotiropoulos, Diomidis Spinellis, Dimitris Mitropoulos"
     venue: "Proceedings of the ACM on Software Engineering (FSE '24)"
+    venue_short: "FSE '24"
     year: 2024
     type: "inproceedings"
     research_areas:
@@ -150,6 +174,7 @@ papers:
     title: "nvshare: Practical GPU Sharing without Memory Size Constraints"
     authors: "Georgios Alexopoulos, Dimitris Mitropoulos"
     venue: "Proceedings of the 46th IEEE/ACM International Conference on Software Engineering: Demonstrations Track (ICSE Demo '24)"
+    venue_short: "ICSE Demo '24"
     year: 2024
     type: "inproceedings"
     research_areas:
@@ -162,6 +187,7 @@ papers:
     title: "Smart Contract and DeFi Security Tools: Do They Meet the Needs of Practitioners?"
     authors: "Stefanos Chaliasos, Marcos Antonios Charalambous, Liyi Zhou, Rafaila Galanopoulou, Arthur Gervais, Dimitris Mitropoulos, Ben Livshits"
     venue: "Proceedings of the 46th IEEE/ACM International Conference on Software Engineering (ICSE '24)"
+    venue_short: "ICSE '24"
     year: 2024
     type: "inproceedings"
     research_areas:
@@ -173,6 +199,7 @@ papers:
     title: "API-Driven Program Synthesis for Testing Static Typing Implementations"
     authors: "Thodoris Sotiropoulos, Stefanos Chaliasos, Zhendong Su"
     venue: "Proceedings of the ACM on Programming Languages (POPL '24)"
+    venue_short: "POPL '24"
     year: 2024
     type: "inproceedings"
     research_areas:
@@ -180,10 +207,84 @@ papers:
       - "engineering"
     paper_url: "https://theosotr.github.io/assets/pdf/popl24.pdf"
 
+  - id: "dl-energy:tosem:2024"
+    title: "Enhancing Energy-Awareness in Deep Learning through Fine-Grained Energy Measurement"
+    authors: "Saurabhsingh Rajput, Tim Widmayer, Ziyuan Shang, Maria Kechagia, Federica Sarro, Tushar Sharma"
+    venue: "ACM Transactions on Software Engineering and Methodology"
+    venue_short: "TOSEM '24"
+    year: 2024
+    type: "article"
+    research_areas:
+      - "engineering"
+    doi: "10.1145/3680470"
+    paper_url: "https://arxiv.org/pdf/2308.12264"
+
+  - id: "patch-clustering:emse:2024"
+    title: "Test-based Patch Clustering for Automatically-Generated Patches Assessment"
+    authors: "Matias Martinez, Maria Kechagia, Anjana Perera, Justyna Petke, Federica Sarro, Aldeida Aleti"
+    venue: "Empirical Software Engineering"
+    venue_short: "EMSE '24"
+    year: 2024
+    type: "article"
+    research_areas:
+      - "engineering"
+      - "reliability"
+    doi: "10.1007/s10664-024-10503-2"
+    paper_url: "https://arxiv.org/pdf/2207.11082"
+
+  - id: "ml-code-survey:jss:2024"
+    title: "A Survey on Machine Learning Techniques Applied to Source Code"
+    authors: "Tushar Sharma, Maria Kechagia, Stefanos Georgiou, Rohit Tiwari, Indira Vats, Hadi Moazen, Federica Sarro"
+    venue: "Journal of Systems and Software"
+    venue_short: "JSS '24"
+    year: 2024
+    type: "article"
+    research_areas:
+      - "engineering"
+    doi: "10.1016/j.jss.2023.111934"
+
+  - id: "broken-windows:icsme:2024"
+    title: "Broken Windows: Exploring the Applicability of a Controversial Theory on Code Quality"
+    authors: "Diomidis Spinellis, Panos Louridas, Maria Kechagia, Tushar Sharma"
+    venue: "Proceedings of the 40th International Conference on Software Maintenance and Evolution (ICSME '24)"
+    venue_short: "ICSME '24"
+    year: 2024
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+    doi: "10.1109/icsme58944.2024.00044"
+    paper_url: "https://arxiv.org/pdf/2410.13480"
+
+  - id: "patch-overfitting:fse:2024"
+    title: "The Patch Overfitting Problem in Automated Program Repair: Practical Magnitude and a Baseline for Realistic Benchmarking"
+    authors: "Justyna Petke, Matias Martinez, Maria Kechagia, Aldeida Aleti, Federica Sarro"
+    venue: "Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE Companion '24)"
+    venue_short: "FSE Companion '24"
+    year: 2024
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+      - "reliability"
+    doi: "10.1145/3663529.3663776"
+    paper_url: "http://www0.cs.ucl.ac.uk/staff/J.Petke/papers/FSE-IVR_2024_extended.pdf"
+
+  - id: "greenlight:msr:2024"
+    title: "Greenlight: Highlighting TensorFlow APIs Energy Footprint"
+    authors: "Saurabhsingh Rajput, Maria Kechagia, Federica Sarro, Tushar Sharma"
+    venue: "Proceedings of the 21st International Conference on Mining Software Repositories (MSR '24)"
+    venue_short: "MSR '24"
+    year: 2024
+    type: "inproceedings"
+    research_areas:
+      - "engineering"
+    doi: "10.1145/3643991.3644894"
+    paper_url: "https://tusharma.in/preprints/MSR2024_Greenlight.pdf"
+
   - id: "secopera:camad:2023"
     title: "Providing Security Assurance & Hardening for Open Source Software / Hardware: The SecOPERA approach"
     authors: "Apostolos P. Fournaris, Christos Tselios, Evangelos Haleplidis, Elias Athanasopoulos, Antreas Dionysiou, Dimitris Mitropoulos, Panos Louridas, Georgios Christou, Manos Athanatos, George Hatzivasilis, Konstantinos Georgopoulos, Costas Kalogeros, Christos Kotselidis, Simon Vogl, Francois Hamon, Sotiris Ioannidis"
     venue: "Proceedings of the 28th IEEE International Workshop on Computer Aided Modeling and Design of Communication Links and Networks (CAMAD '23)"
+    venue_short: "CAMAD '23"
     year: 2023
     type: "inproceedings"
     research_areas:
@@ -194,6 +295,7 @@ papers:
     title: "Syntax-Aware Mutation for Testing the Solidity Compiler"
     authors: "Charalampos Mitropoulos, Thodoris Sotiropoulos, Sotiris Ioannidis, Dimitris Mitropoulos"
     venue: "Proceedings of the 28th European Symposium on Research in Computer Security (ESORICS '23)"
+    venue_short: "ESORICS '23"
     year: 2023
     type: "inproceedings"
     research_areas:
@@ -207,6 +309,7 @@ papers:
     title: "Finding Typing Compiler Bugs"
     authors: "Stefanos Chaliasos, Thodoris Sotiropoulos, Diomidis Spinellis, Arthur Gervais, Benjamin Livshits, Dimitris Mitropoulos"
     venue: "Proceedings of the 43rd ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI '22)"
+    venue_short: "PLDI '22"
     year: 2022
     type: "inproceedings"
     research_areas:
@@ -224,6 +327,7 @@ papers:
     title: "Well-Typed Programs Can Go Wrong: A Study of Typing-Related Bugs in JVM Compilers"
     authors: "Stefanos Chaliasos, Thodoris Sotiropoulos, Georgios-Petros Drosos, Charalambos Mitropoulos, Dimitris Mitropoulos, Diomidis Spinellis"
     venue: "Proceedings of the ACM on Programming Languages (OOPSLA '21)"
+    venue_short: "OOPSLA '21"
     year: 2021
     type: "inproceedings"
     research_areas:
@@ -236,6 +340,7 @@ papers:
     title: "CrossVul: A Cross-Language Vulnerability Dataset with Commit Data"
     authors: "Georgios Nikitopoulos, Konstantina Dritsa, Panos Louridas, Dimitris Mitropoulos"
     venue: "29th ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering: Demonstrations Track (ESEC/FSE Demo '21)"
+    venue_short: "FSE Demo '21"
     year: 2021
     type: "inproceedings"
     research_areas:
@@ -247,6 +352,7 @@ papers:
     title: "Data-Oriented Differential Testing of Object-Relational Mapping Systems"
     authors: "Thodoris Sotiropoulos, Stefanos Chaliasos, Vaggelis Atlidakis, Dimitris Mitropoulos, Diomidis Spinellis"
     venue: "Proceedings of the 43rd International Conference on Software Engineering (ICSE '21)"
+    venue_short: "ICSE '21"
     year: 2021
     type: "inproceedings"
     research_areas:
@@ -260,6 +366,7 @@ papers:
     title: "PyCG: Practical Call Graph Construction in Python"
     authors: "Vitalis Salis, Thodoris Sotiropoulos, Panos Louridas, Diomidis Spinellis, Dimitris Mitropoulos"
     venue: "Proceedings of the 43rd International Conference on Software Engineering (ICSE '21)"
+    venue_short: "ICSE '21"
     year: 2021
     type: "inproceedings"
     research_areas:

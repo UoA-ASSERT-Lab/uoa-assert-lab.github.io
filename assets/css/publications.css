@@ -13,6 +13,16 @@
   }
 }
 
+/* Keep the filters in view while the papers scroll */
+@media (min-width: 641px) {
+  .pub-filters {
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+  }
+}
+
 .filter-section {
   margin-bottom: 1.5rem;
 }
@@ -70,7 +80,7 @@
 }
 
 .year-block {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .year-heading {
@@ -92,7 +102,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.6rem;
 }
 
 .pub {

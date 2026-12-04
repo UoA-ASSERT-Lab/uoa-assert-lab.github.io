@@ -107,7 +107,7 @@
                   {{ $researchAreas := $entry.research_areas | default (slice) }}
 
                   <li class="pub" data-type="{{ $entry.type }}" data-year="{{ $entry.year }}" data-tags="{{ delimit $researchAreas "||" }}">
-                    <span class="pub-title">{{ $entry.title }}</span><br>
+                    {{ with $entry.venue_short }}<span class="pub-venue">{{ . }}</span> {{ end }}<span class="pub-title">{{ $entry.title }}</span><br>
 
                     {{ if $entry.authors }}
                       {{ $authorParts := slice }}

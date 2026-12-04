@@ -1,9 +1,9 @@
 {{- $papers := hugo.Data.publications.papers | default (slice) -}}
 
-<div style="margin-top: 1rem;">
+<div style="margin-top: 0.5rem;">
   <ul style="list-style-type: none; padding-left: 0; margin: 0;">
     {{- range $tool := hugo.Data.software.tools -}}
-      <li style="margin-bottom: 1rem;">
+      <li style="margin-bottom: 0.6rem;">
         <a href="{{ $tool.url }}" target="_blank" rel="noopener noreferrer"
            style="text-decoration: none; color: var(--lab-blue); font-size: 1.2rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.2s ease;">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor">
@@ -41,7 +41,7 @@
                 {{- else -}}
                   <span>{{ $paper.title }}</span>
                 {{- end -}}
-                {{- with $paper.venue }} <span style="font-style: italic;">({{ . }})</span>{{ end -}}
+
               </li>
             {{- end -}}
           </ul>

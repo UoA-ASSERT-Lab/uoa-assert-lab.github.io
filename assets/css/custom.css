@@ -97,12 +97,12 @@ header nav a:hover * {
   /* Compact Typography (.prose) */
 .prose {
   font-size: 0.95rem;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .prose p {
-  margin-top: 0.6rem;
-  margin-bottom: 0.6rem;
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
 }
 
 .prose h1 {
@@ -110,30 +110,30 @@ header nav a:hover * {
 }
 
 .prose h2 {
-  margin-top: 1.4rem;
-  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
 }
 
 .prose h3 {
-  margin-top: 1.1rem;
-  margin-bottom: 0.4rem;
+  margin-top: 0.8rem;
+  margin-bottom: 0.3rem;
 }
 
 .prose ul,
 .prose ol {
-  margin-top: 0.4rem;
-  margin-bottom: 0.6rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.4rem;
 }
 
 .prose li {
-  margin-top: 0.2rem;
-  margin-bottom: 0.2rem;
+  margin-top: 0.1rem;
+  margin-bottom: 0.1rem;
 }
 
 .prose hr {
   border-color: var(--lab-blue-light);
-  margin-top: 1.2rem;
-  margin-bottom: 1.2rem;
+  margin-top: 0.8rem;
+  margin-bottom: 0.8rem;
 }
 
   /* Homepage Team Grid */
@@ -240,7 +240,7 @@ header nav a:hover * {
 .team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 1.25rem 2.5rem;
+  gap: 1rem 2.5rem;
   margin-bottom: 1.75rem;
 }
 
@@ -291,4 +291,29 @@ header nav a:hover * {
 .team-alumni-list p {
   margin: 0.3rem 0;
   font-size: 0.95rem;
+}
+
+  /* Publication venue labels */
+.pub-venue {
+  display: inline-block;
+  margin-left: -4px;
+  margin-right: 1px;
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  background-color: #fce8fb;
+  color: #8f1a8c;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+  /* Justified body paragraphs (large screens only) */
+@media (min-width: 1024px) {
+  article.prose > p,
+  article.prose > section > p,
+  .article-content > p {
+    text-align: justify;
+    hyphens: auto;
+  }
 }
