@@ -237,6 +237,13 @@ header nav a:hover * {
   color: var(--color-neutral-900);
 }
 
+/* Blowfish wraps content in a max-w-fit div, which shrinks the auto-fill grid
+   to a single column; let the team page use the full content width. */
+.max-w-fit:has(.team-grid) {
+  max-width: none;
+  width: 100%;
+}
+
 .team-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));

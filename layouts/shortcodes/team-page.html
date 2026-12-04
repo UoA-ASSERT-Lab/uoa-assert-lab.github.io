@@ -15,7 +15,7 @@
           {{- else -}}
             <strong>{{ .name }}</strong>
           {{- end -}}
-          {{- with .alumni_note }} <span style="color: var(--color-neutral-500);">– {{ . }}</span>{{ end -}}
+          {{- with .alumni_note }} <span style="color: var(--color-neutral-500);">({{ . }})</span>{{ end -}}
         </p>
         {{- end -}}
       </div>

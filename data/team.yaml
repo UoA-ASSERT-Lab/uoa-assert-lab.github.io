@@ -5,7 +5,7 @@
 #
 # To move a member to Alumni:
 # 1. Change 'group' to "Alumni".
-# 2. Add 'alumni_note' (e.g., "(Sc.B., 2020-2024, next: University of Cambridge)").
+# 2. Add 'alumni_note' (e.g., "Software Engineer at UBS"); it is shown in parentheses.
 
 group_order:
   - Faculty
@@ -26,7 +26,7 @@ people:
     home_role: Faculty
     photo: dimitris-mitropoulos.jpg
     website: https://dimitro.gr/
-    blurb: "Building software that is both reliable and secure."
+    blurb: "Building secure and reliable software."
     links:
       - label: E-mail
         url: mailto:dimitro@uoa.gr
@@ -54,7 +54,7 @@ people:
     home_role: Faculty
     photo: thodoris-sotiropoulos.jpg
     website: https://theosotr.github.io/
-    blurb: "Building practical tools for code analysis, test input generation, and fault detection."
+    blurb: "Developng practical tools for code analysis and fault detection."
     links:
       - label: E-mail
         url: mailto:theosotir@ba.uoa.gr
@@ -68,7 +68,7 @@ people:
     home_role: Postdoc
     photo: profile.jpg
     website: 
-    blurb: ...
+    blurb: "Interested in applied cryptography and distributed systems security."
     links:
       - label: E-mail
         url: mailto:angakt@ba.uoa.gr
@@ -96,7 +96,7 @@ people:
     home_role: Postdoc
     photo: stefanos-chaliasos.jpg
     website: https://chaliasos.com/
-    blurb: "Making zero-knowledge proofs and other advanced cryptographic systems secure in practice."
+    blurb: "Making zero-knowledge proofs and advanced cryptographic systems secure in practice."
     links:
       - label: E-mail
         url: mailto:schaliasos@ba.uoa.gr
@@ -112,7 +112,7 @@ people:
     home_role: Ph.D. Student
     photo: giorgos-alexopoulos.jpg
     website: https://grgalex.gr/
-    blurb: "Exploring how vulnerabilities and bloat cross language boundaries, and the security of LLMs."
+    blurb: "Focusing on cross-language analysis of software ecosystems."
     links:
       - label: E-mail
         url: mailto:grgalex@ba.uoa.gr
@@ -140,7 +140,7 @@ people:
     home_role: Master's Student
     photo: profile.jpg
     website: 
-    blurb: "M.Sc. student at the Department of Informatics and Telecommunications, NKUA, and intern at GRNET. Holds a degree from the Department of Business Administration, NKUA."
+    blurb: "Reducing smart contract deployment costs."
 
   - id: eva-violeti
     name: Eva Violeti
@@ -149,7 +149,7 @@ people:
     home_role: Master's Student
     photo: profile.jpg
     website: 
-    blurb: "M.Sc. student at the Department of Informatics and Telecommunications, NKUA, and intern at Ernst & Young. Holds a degree from the Department of Business Administration, NKUA."
+    blurb: "Focusing on cross-language call graph construction."
 
   - id: ioanna-moraiti
     name: Ioanna Moraiti
@@ -158,11 +158,32 @@ people:
     home_role: Research Associate
     photo: profile.jpg
     website: 
-    blurb: "Software Engineer at GRNET. Holds a BSc from the Department of Management Science and Technology, Athens University of Economics and Business."
+    blurb: "Interested in effective test case generation."
     links:
       - label: E-mail
         url: mailto:ioannamoraiti@outlook.com
       - label: GitHub
         url: #
+
+  - id: vitalis-salis
+    name: Vitalis Salis
+    group: Alumni
+    website: https://vitsalis.com/
+    alumni_note: "CTO at Babylon Labs"
+
+  - id: georgios-petros-drosos
+    name: Georgios-Petros Drosos
+    group: Alumni
+    website: https://gdrosos.github.io/
+    alumni_note: "Software Engineer at UBS"
+
+  - id: dimitris-vlachos
+    name: Dimitris Vlachos
+    group: Alumni
+
+  - id: rafaila-falanopoulou
+    name: Rafaila Falanopoulou
+    group: Alumni
+    alumni_note: "Ph.D. student at EPFL"
 
 group_affiliates:

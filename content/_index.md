@@ -7,14 +7,18 @@ cascade:
   showReadingTime: false
 ---
 
-The **Advanced Software Security, Engineering, and Reliability Lab (ASSERT)** is a research laboratory at the [Department of Business Administration](https://ba.uoa.gr/) of the [National and Kapodistrian University of Athens (NKUA)](https://www.uoa.gr/).
+The **Advanced Software Security, Engineering, and Reliability Lab (ASSERT)**
+is a research laboratory at the
+[Department of Business Administration](https://ba.uoa.gr/)
+of the [National and Kapodistrian University of Athens (NKUA)](https://www.uoa.gr/).
 
-The laboratory conducts research and education in **Software Engineering**, **Cybersecurity**, and **Software Reliability and Security**. Our core areas of activity include:
+Our core areas of activity include:
 
-* Software security analysis, testing, and reliability evaluation
-* Resilience, dependability principles, and decentralized architectures
-* Artificial Intelligence (AI) security and next-generation computing environments
-* Privacy, cryptography, data protection, and digital governance
+* **Software security:** cross-language program analysis, software supply-chain security, and vulnerability detection
+* **AI for software:** security and reliability of AI-assisted software development
+* **Software engineering:** dependency management, empirical studies of software ecosystems, and developer tools
+* **Software reliability:** automated testing of compilers, type checkers, and infrastructure as code
+* **Blockchain:** security and correctness of smart contracts and zero-knowledge systems
 
 ---
 
