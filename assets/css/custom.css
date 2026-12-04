@@ -184,10 +184,12 @@ header nav a:hover * {
   display: block;
   font-size: 0.95rem;
   line-height: 1.2;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.05rem;
 }
 
 .team-home-role {
+  display: block;
+  line-height: 1.3;
   font-size: 0.8rem;
   color: var(--color-neutral-500);
 }
@@ -301,7 +303,8 @@ header nav a:hover * {
 
 /* Blowfish wraps content in a max-w-fit div, which shrinks the auto-fill grid
    to a single column; let the team page use the full content width. */
-.max-w-fit:has(.team-grid) {
+.max-w-fit:has(.team-grid),
+.max-w-fit:has(iframe) {
   max-width: none;
   width: 100%;
 }
@@ -380,15 +383,4 @@ header nav a:hover * {
   font-weight: 700;
   line-height: 1.5;
   white-space: nowrap;
-}
-
-  /* Justified body paragraphs (large screens only) */
-@media (min-width: 1024px) {
-  article.prose > p,
-  article.prose > section > p,
-  .article-content > p,
-  .area-text p {
-    text-align: justify;
-    hyphens: auto;
-  }
 }

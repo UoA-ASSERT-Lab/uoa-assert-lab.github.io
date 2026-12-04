@@ -8,9 +8,9 @@ Machine learning and large language models (LLMs) now write, review, and analyze
 
 ## Key Research Directions
 
-* **Security of AI-assisted development:** Studying how AI tools in the development pipeline can be attacked, for example by manipulating automated code review through bias injection.
-* **LLMs for software reliability:** Using language models to detect problems that traditional analyses miss, such as operating system compatibility issues in infrastructure as code (IaC).
-* **Machine learning for source code:** Surveying how machine learning techniques are applied to source code, and where they help software engineering tasks.
-* **Energy efficiency of deep learning:** Measuring the energy footprint of deep learning APIs and frameworks at a fine-grained level.
+* **Security of AI-assisted development:** Studying how AI tools used in software development, such as code assistants and automated reviewers, can be attacked or misled.
+* **AI for software reliability:** Using LLMs to detect problems that traditional program analyses miss.
+* **Machine learning for source code:** Understanding how machine learning techniques apply to source code, and where they help software engineering tasks.
+* **Sustainable AI:** Measuring and reducing the energy cost of training and running deep learning models.
 
 <!-- Related papers are automatically populated from data/publications.yaml based on the research_area field above -->

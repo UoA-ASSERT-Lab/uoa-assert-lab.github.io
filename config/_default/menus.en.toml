@@ -45,7 +45,7 @@
     weight = 24
 
 [[main]]
-    name = "Team"
+    name = "Members"
     pageRef = "team"
     weight = 30
 
@@ -64,7 +64,8 @@
     pageRef = "contact"
     weight = 60
 
-[[main]]
-    name = "Courses"
-    pageRef = "courses"
-    weight = 70
+# Courses page hidden for now (also set to draft in content/courses.md)
+# [[main]]
+#     name = "Courses"
+#     pageRef = "courses"
+#     weight = 70

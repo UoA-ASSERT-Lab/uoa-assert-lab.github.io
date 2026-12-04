@@ -8,10 +8,9 @@ Every program relies on other systems: compilers that translate it, build system
 
 ## Key Research Directions
 
-* **Testing compilers and type checkers:** Generating well-typed and ill-typed programs to uncover typing bugs in the compilers of Java, Kotlin, Groovy, Scala, and other languages ([Hephaestus](https://github.com/hephaestus-compiler-project/hephaestus)).
-* **Testing language implementations and libraries:** Differential and mutation-based testing of ORM systems and smart contract compilers.
-* **Infrastructure as code (IaC):** Studying faults in tools such as Ansible and Puppet, and building analyses that detect missing dependencies, ordering problems, and operating system compatibility issues.
-* **Build reliability:** Detecting faults in build specifications by modelling how builds read and write files.
-* **API misuse and automated program repair:** Detecting API misuses through exception propagation and search-based testing, and assessing whether automatically generated patches actually fix bugs or merely overfit to the tests.
+* **Testing compilers and language implementations:** Automatically generating programs that expose bugs in compilers, type checkers, and language runtimes.
+* **Testing data-centric systems:** Finding bugs in the systems that connect applications to their data, such as object-relational mappers.
+* **Infrastructure and build reliability:** Detecting faults in the code that builds, configures, and deploys software, such as build scripts and infrastructure as code.
+* **API misuse and program repair:** Detecting incorrect uses of library APIs and assessing the quality of automatically generated fixes.
 
 <!-- Related papers are automatically populated from data/publications.yaml based on the research_area field above -->

@@ -12,7 +12,7 @@ group_order:
   - Administrative Assistant
   - Postdocs
   - Ph.D. Students
-  - Master's Students
+  - MSc Students
   - Research Associates
   - Undergraduate Students
   - Visiting Students
@@ -104,9 +104,9 @@ people:
         url: https://github.com/StefanosChaliasos
 
   - id: giorgos-alexopoulos
-    name: Giorgos Alexopoulos
+    name: Georgios Alexopoulos
     aliases:
-      - Georgios Alexopoulos
+      - Giorgos Alexopoulos
     group: Ph.D. Students
     home: true
     home_role: Ph.D. Student
@@ -135,21 +135,29 @@ people:
 
   - id: vaggelis-saroukos
     name: Vaggelis Saroukos
-    group: Master's Students
+    group: MSc Students
     home: true
-    home_role: Master's Student
+    home_role: MSc Student
     photo: profile.jpg
     website: 
     blurb: "Reducing smart contract deployment costs."
+    links:
+      - label: E-mail
+        url: mailto:vaggelis.s.288@gmail.com
 
   - id: eva-violeti
     name: Eva Violeti
-    group: Master's Students
+    group: MSc Students
     home: true
-    home_role: Master's Student
+    home_role: MSc Student
     photo: profile.jpg
     website: 
     blurb: "Focusing on cross-language call graph construction."
+    links:
+      - label: E-mail
+        url: mailto:evavioleti04@gmail.com
+      - label: GitHub
+        url: https://github.com/eva-v04
 
   - id: ioanna-moraiti
     name: Ioanna Moraiti
@@ -163,7 +171,7 @@ people:
       - label: E-mail
         url: mailto:ioannamoraiti@outlook.com
       - label: GitHub
-        url: #
+        url: https://github.com/itiarom
 
   - id: vitalis-salis
     name: Vitalis Salis

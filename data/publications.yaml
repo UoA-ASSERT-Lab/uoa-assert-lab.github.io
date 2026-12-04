@@ -31,7 +31,7 @@ papers:
 
   - id: "pyxray:icse:2026"
     title: "PyXray: Practical Cross-Language Call Graph Construction through Object Layout Analysis"
-    authors: "Giorgos Alexopoulos, Thodoris Sotiropoulos, Giorgos Gousios, Zhendong Su, Dimitris Mitropoulos"
+    authors: "Georgios Alexopoulos, Thodoris Sotiropoulos, Giorgos Gousios, Zhendong Su, Dimitris Mitropoulos"
     venue: "Proceedings of the 48th IEEE/ACM International Conference on Software Engineering"
     venue_short: "ICSE '26"
     year: 2026
@@ -109,6 +109,40 @@ papers:
     doi: "10.1145/3786582.3786827"
     paper_url: "https://arxiv.org/pdf/2510.26538"
 
+  - id: "fitness-privacy:chi:2026"
+    title: "From Options to Action: Evaluating Adoption of Privacy Features in Fitness-Tracking Platforms"
+    authors: "Pantelina Ioannou, Angeliki Aktypi, Elias Athanasopoulos"
+    venue: "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems"
+    venue_short: "CHI '26"
+    year: 2026
+    type: "inproceedings"
+    research_areas:
+      - "security"
+    doi: "10.1145/3772318.3791408"
+    paper_url: "https://elathan.github.io/papers/chi26.pdf"
+
+  - id: "eudi-credentials:sac:2026"
+    title: "Measuring the Performance of Candidate Verifiable Credential Schemes for the EU Digital Identity Wallet"
+    authors: "Angelos Ioannis Lagos, Diomidis Spinellis, Nikolaos Alexopoulos"
+    venue: "Proceedings of the 41st ACM/SIGAPP Symposium on Applied Computing"
+    venue_short: "SAC '26"
+    year: 2026
+    type: "inproceedings"
+    research_areas:
+      - "security"
+    paper_url: "https://alexopoulos.ch/files/BBS_SAC2026.pdf"
+
+  - id: "messaging-apps:sac:2026"
+    title: "An Empirical Comparison of Security and Privacy Characteristics of Android Messaging Apps"
+    authors: "Ioannis Karyotakis, Foivos-Timotheos Proestakis, Evangelos Talos, Diomidis Spinellis, Nikolaos Alexopoulos"
+    venue: "Proceedings of the 41st ACM/SIGAPP Symposium on Applied Computing: Posters"
+    venue_short: "SAC Poster '26"
+    year: 2026
+    type: "inproceedings"
+    research_areas:
+      - "security"
+    paper_url: "https://alexopoulos.ch/files/Messengers_SAC2026_poster.pdf"
+
   - id: "pytrim:ase:2025"
     title: "PyTrim: A Practical Tool for Reducing Python Dependency Bloat"
     authors: "Konstantinos Karakatsanis, Georgios Alexopoulos, Ioannis Karyotakis, Foivos Timotheos Proestakis, Evangelos Talos, Panos Louridas, Dimitris Mitropoulos"
@@ -121,6 +155,18 @@ papers:
     tools:
       - "pytrim"
     paper_url: "https://grgalex.gr/assets/pdf/pytrim_ase25.pdf"
+
+  - id: "iris:ndss:2025"
+    title: "Iris: Dynamic Privacy Preserving Search in Authenticated Chord Peer-to-Peer Networks"
+    authors: "Angeliki Aktypi, Kasper Rasmussen"
+    venue: "Proceedings of the 32nd Annual Network and Distributed System Security Symposium"
+    venue_short: "NDSS '25"
+    year: 2025
+    type: "inproceedings"
+    research_areas:
+      - "security"
+    doi: "10.14722/ndss.2025.240392"
+    paper_url: "https://www.cs.ox.ac.uk/files/14890/2310.19634v2.pdf"
 
   - id: "solidity-errors:esem:2024"
     title: "Broken Agreement: The Evolution of Solidity Error Handling"

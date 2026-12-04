@@ -8,9 +8,10 @@ Modern software is assembled from third-party packages and written in several la
 
 ## Key Research Directions
 
-* **Call graphs and program analysis:** Building practical static analyses for dynamic languages, such as call graph construction for Python ([PyCG](https://github.com/vitsalis/PyCG)).
-* **Cross-language analysis:** Following code across language boundaries, from Python into native extensions ([PyXray](https://github.com/grgalex/pyxray)) and from JavaScript into the native bridges of V8 embedders such as Node.js.
-* **Software supply chains:** Measuring and removing software bloat in package ecosystems, and studying how vulnerabilities in third-party code reach applications.
-* **Vulnerability data:** Collecting datasets of real vulnerabilities and their fixes across languages to support research on detection and repair.
+* **Program analysis:** Designing static and dynamic analyses that scale to real-world code, including code written in dynamic languages.
+* **Cross-language analysis:** Analyzing applications whose code spans several languages and runtimes, where existing security tools often lose track of control and data flow.
+* **Software supply chains:** Understanding and reducing the risks that third-party dependencies bring into applications, from unnecessary code to vulnerable components.
+* **Web and application security:** Studying attacks on web and mobile applications and designing defenses against them.
+* **Privacy and digital identity:** Assessing how applications and systems protect user data, and evaluating privacy-preserving protocols and credential schemes.
 
 <!-- Related papers are automatically populated from data/publications.yaml based on the research_area field above -->

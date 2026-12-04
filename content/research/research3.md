@@ -8,9 +8,9 @@ Smart contracts manage large amounts of value, cannot easily be changed once dep
 
 ## Key Research Directions
 
-* **Smart contract security:** Evaluating whether existing security tools meet the needs of practitioners, and studying how languages such as Solidity handle errors.
-* **Compiler testing for smart contracts:** Testing the Solidity compiler with syntax-aware mutation to find bugs that affect deployed contracts.
-* **Gas optimization:** Reducing smart contract deployment costs through automated changes to the layout of contract state variables.
-* **Zero-knowledge systems:** Measuring how compiler optimizations affect the performance of zero-knowledge virtual machines (zkVMs).
+* **Smart contract security:** Understanding how vulnerabilities and errors arise in smart contracts, and how well current tools help developers prevent them.
+* **Reliability of smart contract toolchains:** Testing the compilers and tools that turn contract source code into deployed programs.
+* **Cost and performance:** Reducing the cost of deploying and running smart contracts through automated program transformations.
+* **Zero-knowledge systems:** Studying the correctness, security, and performance of systems that produce zero-knowledge proofs of computation.
 
 <!-- Related papers are automatically populated from data/publications.yaml based on the research_area field above -->

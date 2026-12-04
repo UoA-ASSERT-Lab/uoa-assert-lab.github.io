@@ -1,0 +1,22 @@
+{{- /*
+  Inline paper citation. Usage: {{< cite "pycg:icse:2021" >}} or {{< cite "id1" "id2" >}}
+  Renders [ICSE '21] (or [ICSE '21, FSE '24]) linking to each paper, using the ids
+  and venue_short labels from data/publications.yaml.
+*/ -}}
+{{- $papers := hugo.Data.publications.papers -}}
+{{- $out := slice -}}
+{{- range .Params -}}
+  {{- $id := . -}}
+  {{- $matches := where $papers "id" $id -}}
+  {{- if not $matches -}}
+    {{- errorf "cite: unknown paper id %q in %s" $id $.Page.File.Path -}}
+  {{- end -}}
+  {{- range first 1 $matches -}}
+    {{- $link := .paper_url | default .url -}}
+    {{- if and (not $link) .doi -}}{{- $link = printf "https://doi.org/%s" .doi -}}{{- end -}}
+    {{- $label := .venue_short | default (string .year) -}}
+    {{- $out = $out | append (printf `<a href="%s" title="%s" target="_blank" rel="noopener noreferrer">%s</a>` $link (.title | htmlEscape) ($label | htmlEscape)) -}}
+  {{- end -}}
+{{- end -}}
+<span class="cite">[{{ delimit $out ", " | safeHTML }}]</span>
+{{- /**/ -}}
