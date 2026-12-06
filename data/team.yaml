@@ -54,7 +54,7 @@ people:
     home_role: Faculty
     photo: thodoris-sotiropoulos.jpg
     website: https://theosotr.github.io/
-    blurb: "Developng practical tools for code analysis and fault detection."
+    blurb: "Developing practical tools for code analysis and fault detection."
     links:
       - label: E-mail
         url: mailto:theosotir@ba.uoa.gr
@@ -190,7 +190,7 @@ people:
     group: Alumni
 
   - id: rafaila-falanopoulou
-    name: Rafaila Falanopoulou
+    name: Rafaila Galanopoulou
     group: Alumni
     alumni_note: "Ph.D. student at EPFL"
 

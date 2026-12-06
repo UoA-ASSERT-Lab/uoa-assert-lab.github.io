@@ -1,8 +1,25 @@
-
 {{ define "main" }}
-  <article class="prose dark:prose-invert max-w-none" style="margin-top: 2rem;">
+  <article class="prose dark:prose-invert max-w-none research-page">
     <h1>{{ .Title }}</h1>
-    
     {{ .Content }}
+
+    {{- $papers := hugo.Data.publications.papers | default (slice) }}
+    <div class="research-grid not-prose">
+      {{- range sort .Pages "File.BaseFileName" -}}
+        {{- $area := .Params.research_area -}}
+        {{- $count := 0 -}}
+        {{- range $papers -}}
+          {{- if in (.research_areas | default (slice)) $area -}}{{- $count = add $count 1 -}}{{- end -}}
+        {{- end }}
+      <a href="{{ .RelPermalink }}" class="research-card">
+        <span class="card-icon">{{ partial "research-icon.html" (dict "name" $area "size" 24) }}</span>
+        <span class="card-body">
+          <span class="card-title">{{ .Title }}</span>
+          {{- with .Description }}<span class="card-desc">{{ . }}</span>{{ end }}
+          {{- if $count }}<span class="card-meta">{{ $count }} papers <span aria-hidden="true">→</span></span>{{ end }}
+        </span>
+      </a>
+      {{- end }}
+    </div>
   </article>
 {{ end }}

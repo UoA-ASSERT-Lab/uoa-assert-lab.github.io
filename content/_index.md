@@ -11,6 +11,7 @@ Welcome to the **Advanced Software Security, Engineering, and Reliability Lab (A
 established at the [Department of Business Administration](https://ba.uoa.gr/)
 of the [National and Kapodistrian University of Athens (NKUA)](https://www.uoa.gr/),
 and headed by [Dimitris Mitropoulos](https://dimitro.gr/).
+{.lead}
 
 ASSERT's core areas of activity include:
 
@@ -25,7 +26,8 @@ ASSERT's core areas of activity include:
 
 {{< news-page limit="10" >}}
 
-See [all news](./news/)
+[All news →](./news/)
+{.more-link}
 
 ---
 

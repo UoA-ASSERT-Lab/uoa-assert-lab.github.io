@@ -122,7 +122,9 @@ document.addEventListener('DOMContentLoaded', () => {
   app.addEventListener('click', (event) => {
     const abstractButton = event.target.closest('[data-abs-id]');
     if (abstractButton) {
-      q(`#${abstractButton.dataset.absId}`)?.classList.toggle('hidden');
+      const hidden = q(`#${abstractButton.dataset.absId}`)?.classList.toggle('hidden');
+      abstractButton.setAttribute('aria-expanded', String(!hidden));
+      abstractButton.classList.toggle('is-open', !hidden);
       return;
     }
 

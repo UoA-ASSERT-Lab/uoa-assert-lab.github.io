@@ -1,21 +1,21 @@
 <hr class="footer-rule">
-<div>
-  <div style="display: inline-flex; align-items: center; gap: 0.75rem;">
-    <a href="https://www.uoa.gr/" target="_blank" rel="noopener noreferrer">
-      <img src="{{ "img/NKUA-logo.png" | relURL }}" alt="NKUA Logo" style="height: 56px; width: auto; max-width: none; margin: 0;">
-    </a>
-    <div style="font-size: 0.85rem; line-height: 1.5;">
-      <a href="https://ba.uoa.gr/" target="_blank" rel="noopener noreferrer"
-         style="color: #6b7280; text-decoration: none;"
-         onmouseover="this.style.textDecoration='underline'"
-         onmouseout="this.style.textDecoration='none'">
-        Department of Business Administration</a>,
-      <a href="https://www.uoa.gr/" target="_blank" rel="noopener noreferrer"
-         style="color: #6b7280; text-decoration: none;"
-         onmouseover="this.style.textDecoration='underline'"
-         onmouseout="this.style.textDecoration='none'">
-        National and Kapodistrian University of Athens
-      </a>
-    </div>
-  </div>
+<div class="site-affiliation">
+  <a href="https://www.uoa.gr/" target="_blank" rel="noopener noreferrer" class="site-affiliation-logo">
+    <img src="{{ "img/NKUA-logo.png" | relURL }}" alt="National and Kapodistrian University of Athens">
+  </a>
+  <p class="site-affiliation-text">
+    <a href="https://ba.uoa.gr/" target="_blank" rel="noopener noreferrer">Department of Business Administration</a><br>
+    <a href="https://www.uoa.gr/" target="_blank" rel="noopener noreferrer">National and Kapodistrian University of Athens</a>
+  </p>
 </div>
+<script>
+  // Mark the header link for the current section (the theme's own option
+  // compares raw hrefs, which relativeURLs rewrites).
+  (function () {
+    var path = window.location.pathname.replace(/index\.html$/, "");
+    document.querySelectorAll("header nav a[href]").forEach(function (a) {
+      var target = new URL(a.getAttribute("href"), window.location.href).pathname.replace(/index\.html$/, "");
+      if (target !== "/" && path.indexOf(target) === 0) a.classList.add("is-active");
+    });
+  })();
+</script>

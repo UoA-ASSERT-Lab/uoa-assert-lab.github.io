@@ -1,13 +1,18 @@
-<div class="news-list" style="margin-top: 0.5rem;">
-  <ul style="padding-left: 1.5rem; list-style-type: disc;">
-    
-    {{- $items := site.Data.news.items -}}
-    {{- with .Get "limit" }}{{ $items = first (int .) $items }}{{ end -}}
-    {{- range $items -}}
-      <li style="margin-bottom: 0.35rem; line-height: 1.5; font-size: 0.95rem;">
-        {{ . | markdownify }}
-      </li>
-    {{- end -}}
-    
-  </ul>
-</div>
+{{- /* News list from data/news.yaml. Items start with a bold date ("**Oct '26:**"),
+       which is pulled out into its own column. Usage: {{< news-page limit="10" >}} */ -}}
+{{- $items := hugo.Data.news.items -}}
+{{- with .Get "limit" }}{{ $items = first (int .) $items }}{{ end }}
+<ol class="news-list">
+  {{- range $items -}}
+    {{- $text := trim . " \n" -}}
+    {{- $date := "" -}}
+    {{- with findRESubmatch `^\*\*([^*]+?):?\*\*:?\s*` $text 1 -}}
+      {{- $date = index (index . 0) 1 -}}
+      {{- $text = replaceRE `^\*\*[^*]+?\*\*:?\s*` "" $text 1 -}}
+    {{- end }}
+  <li class="news-item">
+    {{- with $date }}<span class="news-date">{{ . | markdownify }}</span>{{ end }}
+    <span class="news-text">{{ $text | markdownify }}</span>
+  </li>
+  {{- end }}
+</ol>
