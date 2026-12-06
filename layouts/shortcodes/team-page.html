@@ -2,7 +2,14 @@
 {{- range $group := $team.group_order -}}
   {{- $members := where $team.people "group" $group -}}
   {{- if gt (len $members) 0 -}}
-    <h2 class="team-group-title">{{ $group }}</h2>
+    {{- $anchor := anchorize $group }}
+    {{- /* Same markup as the theme's heading render hook, so group headings get the hover "#" link */}}
+    <h2 class="team-group-title relative group">{{ $group }}
+      <div id="{{ $anchor }}" class="anchor"></div>
+      <span class="absolute top-0 w-6 transition-opacity opacity-0 -start-6 not-prose group-hover:opacity-100 select-none">
+        <a class="text-primary-300 dark:text-neutral-700 !no-underline" href="#{{ $anchor }}" aria-label="{{ i18n "article.anchor_label" }}">#</a>
+      </span>
+    </h2>
 
     {{- if eq $group "Alumni" -}}
       <ul class="team-alumni-list">

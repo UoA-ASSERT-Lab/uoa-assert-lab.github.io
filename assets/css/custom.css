@@ -5,15 +5,16 @@
   --lab-blue: #2389e6;
   --lab-link: #1270c4;
   --lab-blue-light: #8ecbff;
-  --lab-blue-tint: #eaf4fd;
+  --lab-blue-tint: #dcecfc;
   --lab-pink: #dd5cda;
   --lab-pink-ink: #9b2198;
-  --lab-pink-tint: #fbeafb;
+  --lab-pink-tint: #f9dcf8;
   --lab-navy: #0b2545;
-  --lab-ink: #1f2937;
-  --lab-body: #374151;
-  --lab-muted: #6b7280;
-  --lab-line: #e3ebf3;
+  --lab-ink: #111827;
+  --lab-body: #2e3846;
+  --lab-muted: #5b6574;
+  --lab-line: #c4e1fb;
+  --lab-frame: #a3d4ff;
   --lab-radius: 12px;
   --lab-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -32,7 +33,6 @@ body {
   min-height: calc(100vh - 6px);
   font-family: var(--lab-font);
   color: var(--lab-body);
-  -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
@@ -56,8 +56,8 @@ body {
     border-image: linear-gradient(
       to bottom,
       transparent 40px,
-      var(--lab-blue-light) 40px,
-      var(--lab-blue-light) calc(100% - 40px),
+      var(--lab-frame) 40px,
+      var(--lab-frame) calc(100% - 40px),
       transparent calc(100% - 40px)
     ) 1;
   }
@@ -158,7 +158,7 @@ main h2 {
 
 .prose {
   font-size: 0.95rem;
-  line-height: 1.6;
+  line-height: 1.5;
   color: var(--lab-body);
 }
 
@@ -206,23 +206,14 @@ main h2 {
   margin-bottom: 1.75rem;
 }
 
-/* Opening paragraph of a page ({.lead} in Markdown) */
-.prose .lead {
-  font-size: 1.08rem;
-  line-height: 1.65;
-  color: var(--lab-ink);
-  margin-bottom: 0.9rem;
-}
-
 /* ==========================================================================
    Links
    ========================================================================== */
 /* :where() keeps this at element specificity, so component rules below
    can restyle their own links without fighting it. */
-/* Links read as text with a light blue underline; blue is kept for hover,
-   the current nav item, calls to action and lab-affiliated authors. */
+/* Links are blue with a light blue underline, and turn pink on hover. */
 main a:where(:not(.research-card):not(.area-icon)) {
-  color: var(--lab-ink) !important;
+  color: var(--lab-link) !important;
   font-weight: inherit;
   text-decoration: underline;
   text-decoration-color: var(--lab-blue-light);
@@ -232,7 +223,7 @@ main a:where(:not(.research-card):not(.area-icon)) {
 }
 
 main a:where(:not(.research-card):not(.area-icon)):hover {
-  color: var(--lab-link) !important;
+  color: var(--lab-pink-ink) !important;
   text-decoration-color: currentColor;
 }
 
@@ -321,8 +312,8 @@ footer {
 
 .news-item {
   display: grid;
-  grid-template-columns: 4.75rem minmax(0, 1fr);
-  gap: 0 1rem;
+  grid-template-columns: 3.7rem minmax(0, 1fr);
+  gap: 0 0.65rem;
   padding: 0 !important;
   margin: 0 0 0.7rem 0 !important;
   line-height: 1.55;
@@ -450,13 +441,12 @@ footer {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .research-card:hover {
   border-color: var(--lab-blue-light);
   box-shadow: 0 8px 24px -12px rgba(11, 37, 69, 0.25);
-  transform: translateY(-2px);
 }
 
 .research-card:hover .card-icon {
@@ -635,10 +625,10 @@ footer {
 .team-card .team-photo {
   width: 104px;
   height: 104px;
-  border-radius: var(--lab-radius);
+  border-radius: 50%;
   flex-shrink: 0;
   margin: 0 !important;
-  box-shadow: inset 0 0 0 1px rgba(11, 37, 69, 0.06);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--lab-line);
 }
 
 .team-card .team-photo-initials {
@@ -722,9 +712,23 @@ footer {
 }
 
 .team-alumni-list li {
+  position: relative;
   margin: 0 !important;
-  padding: 0 !important;
+  padding: 0 0 0 1.3rem !important;
   font-size: 0.93rem;
+}
+
+/* Small graduation-cap icon before each alumnus */
+.team-alumni-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 0.85rem;
+  height: 0.85rem;
+  background-color: var(--lab-ink);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10 12 5 2 10l10 5 10-5z'/><path d='M6 12v5c3 2 9 2 12 0v-5'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 10 12 5 2 10l10 5 10-5z'/><path d='M6 12v5c3 2 9 2 12 0v-5'/></svg>") center / contain no-repeat;
 }
 
 .team-alumni-name {

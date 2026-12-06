@@ -42,7 +42,6 @@ papers:
       - "pyxray"
     doi: "10.1145/3744916.3764555"
     paper_url: "https://grgalex.gr/assets/pdf/pyxray_icse26.pdf"
-    abstract: "We present PyXray, a dynamic analysis technique that constructs cross-language call graphs for Python packages by analyzing the in-memory layout of callable Python objects to identify pointers to native functions, enabling cross-language vulnerability management and bloat analysis."
     
 
   - id: "gasket:sp:2026"
@@ -57,7 +56,6 @@ papers:
     tools:
       - "gasket"
     paper_url: "https://grgalex.gr/assets/pdf/gasket_sp26.pdf"
-    abstract: "We present Gasket, a dynamic analysis tool that systematically inspects the in-memory layout of JavaScript function objects in V8 embedders (such as Node.js and Deno) to uncover bridges between JavaScript and low-level native code (C, Rust, or WebAssembly), enabling cross-language security analyses."
 
   - id: "dgred:dlt:2026"
     title: "Tetris for Gas: State Variable Mutation for Reducing Smart Contract Deployment Costs"
