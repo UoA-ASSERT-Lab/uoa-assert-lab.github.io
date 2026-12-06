@@ -1,6 +1,7 @@
 +++
 title = "Software Security"
 draft = false
+description = "Program analyses that see across language boundaries, used to find vulnerabilities, remove unnecessary code, and harden software supply chains."
 research_area = "security"
 +++
 

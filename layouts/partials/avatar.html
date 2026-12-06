@@ -1,0 +1,15 @@
+{{- /*
+  Member photo, or an initials tile when the member has no photo yet
+  (photo missing or the shared placeholder profile.jpg).
+  Usage: partial "avatar.html" (dict "person" . "class" "team-photo")
+*/ -}}
+{{- $p := .person -}}
+{{- $class := .class | default "team-photo" -}}
+{{- if and $p.photo (ne $p.photo "profile.jpg") -}}
+<img class="{{ $class }}" src="{{ (printf "profile_pictures/%s" $p.photo) | relURL }}" alt="{{ $p.name }}" loading="lazy">
+{{- else -}}
+{{- $words := split (trim $p.name " ") " " -}}
+{{- $initials := substr (index $words 0) 0 1 -}}
+{{- if gt (len $words) 1 -}}{{- $initials = printf "%s%s" $initials (substr (index $words (sub (len $words) 1)) 0 1) -}}{{- end -}}
+<span class="{{ $class }} team-photo-initials" role="img" aria-label="{{ $p.name }}">{{ $initials }}</span>
+{{- end -}}

@@ -1,52 +1,41 @@
 {{- $papers := hugo.Data.publications.papers | default (slice) -}}
-
-<div style="margin-top: 0.5rem;">
-  <ul style="list-style-type: none; padding-left: 0; margin: 0;">
-    {{- range $tool := hugo.Data.software.tools -}}
-      <li style="margin-bottom: 0.6rem;">
-        <a href="{{ $tool.url }}" target="_blank" rel="noopener noreferrer"
-           style="text-decoration: none; color: var(--lab-blue); font-size: 1.2rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.2s ease;">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="currentColor">
-            <path d="M9.58,12L5,7.4L6.4,6l6,6l-6,6L5,16.6L9.58,12Zm6.6,0L11.6,7.4L13,6l6,6l-6,6l-1.4-1.4L16.18,12Z"/>
-          </svg>
-          {{ $tool.name }}
-        </a>
-
-        {{- with $tool.description -}}
-          <p style="margin: 0.25rem 0 0.5rem 2rem; color: var(--color-neutral-700); font-size: 0.95rem;">
-            {{ . }}
-          </p>
-        {{- end -}}
-
-        {{- $related := slice -}}
-        {{- range $papers -}}
-          {{- if in (.tools | default (slice)) $tool.id -}}
-            {{- $related = $related | append . -}}
-          {{- end -}}
-        {{- end -}}
-
-        {{- if gt (len $related) 0 -}}
-          <ul style="margin: 0.4rem 0 0 2rem; padding-left: 1rem; font-size: 0.9rem; color: var(--color-neutral-600);">
-            {{- range $paper := $related -}}
-              <li style="margin-bottom: 0.3rem;">
-                {{- $paperLink := $paper.paper_url | default $paper.url -}}
-                {{- if and (not $paperLink) $paper.doi -}}
-                  {{- $paperLink = printf "https://doi.org/%s" $paper.doi -}}
-                {{- end -}}
-
-                {{- if $paperLink -}}
-                  <a href="{{ $paperLink }}" target="_blank" rel="noopener noreferrer" style="color: var(--lab-blue); text-decoration: none;">
-                    {{ $paper.title }}
-                  </a>
-                {{- else -}}
-                  <span>{{ $paper.title }}</span>
-                {{- end -}}
-
-              </li>
-            {{- end -}}
-          </ul>
+<div class="software-grid">
+  {{- range $tool := hugo.Data.software.tools -}}
+    {{- $related := slice -}}
+    {{- range $papers -}}
+      {{- if in (.tools | default (slice)) $tool.id -}}
+        {{- $related = $related | append . -}}
+      {{- end -}}
+    {{- end }}
+  <article class="software-card">
+    <h2 class="software-name">
+      <a href="{{ $tool.url }}" target="_blank" rel="noopener noreferrer">
+        <svg class="software-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        <span>{{ $tool.name }}</span>
+      </a>
+    </h2>
+    {{- with $tool.description }}
+    <p class="software-desc">{{ . }}</p>
+    {{- end }}
+    {{- if gt (len $related) 0 }}
+    <ul class="software-papers">
+      {{- range $paper := $related -}}
+        {{- $paperLink := $paper.paper_url | default $paper.url -}}
+        {{- if and (not $paperLink) $paper.doi -}}
+          {{- $paperLink = printf "https://doi.org/%s" $paper.doi -}}
+        {{- end }}
+      <li>
+        {{- with $paper.venue_short }}<span class="pub-venue">{{ . }}</span> {{ end -}}
+        {{- if $paperLink -}}
+          <a href="{{ $paperLink }}" target="_blank" rel="noopener noreferrer">{{ $paper.title }}</a>
+        {{- else -}}
+          <span>{{ $paper.title }}</span>
         {{- end -}}
       </li>
-    {{- end -}}
-  </ul>
+      {{- end }}
+    </ul>
+    {{- end }}
+    <a class="software-repo" href="{{ $tool.url }}" target="_blank" rel="noopener noreferrer">{{ replaceRE `^https?://(www\.)?` "" $tool.url }}</a>
+  </article>
+  {{- end }}
 </div>

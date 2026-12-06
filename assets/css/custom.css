@@ -1,13 +1,26 @@
-   /* Global Layout & Colors */
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
 :root {
   --lab-blue: #2389e6;
   --lab-link: #1270c4;
   --lab-blue-light: #8ecbff;
+  --lab-blue-tint: #eaf4fd;
   --lab-pink: #dd5cda;
+  --lab-pink-ink: #9b2198;
+  --lab-pink-tint: #fbeafb;
   --lab-navy: #0b2545;
+  --lab-ink: #1f2937;
+  --lab-body: #374151;
+  --lab-muted: #6b7280;
+  --lab-line: #e3ebf3;
+  --lab-radius: 12px;
   --lab-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
+/* ==========================================================================
+   Page frame
+   ========================================================================== */
 html {
   border-top: 3px solid var(--lab-blue);
   border-bottom: 3px solid var(--lab-blue);
@@ -18,18 +31,14 @@ body {
   height: auto !important;
   min-height: calc(100vh - 6px);
   font-family: var(--lab-font);
+  color: var(--lab-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-main h1,
-main h2 {
-  color: var(--lab-navy) !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.015em;
-}
-
-main h2 {
-  border-left: 4px solid var(--lab-pink);
-  padding-left: 0.6rem;
+::selection {
+  background: var(--lab-pink-tint);
+  color: var(--lab-navy);
 }
 
 @media (min-width: 640px) {
@@ -63,63 +72,112 @@ main h2 {
 
 main {
   padding-top: 0.5rem;
-  padding-bottom: 1rem;
+  padding-bottom: 1.5rem;
 }
 
-/* Footer line: same style as the theme's section lines (hr), which draw
-   a 0.8px border on every side of a zero-height element */
-.footer-rule {
-  height: 0;
-  margin: 0 0 0.8rem 0;
-  border: 0.8px solid var(--lab-blue-light);
-}
-
-footer {
-  padding-top: 0 !important;
-  padding-bottom: 1rem !important;
-}
-
-   /* Links (Header & Main Content) */
-main a:not(.research-card):not(.area-icon) {
-  color: var(--lab-link) !important;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-main a:not(.research-card):not(.area-icon):hover {
-  color: var(--lab-pink) !important;
-  text-decoration: underline;
+/* ==========================================================================
+   Header
+   ========================================================================== */
+header .main-menu > a[href] {
+  color: var(--lab-navy);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 header nav a,
 header nav a * {
-  color: var(--lab-link) !important;
-  transition: color 0.2s ease;
+  color: var(--lab-ink) !important;
+  transition: color 0.15s ease;
 }
 
 header nav a:hover,
-header nav a:hover * {
-  color: var(--lab-pink) !important;
+header nav a:hover *,
+header nav a:focus-visible,
+header nav a:focus-visible * {
+  color: var(--lab-link) !important;
 }
 
-  /* Compact Typography (.prose) */
+/* Current section: blue text with a short pink rule underneath */
+header nav a.is-active,
+header nav a.is-active * {
+  color: var(--lab-link) !important;
+}
+
+header nav > a,
+header nav .nested-menu > div > a {
+  position: relative;
+}
+
+header nav > a.is-active::after,
+header nav .nested-menu > div > a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lab-pink);
+}
+
+header nav .nested-menu > div > a.is-active::after {
+  right: 1.1rem; /* skip the chevron */
+}
+
+/* Research dropdown */
+header .menuhide > div {
+  border-radius: var(--lab-radius) !important;
+  box-shadow: 0 12px 32px -8px rgba(11, 37, 69, 0.18) !important;
+  padding: 0.9rem 1.1rem !important;
+}
+
+header .menuhide a span {
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Headings and prose
+   ========================================================================== */
+main h1,
+main h2 {
+  color: var(--lab-navy) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+}
+
+main h1 {
+  letter-spacing: -0.03em;
+}
+
+main h2 {
+  border-left: 3px solid var(--lab-pink);
+  padding-left: 0.65rem;
+  line-height: 1.2;
+}
+
 .prose {
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.6;
+  color: var(--lab-body);
 }
 
 .prose p {
-  margin-top: 0.4rem;
-  margin-bottom: 0.4rem;
+  margin-top: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.prose strong {
+  color: var(--lab-ink);
 }
 
 .prose h1 {
-  margin-bottom: 0.8rem;
+  margin-bottom: 1rem;
 }
 
 .prose h2 {
-  margin-top: 1rem;
-  margin-bottom: 0.4rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .prose h3 {
@@ -130,114 +188,189 @@ header nav a:hover * {
 .prose ul,
 .prose ol {
   margin-top: 0.25rem;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .prose li {
-  margin-top: 0.1rem;
-  margin-bottom: 0.1rem;
+  margin-top: 0.15rem;
+  margin-bottom: 0.15rem;
+}
+
+.prose ul > li::marker {
+  color: var(--lab-blue-light);
 }
 
 .prose hr {
-  border-color: var(--lab-blue-light);
-  margin-top: 0.8rem;
-  margin-bottom: 0.8rem;
+  border-color: var(--lab-line);
+  margin-top: 2rem;
+  margin-bottom: 1.75rem;
 }
 
-  /* Homepage Team Grid */
-.team-home-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  justify-content: center;
-  margin-top: 1.5rem;
+/* Opening paragraph of a page ({.lead} in Markdown) */
+.prose .lead {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--lab-ink);
+  margin-bottom: 0.9rem;
 }
 
-.team-home-card {
-  text-align: center;
-  width: 130px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: transform 0.3s ease-in-out;
+/* ==========================================================================
+   Links
+   ========================================================================== */
+/* :where() keeps this at element specificity, so component rules below
+   can restyle their own links without fighting it. */
+/* Links read as text with a light blue underline; blue is kept for hover,
+   the current nav item, calls to action and lab-affiliated authors. */
+main a:where(:not(.research-card):not(.area-icon)) {
+  color: var(--lab-ink) !important;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--lab-blue-light);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 
-.team-home-card:hover {
-  transform: scale(1.08);
+main a:where(:not(.research-card):not(.area-icon)):hover {
+  color: var(--lab-link) !important;
+  text-decoration-color: currentColor;
 }
 
-.team-home-card .team-photo {
-  width: 100px;
-  height: 100px;
-  border-radius: 12px;
-  object-fit: cover;
-  margin-bottom: 0.5rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.team-photo {
-  pointer-events: none;
-  object-position: top;
-}
-
-.team-home-meta strong {
-  display: block;
-  font-size: 0.95rem;
-  line-height: 1.2;
-  margin-bottom: 0.05rem;
-}
-
-.team-home-role {
-  display: block;
-  line-height: 1.3;
-  font-size: 0.8rem;
-  color: var(--color-neutral-500);
-}
-
-/* Research Area Cards */
-.research-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: 1.5rem;
-  margin-top: 1.5rem;
-}
-
-.research-card {
-  border: 1px solid var(--color-neutral-200);
-  border-radius: 12px;
-  padding: 1.5rem;
+/* Names, titles and chips are already clearly clickable: no underline */
+main :is(.area-title, .team-home-meta, .team-card-body h3, .pub-title, .software-name, .software-papers, .software-repo, .more-link, .pub-links, .team-links) a,
+main a:is(.area-title, .pub-title, .pub-author-lab, .software-repo) {
   text-decoration: none;
-  color: inherit;
-  background-color: transparent;
+}
+
+main a:focus-visible,
+main button:focus-visible,
+footer a:focus-visible {
+  outline: 2px solid var(--lab-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Arrow link ("See all news") */
+.prose .more-link {
+  margin-top: 0.9rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.prose .more-link a {
+  color: var(--lab-link) !important;
+}
+
+.prose .more-link a:hover {
+  color: var(--lab-navy) !important;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+/* Same style as the theme's section lines */
+.footer-rule {
+  height: 0;
+  margin: 0 0 1rem 0;
+  border: 0;
+  border-top: 1px solid var(--lab-line);
+}
+
+footer {
+  padding-top: 0 !important;
+  padding-bottom: 1.25rem !important;
+}
+
+.site-affiliation {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  transition: all 0.2s ease;
+  gap: 0.9rem;
 }
 
-.research-card:hover {
-  border-color: var(--lab-blue);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transform: translateY(-2px);
+.site-affiliation-logo img {
+  height: 52px;
+  width: auto;
+  max-width: none;
+  margin: 0;
 }
 
-.research-card:hover .card-icon,
-.research-card:hover .card-title {
-  color: var(--lab-pink);
+.site-affiliation-text {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
 
-.card-icon {
-  color: var(--lab-blue);
-  flex-shrink: 0;
+.site-affiliation-text a {
+  color: var(--lab-muted);
+  text-decoration: none;
 }
 
-/* Home page research areas: icon tile + text */
+.site-affiliation-text a:hover {
+  color: var(--lab-link);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   News
+   ========================================================================== */
+.news-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0.5rem 0 0 0 !important;
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr);
+  gap: 0 1rem;
+  padding: 0 !important;
+  margin: 0 0 0.7rem 0 !important;
+  line-height: 1.55;
+}
+
+.news-date {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--lab-muted);
+  letter-spacing: 0.01em;
+  padding-top: 0.1rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.news-date p,
+.news-text p {
+  margin: 0 !important;
+  display: inline;
+}
+
+.news-text a {
+  font-style: normal;
+}
+
+.news-text em {
+  font-style: normal;
+}
+
+.news-text strong {
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .news-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Home: research areas (icon tile + text)
+   ========================================================================== */
 .area-list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem 2rem;
+  gap: 1.5rem 2.25rem;
   margin-top: 1.25rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 @media (min-width: 768px) {
@@ -252,7 +385,7 @@ header nav a:hover * {
 
 .area-row {
   display: flex;
-  gap: 1.1rem;
+  gap: 1rem;
   align-items: flex-start;
   margin: 0 0 1rem 0;
 }
@@ -262,48 +395,224 @@ header nav a:hover * {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 56px;
-  height: 56px;
-  margin-top: 0.2rem;
-  border-radius: 12px;
-  background-color: #e8f3fd;
-  color: var(--lab-navy) !important;
+  width: 48px;
+  height: 48px;
+  margin-top: 0.15rem;
+  border-radius: var(--lab-radius);
+  background-color: var(--lab-blue-tint);
+  color: var(--lab-link) !important;
   text-decoration: none !important;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .area-row:hover .area-icon {
-  background-color: #fce8fb;
+  background-color: var(--lab-pink-tint);
   color: var(--lab-pink) !important;
 }
 
-.area-title {
-  font-weight: 600;
+.prose .area-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--lab-navy) !important;
+}
+
+.prose .area-row:hover .area-title {
+  color: var(--lab-link) !important;
 }
 
 .area-text p {
-  margin: 0.15rem 0 0 0 !important;
+  margin: 0.2rem 0 0 0 !important;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Research index cards
+   ========================================================================== */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.research-page {
+  margin-top: 2rem;
+}
+
+.research-card {
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius);
+  padding: 1.25rem 1.4rem;
+  text-decoration: none;
+  color: inherit;
+  background-color: #fff;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.research-card:hover {
+  border-color: var(--lab-blue-light);
+  box-shadow: 0 8px 24px -12px rgba(11, 37, 69, 0.25);
+  transform: translateY(-2px);
+}
+
+.research-card:hover .card-icon {
+  background-color: var(--lab-pink-tint);
+  color: var(--lab-pink);
+}
+
+.research-card:hover .card-title {
+  color: var(--lab-link);
+}
+
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--lab-radius);
+  background-color: var(--lab-blue-tint);
+  color: var(--lab-link);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card-icon .research-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  align-self: stretch;
 }
 
 .card-title {
-  font-weight: 600;
-  font-size: 1.1rem;
+  font-weight: 700;
+  font-size: 1.05rem;
   margin: 0 !important;
   line-height: 1.3;
+  color: var(--lab-navy);
+  transition: color 0.2s ease;
 }
 
-/* Team Page */
-.team-group-title {
-  margin-top: 1.75rem;
-  margin-bottom: 0.9rem;
-  font-size: 1.35rem;
+.card-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--lab-body);
+}
+
+.card-meta {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--lab-link);
+}
+
+/* ==========================================================================
+   Member photos
+   ========================================================================== */
+.team-photo {
+  pointer-events: none;
+  object-fit: cover;
+  object-position: top;
+  background-color: var(--lab-blue-tint);
+}
+
+/* Members without a photo get their initials on a tinted tile */
+.team-photo-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lab-link);
   font-weight: 700;
-  color: var(--color-neutral-900);
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Home: members grid
+   ========================================================================== */
+.team-home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 1.75rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.team-home-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.team-home-card .team-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  margin: 0 0 0.6rem 0;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--lab-line);
+  transition: box-shadow 0.2s ease;
+}
+
+.team-home-card:hover .team-photo {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--lab-blue-light);
+}
+
+.team-home-card .team-photo-initials {
+  font-size: 1.6rem;
+}
+
+.team-home-meta strong {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  margin-bottom: 0.15rem;
+  font-weight: 600;
+  color: var(--lab-navy);
+}
+
+.prose .team-home-meta a {
+  color: var(--lab-navy) !important;
+}
+
+.prose .team-home-card:hover .team-home-meta a {
+  color: var(--lab-link) !important;
+}
+
+.team-home-role {
+  display: block;
+  line-height: 1.3;
+  font-size: 0.78rem;
+  color: var(--lab-muted);
+}
+
+/* ==========================================================================
+   Members page
+   ========================================================================== */
+.prose .team-group-title {
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.prose .team-group-title:first-child {
+  margin-top: 0.5rem;
 }
 
 /* Blowfish wraps content in a max-w-fit div, which shrinks the auto-fill grid
    to a single column; let the team page use the full content width. */
 .max-w-fit:has(.team-grid),
+.max-w-fit:has(.software-grid),
 .max-w-fit:has(iframe) {
   max-width: none;
   width: 100%;
@@ -311,9 +620,10 @@ header nav a:hover * {
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 1rem 2.5rem;
-  margin-bottom: 1.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 
 .team-card {
@@ -323,64 +633,319 @@ header nav a:hover * {
 }
 
 .team-card .team-photo {
-  width: 110px;
-  height: 110px;
-  border-radius: 10px;
-  object-fit: cover;
+  width: 104px;
+  height: 104px;
+  border-radius: var(--lab-radius);
   flex-shrink: 0;
-  border: 1px solid #e2e8f0;
   margin: 0 !important;
+  box-shadow: inset 0 0 0 1px rgba(11, 37, 69, 0.06);
+}
+
+.team-card .team-photo-initials {
+  font-size: 1.75rem;
 }
 
 .team-card-body {
   flex: 1;
+  min-width: 0;
+  padding-top: 0.1rem;
 }
 
-.team-card-body h3 {
-  margin: 0 0 0.25rem 0;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--lab-link);
+.prose .team-card-body h3 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--lab-navy);
+}
+
+.prose .team-card-body h3 a {
+  font-weight: inherit;
+  color: var(--lab-navy) !important;
+}
+
+.prose .team-card-body h3 a:hover {
+  color: var(--lab-link) !important;
 }
 
 .team-blurb {
-  font-size: 0.92rem;
-  line-height: 1.45;
-  color: var(--color-neutral-700);
-  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--lab-body);
+  margin-bottom: 0.5rem;
 }
 
 .team-blurb p {
+  margin: 0 !important;
+}
+
+.prose .team-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
   margin: 0;
 }
 
-.team-links {
-  font-size: 0.9rem;
-  margin: 0;
-  color: var(--color-neutral-400);
+/* Small outlined chips: shared by member links and publication links */
+.prose .team-links a,
+.pub-links a,
+.pub-links .pub-action-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--lab-line);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--lab-body) !important;
+  background: #fff;
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.team-grid,
+.prose .team-links a:hover,
+.pub-links a:hover,
+.pub-links .pub-action-link:hover,
+.pub-links .pub-action-link.is-open {
+  border-color: var(--lab-blue-light);
+  background-color: var(--lab-blue-tint);
+  color: var(--lab-link) !important;
+}
+
 .team-alumni-list {
-  margin-top: 1rem;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0.75rem 0 0 0 !important;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 0.4rem 2.5rem;
 }
 
-.team-alumni-list p {
-  margin: 0.3rem 0;
-  font-size: 0.95rem;
+.team-alumni-list li {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0.93rem;
 }
 
-  /* Publication venue labels */
+.team-alumni-name {
+  font-weight: 600;
+  color: var(--lab-ink);
+}
+
+.team-alumni-note {
+  color: var(--lab-muted);
+}
+
+.team-alumni-note::before {
+  content: "· ";
+}
+
+/* ==========================================================================
+   Publications (shared with research pages and software page)
+   ========================================================================== */
 .pub-venue {
   display: inline-block;
-  margin-left: -4px;
-  margin-right: 1px;
-  padding: 0.1rem 0.5rem;
+  vertical-align: 0.08em;
+  margin-right: 0.15rem;
+  padding: 0.05rem 0.45rem;
   border-radius: 6px;
-  background-color: #fce8fb;
-  color: #8f1a8c;
-  font-size: 0.76rem;
+  background-color: var(--lab-pink-tint);
+  color: var(--lab-pink-ink);
+  font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.5;
+  letter-spacing: 0.01em;
   white-space: nowrap;
+}
+
+.pub-authors {
+  color: var(--lab-body);
+}
+
+.pub-awards {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.1rem;
+  color: var(--lab-pink-ink);
+  font-size: 0.85rem;
+}
+
+.pub-awards strong {
+  font-weight: 700;
+  color: inherit;
+}
+
+.pub-awards::before {
+  content: "";
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Lab-affiliated authors stay blue: the publications page legend relies on it */
+main .pub-author-lab {
+  color: var(--lab-link) !important;
+}
+
+main a.pub-title:hover {
+  color: var(--lab-link) !important;
+}
+
+/* Home: selected publications */
+.prose .selected-pubs {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.prose .selected-pubs li {
+  margin: 0;
+  padding: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.selected-pubs .pub-title {
+  font-weight: 700;
+}
+
+.selected-pubs .pub-authors {
+  font-size: 0.85rem;
+  color: var(--lab-muted);
+}
+
+.selected-pubs .pub-awards {
+  font-size: 0.8rem;
+}
+
+.pub-venue-full {
+  font-style: italic;
+  color: var(--lab-muted);
+}
+
+/* Research area page: related papers */
+.related-papers {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.related-papers .pub {
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.related-papers .pub-title {
+  font-weight: 700;
+}
+
+.related-papers .pub-authors {
+  font-size: 0.88rem;
+  color: var(--lab-muted);
+}
+
+/* ==========================================================================
+   Software page
+   ========================================================================== */
+.software-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.software-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.3rem 1rem;
+  border: 1px solid var(--lab-line);
+  border-radius: var(--lab-radius);
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.software-card:hover {
+  border-color: var(--lab-blue-light);
+  box-shadow: 0 8px 24px -14px rgba(11, 37, 69, 0.3);
+}
+
+.prose .software-name {
+  margin: 0 0 0.35rem 0 !important;
+  padding: 0;
+  border: 0;
+  font-size: 1.15rem;
+}
+
+.prose .software-name a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--lab-navy) !important;
+}
+
+.prose .software-name a:hover {
+  color: var(--lab-link) !important;
+  text-decoration: none;
+}
+
+.software-icon {
+  flex-shrink: 0;
+  padding: 5px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--lab-blue-tint);
+  color: var(--lab-link);
+}
+
+.prose .software-desc {
+  margin: 0 0 0.6rem 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.prose .software-papers {
+  list-style: none;
+  padding: 0.6rem 0 0 0;
+  margin: 0 0 0.75rem 0;
+  border-top: 1px dashed var(--lab-line);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.prose .software-papers li {
+  padding: 0;
+  margin: 0 0 0.3rem 0;
+}
+
+.prose .software-repo {
+  margin-top: auto;
+  font-size: 0.78rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--lab-muted) !important;
+}
+
+/* ==========================================================================
+   Misc
+   ========================================================================== */
+.prose iframe {
+  border-radius: var(--lab-radius);
+  border: 1px solid var(--lab-line) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }

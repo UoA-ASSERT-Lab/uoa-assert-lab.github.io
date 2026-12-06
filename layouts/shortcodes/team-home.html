@@ -1,7 +1,8 @@
-{{- $people := (where (where site.Data.team.people "home" true) "group" "ne" "Alumni") -}}<div class="team-home-grid">
+{{- $people := (where (where hugo.Data.team.people "home" true) "group" "ne" "Alumni") -}}
+<div class="team-home-grid">
   {{- range $people -}}
   <article class="team-home-card">
-    <img class="team-photo" src="{{ (printf "profile_pictures/%s" .photo) | relURL }}" alt="{{ .name }}">
+    {{ partial "avatar.html" (dict "person" . "class" "team-photo") }}
     <div class="team-home-meta">
       <strong>
         {{- if .website -}}

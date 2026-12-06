@@ -1,6 +1,7 @@
 +++
 title = "Smart Contracts and Zero-Knowledge Systems"
 draft = false
+description = "Program analysis and software engineering methods that make smart contracts and ZK systems more secure, more reliable, and cheaper to run."
 research_area = "blockchain"
 +++
 

@@ -1,5 +1,5 @@
 {{ define "main" }}
-  <article class="prose dark:prose-invert max-w-none" style="margin-top: 2rem;">
+  <article class="prose dark:prose-invert max-w-none research-page">
     <h1>{{ .Title }}</h1>
 
     {{ .Content }}
@@ -18,25 +18,21 @@
       {{- if gt (len $matched) 0 -}}
         <hr>
         <h2>Related Papers</h2>
-        <ul style="list-style-type: none; padding-left: 0;">
+        <ul class="related-papers not-prose">
           {{- range $paper := $matched -}}
-            <li style="margin-bottom: 0.4rem;">
-              {{ with $paper.venue_short }}<span class="pub-venue">{{ . }}</span> {{ end }}
-              {{- $link := $paper.paper_url | default $paper.url -}}
-              {{- if and (not $link) $paper.doi -}}
-                {{- $link = printf "https://doi.org/%s" $paper.doi -}}
-              {{- end -}}
-
+            {{- $link := $paper.paper_url | default $paper.url -}}
+            {{- if and (not $link) $paper.doi -}}
+              {{- $link = printf "https://doi.org/%s" $paper.doi -}}
+            {{- end }}
+            <li class="pub">
+              {{ with $paper.venue_short }}<span class="pub-venue">{{ . }}</span> {{ end -}}
               {{- if $link -}}
-                <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" style="font-weight: 600; text-decoration: none; color: var(--lab-blue);">
-                  {{ $paper.title }}
-                </a>
+                <a class="pub-title" href="{{ $link }}" target="_blank" rel="noopener noreferrer">{{ $paper.title }}</a>
               {{- else -}}
-                <strong>{{ $paper.title }}</strong>
+                <span class="pub-title">{{ $paper.title }}</span>
               {{- end -}}
-              <br>
-              {{- with $paper.authors }}<span style="font-size: 0.9rem;">{{ . }}</span><br>{{ end -}}
-              {{- with $paper.venue }}<em style="font-size: 0.9rem; color: var(--color-neutral-600);">{{ . }}</em>{{ end -}}
+              {{- with $paper.authors }}<br><span class="pub-authors">{{ . }}</span>{{ end -}}
+              {{- with $paper.venue }}<br><span class="pub-venue-full">{{ . }}</span>{{ end -}}
             </li>
           {{- end -}}
         </ul>

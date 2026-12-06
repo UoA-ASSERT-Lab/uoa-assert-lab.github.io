@@ -1,10 +1,10 @@
 {{ define "main" }}
 <!-- publications.yaml -->
-{{ $entries := site.Data.publications.papers | default (slice) }}
+{{ $entries := hugo.Data.publications.papers | default (slice) }}
 {{ $labAffiliates := dict }}
 
 <!-- team members from team.yaml -->
-{{ range site.Data.team.people }}
+{{ range hugo.Data.team.people }}
   {{ $memberURL := .website | default "" }}
   {{ $memberNames := slice .name }}
   {{ range .aliases | default (slice) }}
@@ -18,7 +18,7 @@
   {{ end }}
 {{ end }}
 
-{{ range site.Data.team.alumni }}
+{{ range hugo.Data.team.alumni }}
   {{ $alumniName := "" }}
   {{ $alumniURL := "" }}
   {{ if reflect.IsMap . }}
@@ -33,7 +33,7 @@
   {{ end }}
 {{ end }}
 
-{{ range site.Data.team.group_affiliates | default (slice) }}
+{{ range hugo.Data.team.group_affiliates | default (slice) }}
   {{ $affiliateName := printf "%v" .name }}
   {{ $affiliateURL := printf "%v" (.url | default "") }}
   {{ $affiliateKey := replace (urlize $affiliateName) "-" "" }}
@@ -110,6 +110,7 @@
                     {{ with $entry.venue_short }}<span class="pub-venue">{{ . }}</span> {{ end }}<span class="pub-title">{{ $entry.title }}</span><br>
 
                     {{ if $entry.authors }}
+                      <span class="pub-authors">
                       {{ $authorParts := slice }}
                       {{ range split $entry.authors ", " }}
                         {{ $author := trim . " " }}
@@ -125,26 +126,26 @@
                           {{ $authorParts = $authorParts | append ($author | htmlEscape) }}
                         {{ end }}
                       {{ end }}
-                      {{ delimit $authorParts ", " | safeHTML }}.<br>
+                      {{ delimit $authorParts ", " | safeHTML }}.</span><br>
                     {{ end }}
 
-                    {{ if $entry.venue }}<em>{{ $entry.venue }}</em><br>{{ end }}
+                    {{ if $entry.venue }}<span class="pub-venue-full">{{ $entry.venue }}</span><br>{{ end }}
 
                     {{ if $entry.awards }}
                       {{ $awardParts := slice }}
                       {{ range $entry.awards }}
                         {{ $awardParts = $awardParts | append (printf `<strong>%s</strong>` (. | htmlEscape)) }}
                       {{ end }}
-                      <span class="pub-awards">🏆 {{ delimit $awardParts ", " " and " | safeHTML }}</span><br>
+                      <span class="pub-awards">{{ delimit $awardParts ", " " and " | safeHTML }}</span><br>
                     {{ else if $entry.award }}
-                      <span class="pub-awards">🏆 {{ $entry.award }}</span><br>
+                      <span class="pub-awards"><strong>{{ $entry.award }}</strong></span><br>
                     {{ end }}
 
                     <!-- available links -->
                     {{ $links := slice }}
 
                     {{ if $entry.abstract }}
-                      {{ $links = $links | append (printf `<button type="button" class="pub-action-link" data-abs-id="%s">Abstract</button>` $absID) }}
+                      {{ $links = $links | append (printf `<button type="button" class="pub-action-link" data-abs-id="%s" aria-expanded="false">Abstract</button>` $absID) }}
                     {{ end }}
 
                     {{ if $entry.slides }}
@@ -169,11 +170,11 @@
                     {{ end }}
 
                     {{ if gt (len $links) 0 }}
-                      <span class="pub-links">[ {{ delimit $links " | " | safeHTML }} ]</span>
+                      <span class="pub-links">{{ delimit $links "" | safeHTML }}</span>
                     {{ end }}
 
                     {{ if $entry.abstract }}
-                      <div id="{{ $absID }}" class="hidden mt-2 text-sm italic">{{ $entry.abstract }}</div>
+                      <div id="{{ $absID }}" class="pub-abstract hidden">{{ $entry.abstract }}</div>
                     {{ end }}
 
                   </li>

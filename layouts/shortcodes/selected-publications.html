@@ -1,0 +1,19 @@
+{{- /* Papers marked 'selected: true' in data/publications.yaml, newest first.
+       Usage: {{< selected-publications >}} */ -}}
+{{- $papers := where (hugo.Data.publications.papers | default (slice)) "selected" true -}}
+<ul class="selected-pubs">
+  {{- range sort $papers "year" "desc" -}}
+    {{- $link := .paper_url | default .url -}}
+    {{- if and (not $link) .doi -}}{{- $link = printf "https://doi.org/%s" .doi -}}{{- end }}
+  <li class="pub">
+    {{- with .venue_short }}<span class="pub-venue">{{ . }}</span> {{ end -}}
+    {{- if $link -}}
+      <a class="pub-title" href="{{ $link }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
+    {{- else -}}
+      <span class="pub-title">{{ .title }}</span>
+    {{- end -}}
+    {{- with .authors }}<br><span class="pub-authors">{{ . }}</span>{{ end -}}
+    {{- with .awards }}<br><span class="pub-awards"><strong>{{ delimit . ", " " and " }}</strong></span>{{ end }}
+  </li>
+  {{- end }}
+</ul>

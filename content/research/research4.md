@@ -1,6 +1,7 @@
 +++
 title = "AI and Software Engineering"
 draft = false
+description = "How reliable and secure AI coding tools are, what they cost, and how to use them on hard software engineering problems."
 research_area = "ai"
 +++
 

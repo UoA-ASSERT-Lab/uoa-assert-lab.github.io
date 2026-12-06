@@ -11,6 +11,7 @@ Welcome to the **Advanced Software Security, Engineering, and Reliability Lab (A
 established at the [Department of Business Administration](https://ba.uoa.gr/)
 of the [National and Kapodistrian University of Athens (NKUA)](https://www.uoa.gr/),
 and headed by [Dimitris Mitropoulos](https://dimitro.gr/).
+{.lead}
 
 ASSERT's core areas of activity include:
 
@@ -18,14 +19,6 @@ ASSERT's core areas of activity include:
 * **Systems reliability:** automated techniques that find faults in critical systems, such as compilers, object-relational mappers (ORMs), build systems, and infrastructure as code (IaC)
 * **Smart contracts and zero-knowledge (ZK) systems:** security, correctness, and performance of smart contracts, their compilers, and zero-knowledge virtual machines (zkVMs)
 * **AI and software engineering:** security and reliability of AI-assisted development, machine learning for source code, and energy-efficient deep learning
-
----
-
-## News
-
-{{< news-page limit="10" >}}
-
-See [all news](./news/)
 
 ---
 
@@ -69,6 +62,24 @@ See [all news](./news/)
 
 ---
 
+## Selected Publications
+
+{{< selected-publications >}}
+
+[All publications →](./publications/)
+{.more-link}
+
+---
+
 ## Members
 
 {{< team-home >}}
+
+---
+
+## News
+
+{{< news-page limit="4" exclude="has been accepted" >}}
+
+[All news →](./news/)
+{.more-link}
