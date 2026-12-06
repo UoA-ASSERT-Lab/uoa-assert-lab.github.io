@@ -15,11 +15,9 @@
 # - 'doi': (Optional) The publication's DOI (e.g., "10.1145/3447786.3456228").
 # - 'abstract': (Optional) A short abstract of the publication.
 # - 'awards': (Optional) A list of awards received for the publication.
-# - 'selected': (Optional) true to list the paper under Selected Publications on the home page.
 
 papers:
   - id: "bias-injection:icse:2027"
-    selected: true
     title: "When AI Agrees Too Much: Manipulating Automated Code Review via Bias Injection"
     authors: "Georgios Alexopoulos, Nikolaos Alexopoulos, Diomidis Spinellis, Dimitris Mitropoulos"
     venue: "Proceedings of the 49th International Conference on Software Engineering, to appear"
@@ -32,7 +30,6 @@ papers:
     paper_url: "https://dimitro.gr/assets/pdf/AASM27.pdf"
 
   - id: "pyxray:icse:2026"
-    selected: true
     title: "PyXray: Practical Cross-Language Call Graph Construction through Object Layout Analysis"
     authors: "Georgios Alexopoulos, Thodoris Sotiropoulos, Giorgos Gousios, Zhendong Su, Dimitris Mitropoulos"
     venue: "Proceedings of the 48th IEEE/ACM International Conference on Software Engineering"
@@ -49,7 +46,6 @@ papers:
     
 
   - id: "gasket:sp:2026"
-    selected: true
     title: "Best of Both Worlds: Effective Foreign Bridge Identification in V8 Embedders for Security Analysis"
     authors: "Georgios Alexopoulos, Thodoris Sotiropoulos, Zhendong Su, Dimitris Mitropoulos"
     venue: "Proceedings of the 2026 IEEE Symposium on Security and Privacy"
@@ -90,7 +86,6 @@ papers:
     paper_url: "https://grgalex.gr/assets/pdf/fse_2026.pdf"
 
   - id: "zkvm:asplos:2026"
-    selected: true
     title: "Evaluating Compiler Optimization Impacts on zkVM Performance"
     authors: "Thomas Gassmann, Stefanos Chaliasos, Thodoris Sotiropoulos, Zhendong Su"
     venue: "Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems"
@@ -185,7 +180,6 @@ papers:
     paper_url: "https://dimitro.gr/assets/pdf/MKMISM24.pdf"
 
   - id: "iac-bugs:oopsla:2024"
-    selected: true
     title: "When Your Infrastructure is a Buggy Program: Understanding Faults in Infrastructure as Code Ecosystems"
     authors: "Georgios-Petros Drosos, Thodoris Sotiropoulos, Georgios Alexopoulos, Dimitris Mitropoulos, Zhendong Su"
     venue: "Proceedings of the ACM on Programming Languages"
@@ -359,7 +353,6 @@ papers:
     paper_url: "https://link.springer.com/content/pdf/10.1007/s10664-023-10373-0.pdf"
 
   - id: "hephaestus:pldi:2022"
-    selected: true
     title: "Finding Typing Compiler Bugs"
     authors: "Stefanos Chaliasos, Thodoris Sotiropoulos, Diomidis Spinellis, Arthur Gervais, Benjamin Livshits, Dimitris Mitropoulos"
     venue: "Proceedings of the 43rd ACM SIGPLAN Conference on Programming Language Design and Implementation"

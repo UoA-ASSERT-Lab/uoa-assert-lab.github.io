@@ -22,6 +22,15 @@ ASSERT's core areas of activity include:
 
 ---
 
+## News
+
+{{< news-page limit="10" >}}
+
+[All news →](./news/)
+{.more-link}
+
+---
+
 ## Research
 
 <div class="area-list">
@@ -62,24 +71,6 @@ ASSERT's core areas of activity include:
 
 ---
 
-## Selected Publications
-
-{{< selected-publications >}}
-
-[All publications →](./publications/)
-{.more-link}
-
----
-
 ## Members
 
 {{< team-home >}}
-
----
-
-## News
-
-{{< news-page limit="4" exclude="has been accepted" >}}
-
-[All news →](./news/)
-{.more-link}

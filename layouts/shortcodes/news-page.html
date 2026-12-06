@@ -1,16 +1,7 @@
 {{- /* News list from data/news.yaml. Items start with a bold date ("**Oct '26:**"),
-       which is pulled out into its own column.
-       Usage: {{< news-page limit="4" exclude="has been accepted" >}}
-       'exclude' drops items whose text contains that phrase (used on the home
-       page, where papers have their own section). */ -}}
+       which is pulled out into its own column. Usage: {{< news-page limit="10" >}} */ -}}
 {{- $items := hugo.Data.news.items -}}
-{{- with .Get "exclude" -}}
-  {{- $phrase := . -}}
-  {{- $kept := slice -}}
-  {{- range $items -}}{{- if not (strings.Contains . $phrase) -}}{{- $kept = $kept | append . -}}{{- end -}}{{- end -}}
-  {{- $items = $kept -}}
-{{- end -}}
-{{- with .Get "limit" }}{{ $items = first (int .) $items }}{{ end -}}
+{{- with .Get "limit" }}{{ $items = first (int .) $items }}{{ end }}
 <ol class="news-list">
   {{- range $items -}}
     {{- $text := trim . " \n" -}}
