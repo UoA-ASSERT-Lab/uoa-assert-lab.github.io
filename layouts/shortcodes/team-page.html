@@ -29,7 +29,11 @@
       <div class="team-grid">
         {{- range $members -}}
         <article class="team-card">
+          {{- if .website }}
+          <a class="team-photo-link" href="{{ .website }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">{{ partial "avatar.html" (dict "person" . "class" "team-photo") }}</a>
+          {{- else }}
           {{ partial "avatar.html" (dict "person" . "class" "team-photo") }}
+          {{- end }}
           <div class="team-card-body">
             <h3>
               {{- if .website -}}
