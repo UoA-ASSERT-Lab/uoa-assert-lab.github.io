@@ -10,8 +10,8 @@
   --lab-pink-ink: #9b2198;
   --lab-pink-tint: #f9dcf8;
   --lab-navy: #0b2545;
-  --lab-ink: #111827;
-  --lab-body: #2e3846;
+  --lab-ink: #1f2937;
+  --lab-body: #3b4554;
   --lab-muted: #5b6574;
   --lab-line: #c4e1fb;
   --lab-frame: #a3d4ff;
@@ -517,6 +517,15 @@ footer {
   background-color: var(--lab-blue-tint);
 }
 
+/* Photo links to the member's website (the name link is the accessible one) */
+.team-photo-link {
+  display: block;
+  flex-shrink: 0;
+  line-height: 0;
+  text-decoration: none !important;
+  border-radius: 50%;
+}
+
 /* Members without a photo get their initials on a tinted tile */
 .team-photo-initials {
   display: flex;
@@ -629,6 +638,11 @@ footer {
   flex-shrink: 0;
   margin: 0 !important;
   box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--lab-line);
+  transition: box-shadow 0.2s ease;
+}
+
+.team-card:hover .team-photo {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--lab-blue-light);
 }
 
 .team-card .team-photo-initials {

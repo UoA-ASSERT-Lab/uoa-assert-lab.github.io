@@ -2,7 +2,11 @@
 <div class="team-home-grid">
   {{- range $people -}}
   <article class="team-home-card">
+    {{- if .website }}
+    <a class="team-photo-link" href="{{ .website }}" tabindex="-1" aria-hidden="true">{{ partial "avatar.html" (dict "person" . "class" "team-photo") }}</a>
+    {{- else }}
     {{ partial "avatar.html" (dict "person" . "class" "team-photo") }}
+    {{- end }}
     <div class="team-home-meta">
       <strong>
         {{- if .website -}}

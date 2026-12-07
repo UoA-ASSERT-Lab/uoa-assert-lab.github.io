@@ -30,6 +30,8 @@ people:
     links:
       - label: E-mail
         url: mailto:dimitro@uoa.gr
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=ryow8hIAAAAJ
       - label: GitHub
         url: https://github.com/dimitrop
 
@@ -44,6 +46,8 @@ people:
     links:
       - label: E-mail
         url: mailto:makechag@ba.uoa.gr
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=UH14xAMAAAAJ
       - label: GitHub
         url: https://github.com/mkechagia
 
@@ -58,6 +62,8 @@ people:
     links:
       - label: E-mail
         url: mailto:theosotir@ba.uoa.gr
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=uXKw8hYAAAAJ
       - label: GitHub
         url: https://github.com/theosotr
 
@@ -66,14 +72,16 @@ people:
     group: Postdocs
     home: true
     home_role: Postdoc
-    photo: profile.jpg
+    photo: AA.png
     website: 
     blurb: "Interested in applied cryptography and distributed systems security."
     links:
       - label: E-mail
         url: mailto:angakt@ba.uoa.gr
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=HWzRNy4AAAAJ
       - label: GitHub
-        url: #
+        url: https://github.com/angakt
 
   - id: nikolaos-alexopoulos
     name: Nikolaos Alexopoulos
@@ -86,6 +94,8 @@ people:
     links:
       - label: E-mail
         url: mailto:alexopoulos@aueb.gr
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=V_Ku_v8AAAAJ
       - label: GitHub
         url: https://github.com/nikalexo
 
@@ -100,6 +110,8 @@ people:
     links:
       - label: E-mail
         url: mailto:schaliasos@ba.uoa.gr
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=ZuBDDpIAAAAJ
       - label: GitHub
         url: https://github.com/StefanosChaliasos
 
@@ -116,6 +128,8 @@ people:
     links:
       - label: E-mail
         url: mailto:grgalex@ba.uoa.gr
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=nNiz6SAAAAAJ
       - label: GitHub
         url: https://github.com/grgalex
 
@@ -130,6 +144,8 @@ people:
     links:
       - label: E-mail
         url: mailto:konkara@ba.uoa.gr
+      - label: Google Scholar
+        url: https://scholar.google.com/citations?user=pAi4pbIAAAAJ
       - label: GitHub
         url: https://github.com/k-karakatsanis
 
