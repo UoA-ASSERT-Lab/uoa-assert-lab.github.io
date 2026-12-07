@@ -1,0 +1,17 @@
+{{- /*
+  Papers from data/publications.yaml, newest first: by year, then month
+  (papers without a month come last in their year), then file order.
+  Usage: {{ $papers := partial "sorted-papers.html" . }}
+*/ -}}
+{{- $papers := hugo.Data.publications.papers | default (slice) -}}
+{{- $n := len $papers -}}
+{{- $keyed := slice -}}
+{{- range $i, $p := $papers -}}
+  {{- $k := add (mul (int ($p.year | default 0)) 100000) (mul (int ($p.month | default 0)) 1000) (sub $n $i) -}}
+  {{- $keyed = $keyed | append (dict "k" $k "p" $p) -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- range sort $keyed "k" "desc" -}}
+  {{- $out = $out | append .p -}}
+{{- end -}}
+{{- return $out -}}

@@ -6,7 +6,7 @@
 
     {{- $area := .Params.research_area -}}
     {{- if $area -}}
-      {{- $papers := hugo.Data.publications.papers | default (slice) -}}
+      {{- $papers := partial "sorted-papers.html" . -}}
       {{- $matched := slice -}}
 
       {{- range $papers -}}
@@ -38,7 +38,7 @@
                 <span class="pub-title">{{ $paper.title }}</span>
               {{- end -}}
               {{- with $paper.authors }}<br><span class="pub-authors">{{ . }}</span>{{ end -}}
-              {{- with $paper.venue }}<br><span class="pub-venue-full">{{ . }}</span>{{ end -}}
+              {{- with $paper.venue }}<br><span class="pub-venue-full">{{ . }}{{ if $paper.to_appear }}. <em>To appear</em>{{ end }}</span>{{ end -}}
             </li>
           {{- end -}}
         </ul>

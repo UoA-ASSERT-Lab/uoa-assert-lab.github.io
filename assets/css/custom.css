@@ -608,6 +608,21 @@ footer {
   margin-top: 0.5rem;
 }
 
+/* Light blue line running from the group name to the right edge */
+.prose .team-group-title {
+  display: flex;
+  align-items: center;
+}
+
+.prose .team-group-title::after {
+  content: "";
+  flex: 1;
+  margin-left: 0.9rem;
+  border-top: 1px solid var(--lab-line);
+  position: relative;
+  top: 0.1em;
+}
+
 /* Blowfish wraps content in a max-w-fit div, which shrinks the auto-fill grid
    to a single column; let the team page use the full content width. */
 .max-w-fit:has(.team-grid),

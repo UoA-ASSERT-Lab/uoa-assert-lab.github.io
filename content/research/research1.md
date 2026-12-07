@@ -2,11 +2,11 @@
 title = "Software Security"
 draft = false
 slug = "software-security"
-description = "Program analyses that work across language boundaries, used to find vulnerabilities, identify and remove software bloat, and harden software supply chains."
+description = "Program analysis methods that work across language boundaries, used to find vulnerabilities, identify and remove software bloat, and harden software supply chains."
 research_area = "security"
 +++
 
-Modern software systems are written in different programming languages and incorporate numerous third-party packages. We build program analyses that work across language boundaries, from Python and JavaScript into native code, and use them to find vulnerabilities, identify and remove software bloat, and harden software supply chains. We also study attacks on web and mobile applications, and how systems protect their users' privacy, from privacy-preserving protocols to digital identity.
+Modern software systems are written in different programming languages and incorporate numerous third-party packages. We develop program analysis methods that work across language boundaries, from Python and JavaScript into native code, and use them to find vulnerabilities, identify and remove software bloat, and harden software supply chains. We also study attacks on web and mobile applications, and how systems protect their users' privacy, from privacy-preserving protocols to digital identity.
 
 ## Key Research Directions
 

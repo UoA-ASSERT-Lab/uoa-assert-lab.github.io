@@ -14,10 +14,10 @@ and headed by [Dimitris Mitropoulos](https://dimitro.gr/).
 
 ASSERT's core areas of activity include:
 
-* **Software security:** cross-language program analysis, software supply-chain security, and vulnerability detection
-* **Systems reliability:** automated techniques that find faults in critical systems, such as compilers, object-relational mappers (ORMs), build systems, and infrastructure as code (IaC)
-* **Smart contracts and zero-knowledge (ZK) systems:** security, correctness, and performance of smart contracts, their compilers, and zero-knowledge virtual machines (zkVMs)
-* **AI and software engineering:** security and reliability of AI-assisted development, machine learning for source code, and energy-efficient deep learning
+* **Software security:** detecting and mitigating vulnerabilities in software and its dependencies
+* **Systems reliability:** finding faults in the infrastructure that software depends on
+* **Smart contracts and zero-knowledge (ZK) systems:** making decentralized applications and ZK systems secure and reliable
+* **AI and software engineering:** the security, reliability, and efficiency of AI in software development
 
 ---
 
@@ -38,7 +38,7 @@ ASSERT's core areas of activity include:
 <a class="area-icon" href="./research/software-security/" tabindex="-1" aria-hidden="true">{{< research-icon "security" "26" >}}</a>
 <div class="area-text">
 <a class="area-title" href="./research/software-security/">Software Security</a>
-<p>Modern software systems are written in different programming languages and incorporate numerous third-party packages. We build program analyses that work across language boundaries, from Python and JavaScript into native code, and use them to find vulnerabilities, identify and remove software bloat, and harden software supply chains.</p>
+<p>Modern software systems are written in different programming languages and incorporate numerous third-party packages. We develop program analysis methods that work across language boundaries, from Python and JavaScript into native code, and use them to find vulnerabilities, identify and remove software bloat, and harden software supply chains.</p>
 </div>
 </div>
 

@@ -1,4 +1,4 @@
-{{- $papers := hugo.Data.publications.papers | default (slice) -}}
+{{- $papers := partial "sorted-papers.html" . -}}
 <div class="software-grid">
   {{- range $tool := hugo.Data.software.tools -}}
     {{- $related := slice -}}

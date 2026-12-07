@@ -12,8 +12,7 @@ We are always happy to hear from people interested in working on software securi
 
 ## Location & Contact
 
-**Email:** [assert-lab@ba.uoa.gr](mailto:assert-lab@ba.uoa.gr)  
-**Lab Director:** Dimitris Mitropoulos  
+**Email:** [assert-lab@ba.uoa.gr](mailto:assert-lab@ba.uoa.gr)
 
 **Address:**  
 Department of Business Administration <br>

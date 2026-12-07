@@ -10,6 +10,7 @@ const TYPE_LABELS = {
   mastersthesis: 'Sc.M./Sc.B./M.Eng. thesis',
   preprint: 'Preprint',
   techreport: 'Technical report',
+  magazine: 'Magazine article',
 };
 
 function typeLabel(type) {

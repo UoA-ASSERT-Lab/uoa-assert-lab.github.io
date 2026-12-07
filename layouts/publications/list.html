@@ -1,6 +1,6 @@
 {{ define "main" }}
 <!-- publications.yaml -->
-{{ $entries := hugo.Data.publications.papers | default (slice) }}
+{{ $entries := partial "sorted-papers.html" . }}
 {{ $labAffiliates := dict }}
 
 <!-- team members from team.yaml -->
@@ -129,7 +129,7 @@
                       {{ delimit $authorParts ", " | safeHTML }}.</span><br>
                     {{ end }}
 
-                    {{ if $entry.venue }}<span class="pub-venue-full">{{ $entry.venue }}</span><br>{{ end }}
+                    {{ if $entry.venue }}<span class="pub-venue-full">{{ $entry.venue }}{{ if $entry.to_appear }}. <em>To appear</em>{{ end }}</span><br>{{ end }}
 
                     {{ if $entry.awards }}
                       {{ $awardParts := slice }}
