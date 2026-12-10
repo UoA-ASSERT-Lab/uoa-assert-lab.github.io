@@ -77,6 +77,45 @@ papers:
     doi: "10.1145/3840292"
     paper_url: "https://dimitro.gr/assets/pdf/MVSIM26.pdf"
 
+  - id: "eris:pldi:2026"
+    title: "Enumerating Ill-Typed Programs for Testing Type Analyzers"
+    authors: "Thodoris Sotiropoulos, Zhendong Su"
+    venue: "Proceedings of the ACM on Programming Languages"
+    venue_short: "PLDI '26"
+    year: 2026
+    month: 6
+    type: "inproceedings"
+    research_areas:
+      - "reliability"
+    doi: "10.1145/3808320"
+    awards:
+      - "Distinguished Paper Award"
+
+  - id: "reify:pldi:2026"
+    title: "Semantic Reification: A New Paradigm for Random Program Generation"
+    authors: "Kavya Chopra, Cong Li, Thodoris Sotiropoulos, Zhendong Su"
+    venue: "Proceedings of the ACM on Programming Languages"
+    venue_short: "PLDI '26"
+    year: 2026
+    month: 6
+    type: "inproceedings"
+    research_areas:
+      - "reliability"
+    doi: "10.1145/3808268"
+
+  - id: "zkp-value-inference:sp:2026"
+    title: "Language-Agnostic Detection of Computation-Constraint Inconsistencies in ZKP Programs via Value Inference"
+    authors: "Arman Kolozyan, Bram Vandenbogaerde, Janwillem Swalens, Lode Hoste, Stefanos Chaliasos, Coen De Roover"
+    venue: "Proceedings of the 2026 IEEE Symposium on Security and Privacy"
+    venue_short: "IEEE S&P '26"
+    year: 2026
+    month: 5
+    type: "inproceedings"
+    research_areas:
+      - "blockchain"
+      - "security"
+    paper_url: "https://eprint.iacr.org/2025/2120.pdf"
+
   - id: "iac-compat:fse:2026"
     title: "Unfulfilled Promises: LLM-Based Detection of OS Compatibility Issues in Infrastructure as Code"
     authors: "Georgios-Petros Drosos, Georgios Alexopoulos, Thodoris Sotiropoulos, Dimitris Mitropoulos, Zhendong Su"
@@ -152,6 +191,32 @@ papers:
     research_areas:
       - "security"
     paper_url: "https://alexopoulos.ch/files/Messengers_SAC2026_poster.pdf"
+
+  - id: "rollups-formal:ccs:2025"
+    title: "Towards a Formal Foundation for Blockchain Rollups"
+    authors: "Stefanos Chaliasos, Denis Firsov, Benjamin Livshits"
+    venue: "Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security"
+    venue_short: "CCS '25"
+    year: 2025
+    month: 10
+    type: "inproceedings"
+    research_areas:
+      - "blockchain"
+    paper_url: "https://arxiv.org/pdf/2406.16219"
+
+  - id: "zk-fuzzing:fuzzing:2025"
+    title: "Towards Fuzzing Zero-Knowledge Proof Circuits (Short Paper)"
+    authors: "Stefanos Chaliasos, Imam Al-Fath, Alastair Donaldson"
+    venue: "Companion Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis: FUZZING Workshop"
+    venue_short: "FUZZING '25"
+    year: 2025
+    month: 6
+    type: "inproceedings"
+    research_areas:
+      - "blockchain"
+      - "reliability"
+    doi: "10.1145/3713081.3731718"
+    paper_url: "https://dl.acm.org/doi/pdf/10.1145/3713081.3731718"
 
   - id: "pytrim:ase:2025"
     title: "PyTrim: A Practical Tool for Reducing Python Dependency Bloat"

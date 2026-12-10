@@ -2,123 +2,114 @@ const q = (s) => document.querySelector(s);
 const qa = (s, root = document) => [...root.querySelectorAll(s)];
 
 const TYPE_LABELS = {
-  article: 'Journal article',
-  inproceedings: 'Conference paper',
-  inbook: 'Book chapter',
-  book: 'Book',
-  phdthesis: 'Ph.D. dissertation',
-  mastersthesis: 'Sc.M./Sc.B./M.Eng. thesis',
-  preprint: 'Preprint',
-  techreport: 'Technical report',
-  magazine: 'Magazine article',
+  article: 'Journal articles',
+  inproceedings: 'Conference papers',
+  inbook: 'Book chapters',
+  book: 'Books',
+  phdthesis: 'Ph.D. dissertations',
+  mastersthesis: 'Theses',
+  preprint: 'Preprints',
+  techreport: 'Technical reports',
+  magazine: 'Magazine articles',
 };
 
-function typeLabel(type) {
-  return TYPE_LABELS[type] || type;
-}
+// Lower-case and strip accents, so "skłodowska" or "spinellis" match however typed
+const normalize = (text) =>
+  String(text || '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/ł/g, 'l')
+    .toLowerCase();
 
-const AREA_LABELS = {
-  security: 'Security',
-  reliability: 'Reliability',
-  blockchain: 'Smart Contracts & ZK',
-  ai: 'AI',
-};
-
-function areaLabel(tag) {
-  return AREA_LABELS[tag.toLowerCase()] || tag;
-}
-
-function renderFilters() {
-  const app = q('#publicationsApp');
-  const typeFilters = q('#typeFilters');
-  const tagFilters = q('#tagFilters');
-  const yearFilters = q('#yearFilters');
+function prepare() {
   const pubs = qa('.pub');
 
-  const types = [...new Set(pubs.map((pub) => pub.dataset.type).filter(Boolean))].sort();
-  const tagMap = new Map();
   pubs.forEach((pub) => {
-    String(pub.dataset.tags || '')
-      .split('||')
-      .map((tag) => tag.trim())
-      .filter(Boolean)
-      .forEach((tag) => {
-        const key = tag.toLowerCase();
-        if (!tagMap.has(key)) tagMap.set(key, areaLabel(tag));
-      });
+    const text = qa('.pub-venue, .pub-title, .pub-authors, .pub-venue-full, .pub-awards', pub)
+      .map((el) => el.textContent)
+      .join(' ');
+    pub.dataset.search = normalize(text);
   });
-  const tags = [...tagMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  const years = [...new Set(pubs.map((pub) => Number.parseInt(pub.dataset.year, 10)).filter(Boolean))].sort((a, b) => b - a);
 
-  const anchorYear = Math.max(new Date().getFullYear(), years[0] || new Date().getFullYear());
-  const recentYears = Array.from({ length: 5 }, (_, i) => anchorYear - i);
-  const olderCutoff = anchorYear - 5;
+  const typeCounts = new Map();
+  pubs.forEach((pub) => {
+    const type = pub.dataset.type;
+    if (type) typeCounts.set(type, (typeCounts.get(type) || 0) + 1);
+  });
 
-  if (app) app.dataset.yearCutoff = String(olderCutoff);
-
-  typeFilters.innerHTML = types
-    .map((type) => `<label class="pill filter-type" data-value="${type}"><span>${typeLabel(type)}</span><span class="pill-x hidden">×</span></label>`)
-    .join('');
-
-  tagFilters.innerHTML = tags
-    .map(([key, label]) => `<label class="pill filter-tag" data-value="${key}"><span>${label}</span><span class="pill-x hidden">×</span></label>`)
-    .join('');
-
-  yearFilters.innerHTML = recentYears
-    .map((year) => `<label class="pill filter-year" data-value="${year}"><span>${year}</span><span class="pill-x hidden">×</span></label>`)
-    .concat(`<label class="pill filter-year" data-value="older"><span>${olderCutoff} and earlier</span><span class="pill-x hidden">×</span></label>`)
-    .join('');
+  const select = q('#typeFilter');
+  [...typeCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .forEach(([type, count]) => {
+      const option = document.createElement('option');
+      option.value = type;
+      option.textContent = `${TYPE_LABELS[type] || type} (${count})`;
+      select.append(option);
+    });
 }
 
 function applyFilters() {
-  const yearCutoff = Number.parseInt(q('#publicationsApp')?.dataset.yearCutoff || '0', 10);
-  const selectedTypes = new Set(qa('.filter-type.selected').map((el) => el.dataset.value));
-  const selectedTags = new Set(qa('.filter-tag.selected').map((el) => el.dataset.value));
-  const selectedYears = new Set(qa('.filter-year.selected').map((el) => el.dataset.value));
+  const terms = normalize(q('#pubSearch').value).split(/\s+/).filter(Boolean);
+  const type = q('#typeFilter').value;
+  const areas = new Set(qa('.area-filter[aria-pressed="true"]').map((el) => el.dataset.value));
 
-  let found = false;
+  const total = qa('.pub').length;
+  let shown = 0;
+  const recentYears = new Set(qa('.pub-years a').map((a) => a.dataset.year));
+  let firstOlder = null;
 
   qa('.year-block').forEach((yearBlock) => {
     let visibleInYear = 0;
 
     qa('.pub', yearBlock).forEach((pub) => {
-      const pubYear = Number.parseInt(pub.dataset.year || '0', 10);
-      const pubTags = String(pub.dataset.tags || '')
-        .split('||')
-        .map((tag) => tag.trim().toLowerCase())
-        .filter(Boolean);
+      const pubAreas = String(pub.dataset.tags || '').split('||').filter(Boolean);
+      const visible =
+        (!type || pub.dataset.type === type) &&
+        (areas.size === 0 || pubAreas.some((area) => areas.has(area))) &&
+        terms.every((term) => pub.dataset.search.includes(term));
 
-      const yearMatch =
-        selectedYears.size === 0 ||
-        selectedYears.has(pub.dataset.year) ||
-        (selectedYears.has('older') && pubYear <= yearCutoff);
-      const tagMatch =
-        selectedTags.size === 0 ||
-        pubTags.some((tag) => selectedTags.has(tag));
-      const typeMatch =
-        selectedTypes.size === 0 ||
-        selectedTypes.has(pub.dataset.type);
-
-      const visible = typeMatch && tagMatch && yearMatch;
       pub.style.display = visible ? '' : 'none';
-      if (visible) {
-        visibleInYear += 1;
-        found = true;
-      }
+      if (visible) visibleInYear += 1;
     });
 
+    shown += visibleInYear;
     yearBlock.style.display = visibleInYear ? '' : 'none';
+    q(`.pub-years a[data-year="${yearBlock.dataset.year}"]`)?.classList.toggle('is-empty', !visibleInYear);
+    if (visibleInYear && !firstOlder && !recentYears.has(yearBlock.dataset.year)) firstOlder = yearBlock.dataset.year;
   });
 
-  q('#pubNoResults')?.classList.toggle('hidden', found);
+  // "Earlier" jumps to the first older year that still has papers
+  const earlier = q('.pub-years a[data-year="older"]');
+  if (earlier) {
+    earlier.classList.toggle('is-empty', !firstOlder);
+    if (firstOlder) earlier.setAttribute('href', `#y${firstOlder}`);
+  }
+
+  const filtered = terms.length > 0 || type !== '' || areas.size > 0;
+  q('#pubCount').textContent = filtered
+    ? `Showing ${shown} of ${total} papers`
+    : `${total} papers`;
+  q('#pubClear').classList.toggle('hidden', !filtered);
+  q('#pubNoResults')?.classList.toggle('hidden', shown > 0);
+}
+
+function clearFilters() {
+  q('#pubSearch').value = '';
+  q('#typeFilter').value = '';
+  qa('.area-filter').forEach((el) => el.setAttribute('aria-pressed', 'false'));
+  applyFilters();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   const app = q('#publicationsApp');
   if (!app) return;
 
-  renderFilters();
+  prepare();
   applyFilters();
+
+  q('#pubSearch').addEventListener('input', applyFilters);
+  q('#typeFilter').addEventListener('change', applyFilters);
+  q('#pubClear').addEventListener('click', clearFilters);
 
   app.addEventListener('click', (event) => {
     const abstractButton = event.target.closest('[data-abs-id]');
@@ -129,18 +120,11 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const bibButton = event.target.closest('[data-bib-id]');
-    if (bibButton) {
-      event.preventDefault();
-      q(`#${bibButton.dataset.bibId}`)?.classList.toggle('hidden');
-      return;
+    const areaButton = event.target.closest('.area-filter');
+    if (areaButton) {
+      const pressed = areaButton.getAttribute('aria-pressed') === 'true';
+      areaButton.setAttribute('aria-pressed', String(!pressed));
+      applyFilters();
     }
-
-    const pill = event.target.closest('.pill');
-    if (!pill) return;
-
-    pill.classList.toggle('selected');
-    pill.querySelector('.pill-x')?.classList.toggle('hidden');
-    applyFilters();
   });
 });

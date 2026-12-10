@@ -1,6 +1,6 @@
 .pub-layout {
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-columns: 215px minmax(0, 1fr);
   gap: 2.5rem;
   margin-top: 2rem;
   align-items: start;
@@ -13,6 +13,9 @@
   }
 }
 
+/* ==========================================================================
+   Sidebar: search, research areas, type, jump to year
+   ========================================================================== */
 /* Keep the filters in view while the papers scroll */
 @media (min-width: 641px) {
   .pub-filters {
@@ -24,62 +27,179 @@
 }
 
 .filter-section {
-  margin-bottom: 1.5rem;
+  margin-top: 1.4rem;
 }
 
 .filter-title {
+  margin: 0 0 0.5rem 0;
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  margin: 0 0 0.6rem 0;
   color: var(--lab-muted);
 }
 
-.filter-row {
+.pub-search {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+  align-items: center;
+  margin: 0;
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
+.pub-search svg {
+  position: absolute;
+  left: 0.6rem;
+  width: 14px;
+  height: 14px;
+  color: var(--lab-muted);
+  pointer-events: none;
+}
+
+.pub-search input,
+.pub-select {
+  width: 100%;
+  height: 2.1rem;
   border: 1px solid var(--lab-line);
-  border-radius: 999px;
-  padding: 0.22rem 0.7rem;
-  font-size: 0.8rem;
-  color: var(--lab-body);
+  border-radius: 6px;
   background-color: #ffffff;
+  font: inherit;
+  font-size: 0.83rem;
+  color: var(--lab-ink);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pub-search input {
+  padding: 0 0.6rem 0 1.9rem;
+}
+
+.pub-search input::placeholder {
+  color: var(--lab-muted);
+  opacity: 0.8;
+}
+
+.pub-select {
+  padding: 0 2rem 0 0.6rem;
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6574' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 14px;
+}
+
+.pub-search input:focus,
+.pub-select:focus {
+  outline: none;
+  border-color: var(--lab-blue);
+  box-shadow: 0 0 0 3px var(--lab-blue-tint);
+}
+
+/* Research areas: a list of rows, not pills */
+.pub-areas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.area-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.3rem 0.45rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  background: none;
+  font: inherit;
+  font-size: 0.83rem;
+  text-align: left;
+  color: var(--lab-body);
   cursor: pointer;
   user-select: none;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.pill:hover {
-  border-color: var(--lab-blue-light);
+.area-filter .research-icon {
+  flex-shrink: 0;
+  color: var(--lab-blue);
+}
+
+.area-label {
+  flex: 1;
+}
+
+.area-count {
+  font-size: 0.72rem;
+  color: var(--lab-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.area-filter:hover {
   background-color: var(--lab-blue-tint);
   color: var(--lab-link);
 }
 
-.pill.selected {
-  border-color: var(--lab-blue);
-  background-color: var(--lab-link);
-  color: #ffffff;
+.area-filter[aria-pressed="true"] {
+  border-left-color: var(--lab-pink);
+  background-color: var(--lab-pink-tint);
+  color: var(--lab-pink-ink);
   font-weight: 600;
 }
 
-.pill-x {
-  font-size: 0.7rem;
-  font-weight: 700;
+.area-filter[aria-pressed="true"] .research-icon,
+.area-filter[aria-pressed="true"] .area-count {
+  color: var(--lab-pink-ink);
+}
+
+/* Years: a compact grid of jump links */
+.pub-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.7rem;
+  padding-left: 0.45rem;
+  font-size: 0.83rem;
+}
+
+main .pub-years a {
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+main .pub-years a.is-empty {
+  color: var(--lab-line) !important;
+  pointer-events: none;
+}
+
+.pub-summary {
+  margin: 1.4rem 0 0;
+  font-size: 0.78rem;
+  color: var(--lab-muted);
+}
+
+.pub-clear {
+  display: block;
+  margin-top: 0.2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--lab-link);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--lab-blue-light);
+  text-underline-offset: 3px;
+}
+
+.pub-clear:hover {
+  color: var(--lab-pink-ink);
 }
 
 .pub-affiliation-note {
+  margin-top: 0.8rem;
   font-size: 0.78rem;
-  color: var(--lab-muted);
   line-height: 1.45;
-  margin-top: 1.5rem;
+  color: var(--lab-muted);
 }
 
 .year-block {
@@ -88,6 +208,7 @@
 
 /* Years are a quieter level than page sections: no pink bar */
 main .year-heading {
+  scroll-margin-top: 1.5rem;
   font-size: 1.25rem;
   font-weight: 800;
   color: var(--lab-navy);

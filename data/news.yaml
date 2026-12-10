@@ -10,6 +10,8 @@ items:
   - |
       **Jul \'26:** Our paper [_Tetris for Gas: State Variable Mutation for Reducing Smart Contract Deployment Costs_](https://dimitro.gr/assets/pdf/MVSIM26.pdf) has been accepted in **ACM Distributed Ledger Technologies: Research and Practice**.
   - |
+      **May \'26:** Our paper [_Enumerating Ill-Typed Programs for Testing Type Analyzers_](https://doi.org/10.1145/3808320) received a **Distinguished Paper Award** at **PLDI \'26**.
+  - |
       **Apr \'26:** Maria Kechagia received a **Distinguished Reviewer Award** for her service on the Program Committee of the **ICSE \'26** Research Track.
   - |
       **Mar \'26:** Georgios-Petros Drosos received the **ETH Zürich Silver Medal** for his Master's thesis, which led to our **FSE \'26** paper [_Unfulfilled Promises: LLM-Based Detection of OS Compatibility Issues in Infrastructure as Code_](https://grgalex.gr/assets/pdf/fse_2026.pdf).

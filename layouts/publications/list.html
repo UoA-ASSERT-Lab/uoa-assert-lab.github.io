@@ -66,20 +66,44 @@
     <div id="publicationsApp" class="publications-container">
       <div class="pub-layout not-prose">
 
+        {{ $areaOrder := slice "security" "reliability" "blockchain" "ai" }}
+        {{ $areaLabels := dict "security" "Security" "reliability" "Reliability" "blockchain" "Smart Contracts & ZK" "ai" "AI" }}
+
         <aside class="pub-filters">
-          <div class="filter-section">
-            <h3 class="filter-title">Types</h3>
-            <div id="typeFilters" class="filter-row"></div>
-          </div>
+          <label class="pub-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input id="pubSearch" type="search" placeholder="Search" aria-label="Search titles, authors, venues" autocomplete="off">
+          </label>
 
           <div class="filter-section">
             <h3 class="filter-title">Research Areas</h3>
-            <div id="tagFilters" class="filter-row"></div>
+            <div class="pub-areas" role="group" aria-label="Filter by research area">
+              {{ range $area := $areaOrder }}
+                {{ $count := 0 }}
+                {{ range $entries }}{{ if in (.research_areas | default (slice)) $area }}{{ $count = add $count 1 }}{{ end }}{{ end }}
+                <button type="button" class="area-filter" data-value="{{ $area }}" aria-pressed="false">
+                  {{ partial "research-icon.html" (dict "name" $area "size" 15) }}
+                  <span class="area-label">{{ index $areaLabels $area }}</span>
+                  <span class="area-count">{{ $count }}</span>
+                </button>
+              {{ end }}
+            </div>
           </div>
 
           <div class="filter-section">
-            <h3 class="filter-title">Years</h3>
-            <div id="yearFilters" class="filter-row"></div>
+            <h3 class="filter-title">Type</h3>
+            <select id="typeFilter" class="pub-select" aria-label="Publication type">
+              <option value="">All types</option>
+            </select>
+          </div>
+
+          <p class="pub-summary"><span id="pubCount" aria-live="polite"></span><button type="button" id="pubClear" class="pub-clear hidden">Clear filters</button></p>
+
+          <div class="filter-section">
+            <h3 class="filter-title">Jump to Year</h3>
+            <nav class="pub-years" aria-label="Jump to year">
+              {{ range first 4 $years }}<a href="#y{{ . }}" data-year="{{ . }}">{{ . }}</a>{{ end }}{{ if gt (len $years) 4 }}<a href="#y{{ index $years 4 }}" data-year="older">Earlier</a>{{ end }}
+            </nav>
           </div>
 
           <p class="pub-affiliation-note">
@@ -93,7 +117,7 @@
           <div id="publicationYears">
             {{ range $year := $years }}
             <div class="year-block" data-year="{{ $year }}">
-              <h2 class="year-heading">{{ $year }}</h2>
+              <h2 class="year-heading" id="y{{ $year }}">{{ $year }}</h2>
               <hr class="year-divider">
               <ul class="pub-list">
 

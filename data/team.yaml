@@ -160,6 +160,8 @@ people:
     links:
       - label: E-mail
         url: mailto:vaggelis.s.288@gmail.com
+      - label: GitHub
+        url: https://github.com/vaggos02
 
   - id: eva-violeti
     name: Eva Violeti
@@ -180,7 +182,7 @@ people:
     group: Research Associates
     home: true
     home_role: Research Associate
-    photo: profile.jpg
+    photo: ioanna-moraiti.png
     website: 
     blurb: "Interested in effective test case generation."
     links:
