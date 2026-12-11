@@ -172,7 +172,7 @@ main .pub-years a.is-empty {
 }
 
 .pub-summary {
-  margin: 1.4rem 0 0;
+  margin: 3.5rem 0 0;
   font-size: 0.78rem;
   color: var(--lab-muted);
 }
