@@ -4,6 +4,8 @@
 
 items:
   - |
+      **Dec \'26:** Our paper [_Scythe: Semantic-Aware Rewriting for Fast, Effective Program Reduction_](https://arxiv.org/pdf/2611.06515) has been accepted at **ICSE \'27 (Tool Demonstration and Data Showcase)**.
+  - |
       **Oct \'26:** Our paper [_When AI Agrees Too Much: Manipulating Automated Code Review via Bias Injection_](https://dimitro.gr/assets/pdf/AASM27.pdf) has been accepted at **ICSE \'27**.
   - |
       **Jul \'26:** Stefanos Chaliasos and Dimitris Mitropoulos started work on [SPHINX](https://cordis.europa.eu/project/id/101282756), an EU-funded **Marie Skłodowska-Curie** project on strengthening the security and privacy of production zero-knowledge systems.

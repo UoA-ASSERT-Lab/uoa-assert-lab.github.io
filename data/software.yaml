@@ -6,6 +6,11 @@
 # - 'description': Brief description of the tool.
 
 tools:
+  - id: "scythe"
+    name: "Scythe"
+    url: "https://github.com/itiarom/scythe"
+    description: "Semantic-aware pre-processing step that speeds up grammar-based program reducers and yields smaller programs."
+
   - id: "gasket"
     name: "Gasket"
     url: "https://github.com/gasket-tools/gasket"

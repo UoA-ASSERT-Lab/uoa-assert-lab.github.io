@@ -19,6 +19,20 @@
 # - 'awards': (Optional) A list of awards received for the publication.
 
 papers:
+  - id: "scythe:icse-demo:2027"
+    title: "Scythe: Semantic-Aware Rewriting for Fast, Effective Program Reduction"
+    authors: "Ioanna Moraiti, Charalambos Mitropoulos, Artem Anchikov, Sotirios Ioannidis, Dimitris Mitropoulos, Thodoris Sotiropoulos"
+    venue: "Proceedings of the 49th International Conference on Software Engineering: Tool Demonstration and Data Showcase Track"
+    venue_short: "ICSE Demo '27"
+    to_appear: true
+    year: 2027
+    type: "inproceedings"
+    research_areas:
+      - "reliability"
+    tools:
+      - "scythe"
+    paper_url: "https://arxiv.org/pdf/2611.06515"
+
   - id: "bias-injection:icse:2027"
     title: "When AI Agrees Too Much: Manipulating Automated Code Review via Bias Injection"
     authors: "Georgios Alexopoulos, Nikolaos Alexopoulos, Diomidis Spinellis, Dimitris Mitropoulos"
@@ -205,7 +219,7 @@ papers:
     paper_url: "https://arxiv.org/pdf/2406.16219"
 
   - id: "zk-fuzzing:fuzzing:2025"
-    title: "Towards Fuzzing Zero-Knowledge Proof Circuits (Short Paper)"
+    title: "Towards Fuzzing Zero-Knowledge Proof Circuits"
     authors: "Stefanos Chaliasos, Imam Al-Fath, Alastair Donaldson"
     venue: "Companion Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis: FUZZING Workshop"
     venue_short: "FUZZING '25"
