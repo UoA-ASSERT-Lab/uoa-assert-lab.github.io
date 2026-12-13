@@ -1,5 +1,5 @@
 theme = 'blowfish'
-baseURL = 'https://example.org/'
+baseURL = 'https://assert.ba.uoa.gr/'
 title = 'ASSERT Lab '
 relativeURLs = true
 canonifyURLs = false
