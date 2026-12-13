@@ -9,32 +9,59 @@ Official website for the **Advanced Software Security, Engineering, and Reliabil
 Make sure you have **Git** and **Hugo (extended edition)** installed.
 * If you don't have Hugo installed, follow the [official Hugo installation guide](https://gohugo.io/installation/).
 
-### 2. Clone the Repository (`new-site` branch)
-The `main` branch currently serves the temporary *Coming Soon* page. The full Hugo website is located in the `new-site` branch.
-
-To clone the new website directly:
+### 2. Clone the repository (with the theme)
+The Blowfish theme is a git submodule, so clone with `--recurse-submodules`:
 
 ```bash
-git clone -b new-site https://github.com/UoA-ASSERT-Lab/uoa-assert-lab.github.io.git
+git clone --recurse-submodules https://github.com/UoA-ASSERT-Lab/uoa-assert-lab.github.io.git
 ```
 
-If you have already cloned the repository, switch to the `new-site` branch:
+If you have already cloned the repository without it, fetch the theme with:
 
-```bash
-git fetch origin
-git checkout new-site
-```
-
-### 3. Fetch the theme
 ```bash
 git submodule update --init --recursive
 ```
 
-### 4. Start the local server
+### 3. Start the local server
 ```bash
-hugo server
+hugo server --renderToMemory
 ```
-The site will be available at http://localhost:1313/
+The site will be available at http://localhost:1313/ and reloads as you edit files.
+
+`--renderToMemory` keeps the preview in memory. Plain `hugo` or `hugo server` writes the site into `public/`, which is build output: it is ignored by git and should not be committed.
+
+## Deployment
+
+The site is live at **https://assert.ba.uoa.gr/**, hosted on GitHub Pages.
+
+* Every push to the `main` branch triggers the **Deploy Hugo site to Pages** workflow (`.github/workflows/hugo.yml`), which builds the site with Hugo and publishes it. It takes about a minute; progress is shown in the repository's **Actions** tab.
+* The workflow can also be started by hand from the Actions tab (**Run workflow**).
+* The custom domain comes from `static/CNAME`; do not delete that file.
+* The previous *Coming Soon* page is kept in the `coming-soon` branch.
+
+### Workflow: `new-site` first, then `main`
+
+**Do not commit directly to `main`**: anything pushed there goes live right away. All changes go to the `new-site` branch first, and `main` is only updated when they are ready to publish.
+
+1. Work on `new-site` and preview locally with `hugo server --renderToMemory`:
+   ```bash
+   git checkout new-site
+   git pull origin new-site
+   ```
+2. Commit and push your changes to `new-site` (this does **not** deploy):
+   ```bash
+   git push origin new-site
+   ```
+3. When ready to go live, fast-forward `main` to `new-site` and push:
+   ```bash
+   git checkout main
+   git pull origin main
+   git merge --ff-only new-site
+   git push origin main
+   git checkout new-site
+   ```
+   If `git merge --ff-only` fails, someone committed to `main` directly: merge `main` into `new-site` first (`git checkout new-site && git merge main`), check the result, then repeat step 3.
+4. Check the **Actions** tab, then the live site.
 
 ## Content Management Guide 
 
@@ -46,9 +73,9 @@ Most of the lab's dynamic content is managed through YAML files inside the data/
 | **Team Members**               | `data/team.yaml`                                            |
 | **Publications**               | `data/publications.yaml`                                    |
 | **Software**                   | `data/software.yaml`                                        |
-| **Research Area Descriptions** | `content/research/research1.md`, `research2.md`, `research3.md` |
+| **Research Area Descriptions** | `content/research/research1.md` … `research4.md` |
 | **Research general page** | `content/research/_index.md`|
-| **Courses & Contact**          | `content/courses/`, `content/contact/`                        |
+| **Courses & Contact**          | `content/courses.md`, `content/contact.md`                    |
 | **Home Page**                  | `content/_index.md`                                        |
 | **Custom Styling**             | `assets/css/custom.css`                                     |
 
@@ -67,9 +94,9 @@ Most of the lab's dynamic content is managed through YAML files inside the data/
 ### Adding a new publication 
 1. Open `data/publications.yaml` and add a new entry under papers.
 
-2. Assign one or more research_areas (security, engineering, reliability) so the paper automatically appears on the corresponding Research Area pages.
+2. Assign one or more `research_areas` (`security`, `reliability`, `blockchain`, `ai`) so the paper automatically appears on the corresponding Research Area pages.
 
-3. Optional fields: `tools` (matching an id in data/software.yaml), `paper_url`, `slides`, `url`, `doi`, `abstract`, `awards`.
+3. Optional fields: `venue_short`, `month`, `to_appear`, `tools` (matching an id in data/software.yaml), `paper_url`, `slides`, `url`, `doi`, `abstract`, `awards`.
 
 ### Adding a new team member
 1. Open `data/team.yaml` and add a new entry under `people`.
