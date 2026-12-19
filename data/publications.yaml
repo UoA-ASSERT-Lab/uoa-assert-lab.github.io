@@ -19,6 +19,18 @@
 # - 'awards': (Optional) A list of awards received for the publication.
 
 papers:
+  - id: "bourne-identity:icse:2027"
+    title: "The Bourne Identity: Provenance-Aware Vulnerability Analysis for Python Applications"
+    authors: "Georgios Alexopoulos, Nikolaos Alexopoulos, Thodoris Sotiropoulos, Charalambos Mitropoulos, Zhendong Su, Dimitris Mitropoulos"
+    venue: "Proceedings of the 49th International Conference on Software Engineering"
+    venue_short: "ICSE '27"
+    to_appear: true
+    year: 2027
+    type: "inproceedings"
+    research_areas:
+      - "security"
+    paper_url: "https://arxiv.org/pdf/2603.18693"
+
   - id: "scythe:icse-demo:2027"
     title: "Scythe: Semantic-Aware Rewriting for Fast, Effective Program Reduction"
     authors: "Ioanna Moraiti, Charalambos Mitropoulos, Artem Anchikov, Sotirios Ioannidis, Dimitris Mitropoulos, Thodoris Sotiropoulos"
