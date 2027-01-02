@@ -7,7 +7,7 @@ cascade:
   showReadingTime: false
 ---
 
-Welcome to the **Advanced Software Security, Engineering, and Reliability Lab (ASSERT)**,
+Welcome to the **Advanced Software Security, Engineering, and Reliability Laboratory (ASSERT Lab)**,
 established at the [Department of Business Administration](https://ba.uoa.gr/)
 of the [National and Kapodistrian University of Athens (NKUA)](https://www.uoa.gr/),
 and headed by [Dimitris Mitropoulos](https://dimitro.gr/).

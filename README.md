@@ -1,6 +1,6 @@
 # ASSERT Lab Website
 
-Official website for the **Advanced Software Security, Engineering, and Reliability (ASSERT) Lab** at the National and Kapodistrian University of Athens (NKUA), built with [Hugo](https://gohugo.io/) and the [Blowfish](https://blowfish.page/) theme.
+Official website for the **Advanced Software Security, Engineering, and Reliability Laboratory (ASSERT Lab)** at the National and Kapodistrian University of Athens (NKUA), built with [Hugo](https://gohugo.io/) and the [Blowfish](https://blowfish.page/) theme.
 
 ## Running Locally
 
